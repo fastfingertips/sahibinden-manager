@@ -26,6 +26,7 @@ import { initKeyboardNavigation } from './content/keyboardNav';
 import { initUnvisitedOpener, handleUnvisitedOpenerButton } from './content/unvisitedOpener';
 import { initListingFilter, handleListingFilterButton } from './content/listingFilter';
 import { initCompactView, handleCompactViewButton } from './content/compactView';
+import { initDevBridge } from './content/devBridge';
 import { commonStyles } from './content/styles/common';
 import { gridStyles } from './content/styles/grid';
 import { visitedStyles } from './content/styles/visited';
@@ -80,6 +81,9 @@ export default defineContentScript({
     initUnvisitedOpener();
     initListingFilter();
     initCompactView();
+    if (import.meta.env.DEV) {
+      initDevBridge();
+    }
 
     const adId = extractClassifiedId();
     const title = extractClassifiedTitle();
