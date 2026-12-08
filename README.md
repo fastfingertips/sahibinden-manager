@@ -22,6 +22,7 @@
 - **Param Güvende Etiketi Daraltma:** Arama sonuçlarındaki "Param Güvende" etiketini yalnızca ikon olarak gösterme ve üzerine gelince genişletme.
 - **Klavye ile İlan Gezinimi:** Arama listesinde `Yukarı / Aşağı` ok tuşlarıyla ilanlar arasında gezinme ve `Enter` (mevcut veya yeni sekmede) ile açma.
 - **Ziyaret Edilmemiş İlanları Toplu Açma:** Sayfadaki incelenmemiş ilanları (3, 5, 10, 20 veya tümü) butonla ya da `U` tuşuyla arka plan sekmelerinde açma.
+- **Arama Sonuçlarını CSV Dışa Aktarma:** Mevcut sayfadaki görünür ilanları tablo sütunları, linkler, notlar ve eleme nedenleriyle Excel uyumlu `.csv` olarak indirme.
 
 ### İlan Takibi, Notlar & Eleme
 
