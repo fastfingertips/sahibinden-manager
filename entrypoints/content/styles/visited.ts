@@ -79,9 +79,21 @@ export const visitedStyles = `
     position: static;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     gap: 3px;
     white-space: normal;
+  }
+
+  #searchResultsTable td.sm-tracking-cell .sm-visited-badge,
+  table.searchResultsTable td.sm-tracking-cell .sm-visited-badge {
+    width: 100%;
+    height: 18px;
+    box-sizing: border-box;
+    justify-content: center;
+    padding: 0 6px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* --- Sahibinden Uyumlu Ziyaret Rozetleri (Badge) --- */
