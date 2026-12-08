@@ -36,6 +36,8 @@ import {
   handleCategoryExcludeSidebar,
   applyCategoryExclude,
 } from './content/categoryExclude';
+import { initParamGuvende, applyParamGuvendeMode } from './content/paramGuvende';
+import { initPriceHeatmap, applyPriceHeatmap } from './content/priceHeatmap';
 import { initDevBridge } from './content/devBridge';
 import { commonStyles } from './content/styles/common';
 import { gridStyles } from './content/styles/grid';
@@ -52,6 +54,8 @@ import { listingFilterStyles } from './content/styles/listingFilter';
 import { compactViewStyles } from './content/styles/compactView';
 import { keywordExcludeStyles } from './content/styles/keywordExclude';
 import { toolbarStyles } from './content/styles/toolbar';
+import { paramGuvendeStyles } from './content/styles/paramGuvende';
+import { priceHeatmapStyles } from './content/styles/priceHeatmap';
 
 export default defineContentScript({
   matches: ['*://*.sahibinden.com/*'],
@@ -78,6 +82,8 @@ export default defineContentScript({
         ${compactViewStyles}
         ${keywordExcludeStyles}
         ${toolbarStyles}
+        ${paramGuvendeStyles}
+        ${priceHeatmapStyles}
       `;
       document.head.appendChild(style);
     };
@@ -95,6 +101,8 @@ export default defineContentScript({
     initCompactView();
     initKeywordExclude();
     initCategoryExclude();
+    initParamGuvende();
+    initPriceHeatmap();
     if (import.meta.env.DEV || import.meta.env.VITE_SM_QA === 'true') {
       initDevBridge();
     }
@@ -139,6 +147,8 @@ export default defineContentScript({
       runSafe(() => applyKeywordExclude());
       runSafe(() => handleCategoryExcludeSidebar());
       runSafe(() => applyCategoryExclude());
+      runSafe(() => applyParamGuvendeMode());
+      runSafe(() => applyPriceHeatmap());
       runSafe(() => trackFilteredAds());
     };
 

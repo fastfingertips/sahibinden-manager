@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import './App.css';
 import { useStats } from './hooks/useStats';
+import { useVisualSettings } from './hooks/useVisualSettings';
 import { useCurrentTab } from './hooks/useCurrentTab';
 import { Header, type TabType } from './components/Header';
 import { SettingsSection } from './components/SettingsSection';
@@ -75,6 +76,12 @@ function App() {
     clearAllEliminated,
   } = useStats();
   const { isSahibinden } = useCurrentTab();
+  const {
+    isCompactParamGuvendeEnabled,
+    isPriceHeatmapEnabled,
+    toggleCompactParamGuvende,
+    togglePriceHeatmap,
+  } = useVisualSettings();
 
   return (
     <div className="min-w-[420px] max-w-[440px] p-3 bg-[#f8f8f8] text-[#222] font-sans">
@@ -100,6 +107,10 @@ function App() {
             onToggleFullGrid={toggleFullGrid}
             compactViewMode={compactViewMode}
             onChangeCompactViewMode={changeCompactViewMode}
+            isCompactParamGuvendeEnabled={isCompactParamGuvendeEnabled}
+            onToggleCompactParamGuvende={toggleCompactParamGuvende}
+            isPriceHeatmapEnabled={isPriceHeatmapEnabled}
+            onTogglePriceHeatmap={togglePriceHeatmap}
             isDownloaderEnabled={isDownloaderEnabled}
             onToggleDownloader={toggleDownloader}
             isVisitedHighlightEnabled={isVisitedHighlightEnabled}
