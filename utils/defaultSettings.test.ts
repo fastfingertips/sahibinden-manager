@@ -18,6 +18,6 @@ describe('utils/defaultSettings', () => {
     expect(DEFAULT_SETTINGS['local:isHideEliminatedEnabled']).toBe(false);
     expect(DEFAULT_SETTINGS['local:isHideVisitedEnabled']).toBe(false);
     expect(DEFAULT_SETTINGS['local:isHideRefurbishedEnabled']).toBe(false);
-    expect(DEFAULT_SETTINGS['local:isHideAdsEnabled']).toBe(false);
+    expect(DEFAULT_SETTINGS['local:isHideAdsEnabled']).toBe(true);
   });
 });

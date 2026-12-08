@@ -24,7 +24,7 @@ export const DEFAULT_SETTINGS: Record<BackupSettingKey, boolean | number | strin
   'local:isHideEliminatedEnabled': false,
   'local:isHideVisitedEnabled': false,
   'local:isHideRefurbishedEnabled': false,
-  'local:isHideAdsEnabled': false,
+  'local:isHideAdsEnabled': true,
   'local:isAutoExpandQnAEnabled': true,
   'local:isKeyboardNavEnabled': true,
   'local:isKeyboardNewTabEnabled': false,

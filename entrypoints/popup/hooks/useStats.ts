@@ -128,7 +128,7 @@ export const useStats = () => {
   const [isHideEliminatedEnabled, setIsHideEliminatedEnabled] = useState(false);
   const [isHideVisitedEnabled, setIsHideVisitedEnabled] = useState(false);
   const [isHideRefurbishedEnabled, setIsHideRefurbishedEnabled] = useState(false);
-  const [isHideAdsEnabled, setIsHideAdsEnabled] = useState(false);
+  const [isHideAdsEnabled, setIsHideAdsEnabled] = useState(true);
   const [isAutoExpandQnAEnabled, setIsAutoExpandQnAEnabled] = useState(true);
   const [isKeyboardNavEnabled, setIsKeyboardNavEnabled] = useState(true);
   const [isKeyboardNewTabEnabled, setIsKeyboardNewTabEnabled] = useState(false);
@@ -204,7 +204,7 @@ export const useStats = () => {
       setIsHideEliminatedEnabled(hideEliminated === true);
       setIsHideVisitedEnabled(hideVisited === true);
       setIsHideRefurbishedEnabled(hideRefurbished === true);
-      setIsHideAdsEnabled(hideAds === true);
+      setIsHideAdsEnabled(hideAds !== false);
       setIsAutoExpandQnAEnabled(autoExpandQnA !== false);
       setIsKeyboardNavEnabled(keyboardNav !== false);
       setIsKeyboardNewTabEnabled(keyboardNewTab === true);
@@ -296,7 +296,7 @@ export const useStats = () => {
       },
     );
     const unwatchAds = storage.watch<boolean>('local:isHideAdsEnabled', (newVal) => {
-      setIsHideAdsEnabled(newVal === true);
+      setIsHideAdsEnabled(newVal !== false);
     });
     const unwatchAutoExpandQnA = storage.watch<boolean>(
       'local:isAutoExpandQnAEnabled',

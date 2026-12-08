@@ -348,7 +348,7 @@ export const initListingFilter = async () => {
     isHideEliminatedEnabled = eliminatedPref === true;
     isHideVisitedEnabled = visitedPref === true;
     isHideRefurbishedEnabled = refurbishedPref === true;
-    isHideAdsEnabled = adsPref === true;
+    isHideAdsEnabled = adsPref !== false;
 
     updateHtmlClasses();
 
@@ -371,7 +371,7 @@ export const initListingFilter = async () => {
     });
 
     storage.watch<boolean>('local:isHideAdsEnabled', (newVal) => {
-      isHideAdsEnabled = newVal === true;
+      isHideAdsEnabled = newVal !== false;
       updateHtmlClasses();
       handleListingFilterButton();
     });

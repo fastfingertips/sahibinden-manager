@@ -41,7 +41,7 @@ export const trackFilteredAds = async () => {
 export const initAdsMode = async () => {
   try {
     const isHideAds = await storage.getItem<boolean>('local:isHideAdsEnabled');
-    isHideAdsActive = isHideAds === true;
+    isHideAdsActive = isHideAds !== false;
 
     if (isHideAdsActive) {
       document.documentElement.classList.add('sm-hide-ads');
@@ -49,7 +49,7 @@ export const initAdsMode = async () => {
     }
 
     storage.watch<boolean>('local:isHideAdsEnabled', (newVal) => {
-      isHideAdsActive = newVal === true;
+      isHideAdsActive = newVal !== false;
       if (isHideAdsActive) {
         document.documentElement.classList.add('sm-hide-ads');
         trackFilteredAds();
