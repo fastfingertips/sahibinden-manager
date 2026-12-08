@@ -59,28 +59,28 @@ export const visitedStyles = `
   /* --- Liste Görünümü: Ayrı Takip Sütunu --- */
   #searchResultsTable td.sm-tracking-header,
   table.searchResultsTable td.sm-tracking-header {
-    width: 94px !important;
-    min-width: 94px !important;
-    text-align: left !important;
-    white-space: nowrap !important;
+    width: 94px;
+    min-width: 94px;
+    text-align: left;
+    white-space: nowrap;
   }
 
   #searchResultsTable td.sm-tracking-cell,
   table.searchResultsTable td.sm-tracking-cell {
-    width: 94px !important;
-    min-width: 94px !important;
-    padding: 4px 6px !important;
-    vertical-align: middle !important;
+    width: 94px;
+    min-width: 94px;
+    padding: 4px 6px;
+    vertical-align: middle;
   }
 
   #searchResultsTable td.sm-tracking-cell .sm-visited-badges,
   table.searchResultsTable td.sm-tracking-cell .sm-visited-badges {
-    position: static !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 3px !important;
-    white-space: normal !important;
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    white-space: normal;
   }
 
   /* --- Sahibinden Uyumlu Ziyaret Rozetleri (Badge) --- */

@@ -96,6 +96,7 @@ export const compactViewStyles = `
     padding: 2px 4px !important;
     text-align: center !important;
     position: relative !important;
+    overflow: hidden;
   }
 
   html.sm-compact-mini #searchResultsTable td.searchResultsLargeThumbnailValue img,
@@ -133,26 +134,32 @@ export const compactViewStyles = `
   /* Başlık ve Rozetlerin Tek Satırda Kusursuz Hizalanması */
   html.sm-compact-mini #searchResultsTable td.searchResultsTitleValue,
   html.sm-compact-mini table.searchResultsTable td.searchResultsTitleValue {
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
-    padding-left: 6px !important;
-    vertical-align: middle !important;
-    white-space: normal !important;
+    padding: 4px 6px;
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
   }
 
   html.sm-compact-mini #searchResultsTable td.sm-tracking-cell .sm-visited-badges,
   html.sm-compact-mini table.searchResultsTable td.sm-tracking-cell .sm-visited-badges {
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    gap: 2px !important;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2px;
   }
 
   html.sm-compact-mini #searchResultsTable td.searchResultsTitleValue a.classifiedTitle,
   html.sm-compact-mini table.searchResultsTable td.searchResultsTitleValue a.classifiedTitle {
-    display: inline !important;
-    vertical-align: middle !important;
-    line-height: 1.3 !important;
-    font-size: 11.5px !important;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.3;
+    font-size: 11.5px;
+  }
+
+  html.sm-compact-mini #searchResultsTable td.searchResultsTitleValue .action-wrapper,
+  html.sm-compact-mini table.searchResultsTable td.searchResultsTitleValue .action-wrapper {
+    display: none;
   }
 
   html.sm-compact-mini .sm-row-eliminate-btn {
@@ -200,26 +207,32 @@ export const compactViewStyles = `
   /* Başlık ve Rozetlerin Tek Satırda Kusursuz Hizalanması */
   html.sm-compact-hidden #searchResultsTable td.searchResultsTitleValue,
   html.sm-compact-hidden table.searchResultsTable td.searchResultsTitleValue {
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
-    padding-left: 8px !important;
-    vertical-align: middle !important;
-    white-space: normal !important;
+    padding: 4px 8px;
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
   }
 
   html.sm-compact-hidden #searchResultsTable td.sm-tracking-cell .sm-visited-badges,
   html.sm-compact-hidden table.searchResultsTable td.sm-tracking-cell .sm-visited-badges {
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    gap: 2px !important;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2px;
   }
 
   html.sm-compact-hidden #searchResultsTable td.searchResultsTitleValue a.classifiedTitle,
   html.sm-compact-hidden table.searchResultsTable td.searchResultsTitleValue a.classifiedTitle {
-    display: inline !important;
-    vertical-align: middle !important;
-    line-height: 1.3 !important;
-    font-size: 11.5px !important;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.3;
+    font-size: 11.5px;
+  }
+
+  html.sm-compact-hidden #searchResultsTable td.searchResultsTitleValue .action-wrapper,
+  html.sm-compact-hidden table.searchResultsTable td.searchResultsTitleValue .action-wrapper {
+    display: none;
   }
 
   html.sm-compact-hidden .sm-row-eliminate-btn {

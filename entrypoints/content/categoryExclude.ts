@@ -227,8 +227,10 @@ export const handleCategoryExcludeSidebar = (): void => {
                   </select>`
                 : ''
             }
-            <input type="text" class="filterKeyword sm-exclude-input" placeholder="Örn: yedek parça" aria-label="Hariç tutulacak kategori" />
-            <button type="button" class="btn btn-link filterByKeywordSubmit filterByKeywordButton sm-exclude-add-btn">Ekle</button>
+            <div class="sm-exclude-input-row">
+              <input type="text" class="filterKeyword sm-exclude-input" placeholder="Örn: yedek parça" aria-label="Hariç tutulacak kategori" />
+              <button type="button" class="btn btn-link filterByKeywordSubmit filterByKeywordButton sm-exclude-add-btn">Ekle</button>
+            </div>
             <div class="sm-exclude-tags"></div>
             <div class="sm-exclude-meta" style="display:none"></div>
           </li>

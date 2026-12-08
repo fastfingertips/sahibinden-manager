@@ -147,8 +147,10 @@ export const handleKeywordExcludeSidebar = (): void => {
       <dd class="collapseContent">
         <ul class="facetedSearchList">
           <li>
-            <input type="text" class="filterKeyword sm-exclude-input" placeholder="Örn: hasarlı, takas" aria-label="Hariç tutulacak kelimeler" />
-            <button type="button" class="btn btn-link filterByKeywordSubmit filterByKeywordButton sm-exclude-add-btn">Ekle</button>
+            <div class="sm-exclude-input-row">
+              <input type="text" class="filterKeyword sm-exclude-input" placeholder="Örn: hasarlı, takas" aria-label="Hariç tutulacak kelimeler" />
+              <button type="button" class="btn btn-link filterByKeywordSubmit filterByKeywordButton sm-exclude-add-btn">Ekle</button>
+            </div>
             <div class="sm-exclude-tags"></div>
             <div class="sm-exclude-meta" style="display:none"></div>
           </li>
