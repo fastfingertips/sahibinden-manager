@@ -26,6 +26,7 @@ web-ext.config.ts
 
 # Local data
 sahibinden_dump/
+local-*/
 dist/
 .env
 .env.*
