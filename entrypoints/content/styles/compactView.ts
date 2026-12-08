@@ -80,6 +80,8 @@ export const compactViewStyles = `
   }
 
   /* Mini Resim Sütunu Daraltma */
+  html.sm-compact-mini #searchResultsTable td.searchResultsFirstColumn,
+  html.sm-compact-mini table.searchResultsTable td.searchResultsFirstColumn,
   html.sm-compact-mini #searchResultsTable td.searchResultsLargeThumbnailValue,
   html.sm-compact-mini #searchResultsTable td.searchResultsLargeThumbnail,
   html.sm-compact-mini table.searchResultsTable td.searchResultsLargeThumbnailValue,
@@ -183,7 +185,9 @@ export const compactViewStyles = `
     vertical-align: middle !important;
   }
 
-  /* Resim Sütununu Tamamen Kaldır */
+  /* Resim Sütununu Tamamen Kaldır (Başlık dahil) */
+  html.sm-compact-hidden #searchResultsTable td.searchResultsFirstColumn,
+  html.sm-compact-hidden table.searchResultsTable td.searchResultsFirstColumn,
   html.sm-compact-hidden #searchResultsTable td.searchResultsLargeThumbnailValue,
   html.sm-compact-hidden #searchResultsTable td.searchResultsLargeThumbnail,
   html.sm-compact-hidden table.searchResultsTable td.searchResultsLargeThumbnailValue,
