@@ -4,38 +4,61 @@
 [![GitHub Release](https://img.shields.io/github/v/release/fastfingertips/sahibinden-manager?style=flat-square&color=2563eb)](https://github.com/fastfingertips/sahibinden-manager/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/fastfingertips/sahibinden-manager/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/fastfingertips/sahibinden-manager/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-ffda00.svg?style=flat-square)](https://github.com/fastfingertips/sahibinden-manager/blob/main/LICENSE)
-[![Privacy: 100% Local](https://img.shields.io/badge/Privacy-100%25%20Local-16a34a?style=flat-square)](https://github.com/fastfingertips/sahibinden-manager/blob/main/PRIVACY.md)
+[![Privacy: Local](https://img.shields.io/badge/Storage-Local-16a34a?style=flat-square)](https://github.com/fastfingertips/sahibinden-manager/blob/main/PRIVACY.md)
 
-**Sahibinden Manager**, ilan arama ve inceleme süreçlerini hızlandırmak için geliştirilmiş, sıfır telemetri ve %100 yerel depolama odaklı açık kaynak bir tarayıcı eklentisidir (Chrome & Firefox).
+**Sahibinden Manager**, sahibinden.com arama sonuçları ve ilan detay sayfaları için Chrome ve Firefox tarayıcı eklentisidir. Tüm veriler tarayıcının yerel depolamasında (`chrome.storage.local`) tutulur.
 
-> **[Chrome Web Store'dan Yükle](https://chromewebstore.google.com/detail/sahibinden-manager/clmhdfffongojikfoeficbgkddkhobkc)** — Tek tıkla kurun, güncellemeleri otomatik alın.
+> **[Chrome Web Store'dan Yükle](https://chromewebstore.google.com/detail/sahibinden-manager/clmhdfffongojikfoeficbgkddkhobkc)**
 
 ---
 
 ## Özellikler
 
-- **Kompakt Liste Görünümü:** Standart, **Mini Resim** (hover ile büyütülmüş önizleme) ve **Resimsiz** modları ile tek ekranda çok daha fazla ilan inceleme.
-- **Ziyaret Takibi & Akıllı Rozetler:** İncelenen ilanları yalnızca ihtiyaç olduğunda açılan ayrı **Takip** sütununda ilk/son kontrol zamanı, not, soru ve eleme rozetleriyle işaretleme (ilk ve son ziyaret aynı zamandaysa tek rozet gösterilir).
-- **Sütun Gizleme / Gösterme:** Arama tablosundaki sütunları sağ kenarlıklarından tek tıkla gizleme ve araç çubuğundaki sütun menüsünden geri açma.
-- **Param Güvende İkon Daraltma:** Arama sonuçlarında "Param Güvende" etiketini sağ kenarda yalnızca ikon olarak gösterip üzerine gelince sola doğru genişletme (ayarlanabilir).
-- **Fiyat Sütunu Isı Haritası:** Sayfadaki görünür ilanların fiyatlarını ucuzdan (yeşil) pahalıya (kırmızı) doğru koşullu arka plan rengiyle vurgulama (isteğe bağlı).
-- **Tek Tıkla İlan Eleme:** Arama listesi satırında veya detay sayfasında tek tıkla ilan eleme, isteğe bağlı eleme nedeni ekleme ve listeden gizleme.
-- **İlan Filtreleme Penceresi:** Elenen, ziyaret edilen, yenilenmiş cihaz (Yepy) ve reklam/doping satırlarını anlık gizleme veya geri açma.
-- **Kelime & Kategori Hariç Tutma:** Sol kenar çubuğundan istenmeyen kelimeleri ve alt kategorileri ekleyerek sonuçlardan anlık gizleme.
-- **Ziyaret Edilmemiş İlanları Toplu Açma:** Sayfadaki incelenmemiş ilanları tek tıkla veya `U` kısayoluyla arka plan sekmelerinde açma.
-- **Kişisel Not Defteri:** İlan detayında not alma, arama listesinde not rozeti görüntüleme ve kontrol panelinden tüm notları yönetme.
-- **Fiyat Geçmişi & Soru-Cevap:** Favori fiyat tarihçesinde oransal değişim analizi, soru-cevap yanıtlarını otomatik genişletme ve yapılandırılmış ilan verisini Markdown olarak kopyalama.
-- **Fotoğraf İndirici & Klavye Gezinimi:** İlan görsellerini yüksek çözünürlükte indirme, `Yukarı/Aşağı` ok tuşları ve `Enter` ile hızlı gezinme.
-- **Tam Sayfa Web Paneli & Sistem Teması:** Popup'ın yanı sıra tarayıcı sekmesinde tam sayfa yönetim paneli (`Tam Sayfa`) ve sistem temasına (`Açık`/`Koyu`) otomatik uyum.
-- **Çoklu Tarayıcı Yedekleme & Birleştirme:** Ziyaret, not, eleme, filtre ve ayarları JSON olarak dışa aktarma; farklı tarayıcılardan alınan birden fazla yedek dosyasını çakışmasız birleştirme.
+### Arama Listesi & Görünüm
+
+- **Kompakt Liste Görünümü:** Standart, Mini Resim (üzerine gelince büyük önizleme) ve Resimsiz görünüm seçenekleri.
+- **Sütun Gizleme ve Gösterme:** Arama tablosundaki sütunları sağ kenarlıklarından gizleme ve araç çubuğundaki sütun menüsünden geri açma.
+- **Fiyat Sütunu Isı Haritası:** Arama listesindeki ilan fiyatlarını ucuzdan (yeşil) pahalıya (kırmızı) göre arka plan rengiyle işaretleme.
+- **Param Güvende Etiketi Daraltma:** Arama sonuçlarındaki "Param Güvende" etiketini yalnızca ikon olarak gösterme ve üzerine gelince genişletme.
+- **Klavye ile İlan Gezinimi:** Arama listesinde `Yukarı / Aşağı` ok tuşlarıyla ilanlar arasında gezinme ve `Enter` (mevcut veya yeni sekmede) ile açma.
+- **Ziyaret Edilmemiş İlanları Toplu Açma:** Sayfadaki incelenmemiş ilanları (3, 5, 10, 20 veya tümü) butonla ya da `U` tuşuyla arka plan sekmelerinde açma.
+
+### İlan Takibi, Notlar & Eleme
+
+- **Ziyaret Geçmişi ve Takip Sütunu:** İncelenen ilanları ziyaret sayısı, ilk kontrol zamanı ve son kontrol zamanı rozetleriyle takip etme (ilk ve son ziyaret aynı zamandaysa tek rozet gösterilir).
+- **İlan Not Defteri:** İlan detay sayfalarında kişisel not ekleme/düzenleme, arama listesinde not rozeti görme ve panelden tüm notları yönetme.
+- **İlan Eleme:** Arama listesi satırında veya ilan detayında ilan eleme, eleme nedeni ekleme, listede üzeri çizili/soluk gösterme ve arama ile elenen ilanları yönetme.
+- **Fiyat Geçmişi Analizi:** Favori ilan fiyat tarihçesi sayfasında oransal değişim yüzdeleri ve özet istatistik gösterimi.
+
+### Filtreleme & Hariç Tutma
+
+- **İlan Filtreleme Menüsü:** Elenen ilanları, ziyaret edilen ilanları, yenilenmiş cihaz (Yepy) bloklarını ve reklam/doping satırlarını gizleme veya geri açma.
+- **Kelime Hariç Tutma:** Sol kenar çubuğundan istenmeyen kelimeleri ekleyerek başlığında bu kelimeler geçen ilanları listeden gizleme.
+- **Kategori Hariç Tutma:** Sol kenar çubuğundan istenmeyen alt kategorileri hariç tutarak sonuçlardan gizleme.
+- **Filtre Sayaçları:** Gizlenen Yepy ve reklam/doping öğelerinin sayısını görüntüleme ve sıfırlama.
+
+### İlan Detayı, Medya & Kopyalama
+
+- **Izgara Görünümü (Tüm Resimler):** İlan sayfasındaki küçük resimleri sayfalama olmadan ızgara düzeninde listeleme.
+- **Fotoğraf İndirici:** İlan ana görseli, küçük resimler ve Mega Slideshow (lightbox) üzerindeki görselleri indirme.
+- **İlan Açıklaması Kopyalama:** İlan detayındaki açıklama metnini tek butonla panoya kopyalama.
+- **İlan Bilgilerini Markdown Kopyalama:** İlan başlığı, fiyatı, konumu ve teknik özelliklerini Markdown formatında panoya kopyalama.
+- **Soru-Cevap Araçları:** İlan detayındaki gizli soru-cevap yanıtlarını otomatik genişletme, soru-cevapları kopyalama ve soru/yorum yapılan ilanları rozetle işaretleme.
+
+### Yönetim, Yedekleme & Gizlilik
+
+- **Ana Eklenti Anahtarı:** Üst çubuktaki anahtarla eklentiyi geçici olarak devre dışı bırakma ve yeniden etkinleştirme.
+- **Popup ve Tam Sayfa Web Paneli:** Popup penceresi, tarayıcı sekmesinde açılan tam sayfa yönetim paneli (`Tam Sayfa`) ve sistem temasına (`Açık`/`Koyu`) otomatik uyum.
+- **Yedekleme ve Tarayıcılar Arası Birleştirme:** Ziyaret geçmişi, notlar, elenen ilanlar, yorumlar, hariç tutulan kelime/kategoriler, gizli sütunlar, sayaçlar ve ayarları `.json` olarak dışa aktarma; birden fazla yedek dosyasını birleştirme veya üzerine yazma.
+- **Kritik İşlemlerde Onay:** Geçmiş temizleme, sayaç sıfırlama ve üzerine yazma işlemlerinde onay adımı.
 
 ---
 
 ## Kurulum
 
-### 1. Chrome Web Store (Önerilen)
+### 1. Chrome Web Store
 
-- **[Sahibinden Manager — Chrome Web Store](https://chromewebstore.google.com/detail/sahibinden-manager/clmhdfffongojikfoeficbgkddkhobkc)** sayfasından **Chrome'a Ekle** butonuna tıklayarak tek tıkla kurabilirsiniz.
+- **[Sahibinden Manager — Chrome Web Store](https://chromewebstore.google.com/detail/sahibinden-manager/clmhdfffongojikfoeficbgkddkhobkc)** sayfasından **Chrome'a Ekle** butonuna tıklayarak kurabilirsiniz.
 
 ### 2. Hazır Paket (GitHub Releases)
 
@@ -63,7 +86,7 @@ Katkıda bulunmak için [CONTRIBUTING.md](CONTRIBUTING.md) rehberini inceleyebil
 
 ## Gizlilik ve Lisans
 
-- **Gizlilik:** Tüm veriler yalnızca tarayıcının yerel `chrome.storage.local` alanında tutulur; hiçbir uzak sunucuya veri aktarılmaz. Ayrıntılar için [PRIVACY.md](PRIVACY.md) dosyasına bakın.
+- **Gizlilik:** Tüm veriler yalnızca tarayıcının yerel `chrome.storage.local` alanında tutulur; uzak sunuculara veri aktarılmaz. Ayrıntılar için [PRIVACY.md](PRIVACY.md) dosyasına bakın.
 - **Lisans:** [MIT](LICENSE)
 
-**Yasal Uyarı:** Bu proje bağımsız bir açık kaynak geliştirici aracıdır. sahibinden.com (Sahibinden Bilgi Teknolojileri Paz. ve Tic. A.Ş.) ile herhangi bir resmi bağı, ortaklığı veya sponsorluğu bulunmamaktadır.
+**Yasal Uyarı:** Bu proje bağımsız bir açık kaynak aracıdır. sahibinden.com (Sahibinden Bilgi Teknolojileri Paz. ve Tic. A.Ş.) ile herhangi bir resmi bağı, ortaklığı veya sponsorluğu bulunmamaktadır.
