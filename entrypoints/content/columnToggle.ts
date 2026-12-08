@@ -104,6 +104,9 @@ const renderToolbarColumnsControl = (columns: ColumnMeta[]): void => {
     wrap.appendChild(popover);
   }
 
+  const sig = `${hiddenCount}:${columns.map((c) => `${c.key}=${hiddenColumnKeys.includes(c.key) ? 1 : 0}`).join('|')}`;
+  if (popover.dataset.sig === sig) return;
+  popover.dataset.sig = sig;
   popover.innerHTML = '';
 
   const header = document.createElement('div');
@@ -180,7 +183,15 @@ export const applyColumnToggles = (): void => {
   );
   if (headerCells.length === 0) return;
 
-  const columns = headerCells.map((cell, idx) => getColumnMeta(cell, idx));
+  const columns: ColumnMeta[] = [];
+  headerCells.forEach((cell, idx) => {
+    if (cell.classList.contains('searchResultsIgnoredColumn')) return;
+    if (!cell.classList.contains('sm-col-hidden') && cell.getBoundingClientRect().width < 2) {
+      return;
+    }
+    columns.push(getColumnMeta(cell, idx));
+  });
+  if (columns.length === 0) return;
   const hiddenSet = new Set(hiddenColumnKeys);
   const visibleCount = columns.filter((c) => !hiddenSet.has(c.key)).length;
 
