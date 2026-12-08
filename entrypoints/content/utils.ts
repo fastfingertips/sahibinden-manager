@@ -4,6 +4,16 @@ export const getHighResUrl = (url: string) => {
   return url.replace(/\/(thmb_|x5_|big_|x2_|x16_)?([^/]+)$/, '/x16_$2');
 };
 
+export const isClassicSearchView = (): boolean => {
+  const viewType = new URLSearchParams(window.location.search).get('viewType');
+  if (viewType && viewType !== 'Classic') return false;
+  if (document.querySelector('#searchResultsGallery, table.searchResultsGallery')) return false;
+  const table = document.querySelector('#searchResultsTable, table.searchResultsTable');
+  if (!table) return false;
+  if (table.classList.contains('searchResultsList')) return false;
+  return true;
+};
+
 export const isEditableElement = (el: Element | null): boolean => {
   if (!el) return false;
   const tagName = el.tagName.toUpperCase();

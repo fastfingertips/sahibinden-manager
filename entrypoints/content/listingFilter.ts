@@ -37,14 +37,12 @@ export interface FilterPageStats {
 
 export const getListingFilterStats = (): FilterPageStats => {
   const eliminatedEls = document.querySelectorAll(
-    '#searchResultsTable tr.searchResultsItem.sm-eliminated-listing, #searchResultsGallery td.searchResultsGalleryItem.sm-eliminated-listing',
+    '#searchResultsTable tr.searchResultsItem.sm-eliminated-listing',
   );
   const eliminatedCount = eliminatedEls.length;
 
   const visitedEls = Array.from(
-    document.querySelectorAll(
-      '#searchResultsTable tr.searchResultsItem.sm-visited-listing, #searchResultsGallery td.searchResultsGalleryItem.sm-visited-listing',
-    ),
+    document.querySelectorAll('#searchResultsTable tr.searchResultsItem.sm-visited-listing'),
   ).filter((el) => !el.classList.contains('sm-eliminated-listing'));
   const visitedCount = visitedEls.length;
 

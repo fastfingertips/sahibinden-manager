@@ -1,36 +1,20 @@
 // WXT tarafından sağlanan global 'storage' kullanılıyor
-import { isEditableElement } from './utils';
+import { isClassicSearchView, isEditableElement } from './utils';
 
 let isKeyboardNavEnabled = true;
 let isKeyboardNewTabEnabled = false;
 let currentIndex = -1;
 
 const getVisibleListings = (): HTMLElement[] => {
-  // 1. Liste Görünümü
+  if (!isClassicSearchView()) return [];
   const rows = Array.from(
     document.querySelectorAll<HTMLElement>('#searchResultsTable tr.searchResultsItem'),
   );
-  if (rows.length > 0) {
-    return rows.filter((row) => {
-      if (row.classList.contains('sm-refurbished-ignored')) return false;
-      if (row.style.display === 'none') return false;
-      return row.offsetParent !== null;
-    });
-  }
-
-  // 2. Galeri Görünümü
-  const galleryItems = Array.from(
-    document.querySelectorAll<HTMLElement>('#searchResultsGallery td.searchResultsGalleryItem'),
-  );
-  if (galleryItems.length > 0) {
-    return galleryItems.filter((item) => {
-      if (item.classList.contains('sm-refurbished-ignored')) return false;
-      if (item.style.display === 'none') return false;
-      return item.offsetParent !== null;
-    });
-  }
-
-  return [];
+  return rows.filter((row) => {
+    if (row.classList.contains('sm-refurbished-ignored')) return false;
+    if (row.style.display === 'none') return false;
+    return row.offsetParent !== null;
+  });
 };
 
 const clearFocus = () => {

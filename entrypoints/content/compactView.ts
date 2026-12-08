@@ -1,6 +1,7 @@
 // WXT tarafından sağlanan global 'storage' kullanılıyor
 import { showToast } from './unvisitedOpener';
 import { getOrCreateToolbarContainer } from './ui/toolbar';
+import { isClassicSearchView } from './utils';
 
 export type CompactViewMode = 'normal' | 'mini' | 'hidden';
 
@@ -8,8 +9,9 @@ let currentCompactMode: CompactViewMode = 'normal';
 
 export const applyCompactViewClass = (mode: CompactViewMode) => {
   const root = document.documentElement;
-  root.classList.toggle('sm-compact-mini', mode === 'mini');
-  root.classList.toggle('sm-compact-hidden', mode === 'hidden');
+  const active = isClassicSearchView();
+  root.classList.toggle('sm-compact-mini', active && mode === 'mini');
+  root.classList.toggle('sm-compact-hidden', active && mode === 'hidden');
 };
 
 export const setCompactViewMode = async (mode: CompactViewMode, notify = true) => {
@@ -36,6 +38,7 @@ export const cycleCompactViewMode = async () => {
 };
 
 export const handleCompactViewButton = () => {
+  applyCompactViewClass(currentCompactMode);
   const group = getOrCreateToolbarContainer();
   if (!group) return;
 

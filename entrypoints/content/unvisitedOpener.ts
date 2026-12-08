@@ -1,6 +1,6 @@
 // WXT tarafından sağlanan global 'storage' kullanılıyor
 import { getOrCreateToolbarContainer } from './ui/toolbar';
-import { isEditableElement } from './utils';
+import { isClassicSearchView, isEditableElement } from './utils';
 
 let isUnvisitedOpenerEnabled = true;
 let unvisitedOpenerCount = 5; // 0 = Tümü / Maksimum
@@ -49,43 +49,22 @@ export const showToast = (message: string, type: 'success' | 'info' = 'info') =>
 };
 
 export const getUnvisitedListingElements = (): HTMLElement[] => {
-  // 1. Liste Görünümü
+  if (!isClassicSearchView()) return [];
   const rows = Array.from(
     document.querySelectorAll<HTMLElement>(
       '#searchResultsTable tr.searchResultsItem, table.searchResultsTable tr.searchResultsItem',
     ),
   );
-  if (rows.length > 0) {
-    return rows.filter((row) => {
-      if (row.classList.contains('nativeAd') || row.classList.contains('classicNativeAd')) {
-        return false;
-      }
-      if (row.classList.contains('sm-visited-listing')) return false;
-      if (row.classList.contains('sm-refurbished-ignored')) return false;
-      if (row.classList.contains('sm-eliminated-listing')) return false;
-      if (row.style.display === 'none') return false;
-      return row.offsetParent !== null;
-    });
-  }
-
-  // 2. Galeri Görünümü
-  const galleryItems = Array.from(
-    document.querySelectorAll<HTMLElement>(
-      '#searchResultsGallery td.searchResultsGalleryItem, table.searchResultsGallery td.searchResultsGalleryItem',
-    ),
-  );
-  if (galleryItems.length > 0) {
-    return galleryItems.filter((item) => {
-      if (item.classList.contains('nativeAd')) return false;
-      if (item.classList.contains('sm-visited-listing')) return false;
-      if (item.classList.contains('sm-refurbished-ignored')) return false;
-      if (item.classList.contains('sm-eliminated-listing')) return false;
-      if (item.style.display === 'none') return false;
-      return item.offsetParent !== null;
-    });
-  }
-
-  return [];
+  return rows.filter((row) => {
+    if (row.classList.contains('nativeAd') || row.classList.contains('classicNativeAd')) {
+      return false;
+    }
+    if (row.classList.contains('sm-visited-listing')) return false;
+    if (row.classList.contains('sm-refurbished-ignored')) return false;
+    if (row.classList.contains('sm-eliminated-listing')) return false;
+    if (row.style.display === 'none') return false;
+    return row.offsetParent !== null;
+  });
 };
 
 export const getUnvisitedListingUrls = (
@@ -148,8 +127,8 @@ const handleKeyDown = (e: KeyboardEvent) => {
     return;
   }
 
-  // Sadece arama sonuçları sayfasında çalış
-  if (!document.querySelector('#searchResultsTable, #searchResultsGallery')) {
+  // Sadece klasik arama sonuçları sayfasında çalış
+  if (!isClassicSearchView()) {
     return;
   }
 

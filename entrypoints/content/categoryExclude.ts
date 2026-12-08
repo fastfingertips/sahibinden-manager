@@ -1,3 +1,4 @@
+import { isClassicSearchView } from './utils';
 import { SM_APP_ICON_SVG } from './styles/keywordExclude';
 
 // WXT tarafından sağlanan global 'storage' kullanılıyor
@@ -115,12 +116,10 @@ const getSidebarSubcategories = (): ExcludedCategoryItem[] => {
   return items;
 };
 
-const getSearchResultItems = (): Element[] =>
-  Array.from(
-    document.querySelectorAll(
-      '#searchResultsTable tr.searchResultsItem, #searchResultsGallery td.searchResultsGalleryItem',
-    ),
-  );
+const getSearchResultItems = (): Element[] => {
+  if (!isClassicSearchView()) return [];
+  return Array.from(document.querySelectorAll('#searchResultsTable tr.searchResultsItem'));
+};
 
 export const applyCategoryExclude = (): number => {
   const items = getSearchResultItems();
@@ -195,6 +194,10 @@ const updateCategorySidebarUi = (hiddenCount: number): void => {
 };
 
 export const handleCategoryExcludeSidebar = (): void => {
+  if (!isClassicSearchView()) {
+    document.querySelector(`.${SECTION_CLASS}`)?.remove();
+    return;
+  }
   if (document.querySelector(`.${SECTION_CLASS}`)) return;
 
   const sidebar = document.querySelector('.search-left');

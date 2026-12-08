@@ -1,6 +1,6 @@
 import { formatDate as formatVisitedDate, formatTimeAgo } from '@/utils/date';
 import type { ListingCommentItem } from '../cqa';
-import { extractAdIdFromElement } from '../utils';
+import { extractAdIdFromElement, isClassicSearchView } from '../utils';
 import { ensureTrackingColumnStructure, getOrCreateTrackingCell } from './trackingColumn';
 
 export { formatVisitedDate, formatTimeAgo };
@@ -322,39 +322,28 @@ export const highlightVisitedListings = (
     }
   };
 
-  // 1. Liste Görünümü (#searchResultsTable tr.searchResultsItem)
-  document
-    .querySelectorAll('#searchResultsTable, table.searchResultsTable')
-    .forEach((table) => ensureTrackingColumnStructure(table));
+  // 1. Klasik Liste Görünümü (#searchResultsTable tr.searchResultsItem)
+  if (isClassicSearchView()) {
+    document
+      .querySelectorAll('#searchResultsTable, table.searchResultsTable')
+      .forEach((table) => ensureTrackingColumnStructure(table));
 
-  const listRows = document.querySelectorAll<HTMLTableRowElement>(
-    '#searchResultsTable tr.searchResultsItem, table.searchResultsTable tr.searchResultsItem',
-  );
-  listRows.forEach((row) => {
-    if (row.classList.contains('nativeAd') || row.classList.contains('classicNativeAd')) return;
-    const trackingCell = getOrCreateTrackingCell(row);
-    const titleLink =
-      row.querySelector<HTMLAnchorElement>('td.searchResultsTitleValue a.classifiedTitle') ||
-      row.querySelector<HTMLAnchorElement>(
-        'td.searchResultsTitleValue a.refurbishment-classified-url',
-      ) ||
-      row.querySelector<HTMLAnchorElement>('td.searchResultsTitleValue a') ||
-      row.querySelector<HTMLAnchorElement>('a.classifiedTitle');
-    applyListingHighlight(row, titleLink, trackingCell);
-  });
-
-  // 2. Galeri Görünümü (#searchResultsGallery td.searchResultsGalleryItem)
-  const galleryCells = document.querySelectorAll<HTMLTableCellElement>(
-    '#searchResultsGallery td.searchResultsGalleryItem, table.searchResultsGallery td.searchResultsGalleryItem',
-  );
-  galleryCells.forEach((cell) => {
-    if (cell.classList.contains('nativeAd')) return;
-    const titleLink =
-      cell.querySelector<HTMLAnchorElement>('a.classifiedTitle') ||
-      cell.querySelector<HTMLAnchorElement>('a.refurbishment-classified-url') ||
-      cell.querySelector<HTMLAnchorElement>('.classifiedTitle');
-    applyListingHighlight(cell, titleLink);
-  });
+    const listRows = document.querySelectorAll<HTMLTableRowElement>(
+      '#searchResultsTable tr.searchResultsItem, table.searchResultsTable tr.searchResultsItem',
+    );
+    listRows.forEach((row) => {
+      if (row.classList.contains('nativeAd') || row.classList.contains('classicNativeAd')) return;
+      const trackingCell = getOrCreateTrackingCell(row);
+      const titleLink =
+        row.querySelector<HTMLAnchorElement>('td.searchResultsTitleValue a.classifiedTitle') ||
+        row.querySelector<HTMLAnchorElement>(
+          'td.searchResultsTitleValue a.refurbishment-classified-url',
+        ) ||
+        row.querySelector<HTMLAnchorElement>('td.searchResultsTitleValue a') ||
+        row.querySelector<HTMLAnchorElement>('a.classifiedTitle');
+      applyListingHighlight(row, titleLink, trackingCell);
+    });
+  }
 
   // 3. Vitrin Listeleri (ul.vitrin-list li a[href*="/ilan/"])
   const showcaseLinks = document.querySelectorAll<HTMLAnchorElement>(

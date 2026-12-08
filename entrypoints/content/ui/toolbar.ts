@@ -1,6 +1,7 @@
+import { isClassicSearchView } from '../utils';
+
 export const getOrCreateToolbarContainer = (): HTMLElement | null => {
-  const searchResults = document.querySelector('#searchResultsTable, #searchResultsGallery');
-  if (!searchResults) {
+  if (!isClassicSearchView()) {
     const existing = document.querySelector('.sm-toolbar-actions-group');
     if (existing) existing.remove();
     return null;
