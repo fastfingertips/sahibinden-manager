@@ -198,12 +198,6 @@ export const handleCategoryExcludeSidebar = (): void => {
   const sidebar = document.querySelector('.search-left');
   if (!sidebar) return;
 
-  const categorySection = sidebar.querySelector('#searchResultLeft-category');
-  const keywordSection = sidebar.querySelector(
-    '.search-filter-section.filterByKeyword:not(.sm-exclude-keyword-section):not(.sm-exclude-category-section)',
-  );
-  if (!categorySection && !keywordSection) return;
-
   const subcategories = getSidebarSubcategories();
 
   const section = document.createElement('div');
@@ -239,10 +233,11 @@ export const handleCategoryExcludeSidebar = (): void => {
     </dl>
   `;
 
-  if (categorySection) {
-    categorySection.insertAdjacentElement('afterend', section);
-  } else if (keywordSection) {
-    keywordSection.insertAdjacentElement('afterend', section);
+  const excludeKeywordSection = sidebar.querySelector('.sm-exclude-keyword-section');
+  if (excludeKeywordSection) {
+    excludeKeywordSection.insertAdjacentElement('afterend', section);
+  } else {
+    sidebar.prepend(section);
   }
 
   const titleEl = section.querySelector<HTMLElement>('.collapseTitle');

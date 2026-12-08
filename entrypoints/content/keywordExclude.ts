@@ -133,12 +133,6 @@ export const handleKeywordExcludeSidebar = (): void => {
   const sidebar = document.querySelector('.search-left');
   if (!sidebar) return;
 
-  const keywordSection = sidebar.querySelector(
-    '.search-filter-section.filterByKeyword:not(.sm-exclude-keyword-section):not(.sm-exclude-category-section)',
-  );
-  const submitBtn = sidebar.querySelector('.search-submit');
-  if (!keywordSection && !submitBtn) return;
-
   const section = document.createElement('div');
   section.className = `search-filter-section filterByKeyword ${SECTION_CLASS} clearfix`;
   section.innerHTML = `
@@ -159,12 +153,7 @@ export const handleKeywordExcludeSidebar = (): void => {
     </dl>
   `;
 
-  if (keywordSection) {
-    keywordSection.classList.remove('last-item');
-    keywordSection.insertAdjacentElement('afterend', section);
-  } else if (submitBtn) {
-    submitBtn.insertAdjacentElement('beforebegin', section);
-  }
+  sidebar.prepend(section);
 
   const titleEl = section.querySelector<HTMLElement>('.collapseTitle');
   const inputEl = section.querySelector<HTMLInputElement>('.sm-exclude-input');
