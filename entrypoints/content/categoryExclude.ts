@@ -210,7 +210,7 @@ export const handleCategoryExcludeSidebar = (): void => {
   section.innerHTML = `
     <dl class="">
       <dt class="collapseTitle">
-        Kategori hariç tut ${SM_APP_ICON_SVG}
+        ${SM_APP_ICON_SVG}Kategori hariç tut
         <span class="sm-exclude-info" tabindex="0" role="button" aria-label="Kategori hariç tutma bilgisi">
           i
           <span class="sm-exclude-tooltip">

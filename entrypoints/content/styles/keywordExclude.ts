@@ -4,16 +4,16 @@ export const keywordExcludeStyles = `
   /* --- Sol Panel: Native filterByKeyword Yapısına Küçük Eklenti Uyumları --- */
   .search-left .sm-exclude-app-icon {
     display: inline-block;
-    width: 14px;
-    height: 14px;
-    margin-left: 5px;
+    width: 13px;
+    height: 13px;
+    margin-right: 6px;
     vertical-align: -2px;
     flex-shrink: 0;
   }
 
   .search-left .sm-exclude-keyword-section .collapseTitle,
   .search-left .sm-exclude-category-section .collapseTitle {
-    padding-right: 48px;
+    padding-right: 46px;
   }
 
   .search-left .sm-exclude-info {
@@ -21,25 +21,27 @@ export const keywordExcludeStyles = `
     right: 28px;
     top: 50%;
     transform: translateY(-50%);
-    width: 15px;
-    height: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    border: 1px solid #94a3b8;
-    background-color: #ffffff;
+    background-color: #cbd5e1;
     color: #475569;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
-    line-height: 13px;
+    line-height: 14px;
     text-align: center;
     cursor: help;
     z-index: 6;
-    box-sizing: border-box;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   .search-left .sm-exclude-info:hover,
   .search-left .sm-exclude-info:focus-visible {
-    border-color: #438ed8;
-    color: #438ed8;
+    background-color: #438ed8;
+    color: #ffffff;
     outline: none;
   }
 

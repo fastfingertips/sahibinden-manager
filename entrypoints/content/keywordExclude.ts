@@ -144,7 +144,7 @@ export const handleKeywordExcludeSidebar = (): void => {
   section.innerHTML = `
     <dl class="">
       <dt class="collapseTitle">
-        Kelime hariç tut ${SM_APP_ICON_SVG}
+        ${SM_APP_ICON_SVG}Kelime hariç tut
         <span class="sm-exclude-info" tabindex="0" role="button" aria-label="Kelime hariç tutma bilgisi">
           i
           <span class="sm-exclude-tooltip">
