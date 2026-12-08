@@ -241,7 +241,6 @@ export const eliminatedStyles = `
     font-family: SHBGroteskLegacy, Roboto, sans-serif, inherit !important;
     background: #fff5f5 !important;
     border: 1px solid #fca5a5 !important;
-    border-left: 3px solid #dc2626 !important;
     border-radius: 2px !important;
     padding: 9px 14px !important;
     margin-top: 10px !important;
@@ -393,10 +392,6 @@ export const eliminatedStyles = `
   #searchResultsTable tr.searchResultsItem.sm-eliminated-listing td {
     background-color: #fff8f8 !important;
     border-bottom: 1px solid #fed7d7 !important;
-  }
-
-  #searchResultsTable tr.searchResultsItem.sm-eliminated-listing td:first-child {
-    border-left: 3px solid #dc2626 !important;
   }
 
   #searchResultsTable tr.searchResultsItem.sm-eliminated-listing:hover td {

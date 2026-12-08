@@ -12,7 +12,7 @@ export const keyboardNavStyles = `
   }
 
   #searchResultsTable tr.searchResultsItem.sm-keyboard-focused td:first-child {
-    border-left: 4px solid #1e60a5 !important;
+    border-left: 1px solid #3875ba !important;
   }
 
   #searchResultsTable tr.searchResultsItem.sm-keyboard-focused td:last-child {

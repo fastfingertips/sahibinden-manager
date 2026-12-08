@@ -148,6 +148,8 @@ const updateCategorySidebarUi = (hiddenCount: number): void => {
   const section = document.querySelector(`.${SECTION_CLASS}`);
   if (!section) return;
 
+  section.classList.toggle('sm-has-active', excludedCategories.length > 0);
+
   const tagsEl = section.querySelector<HTMLElement>('.sm-exclude-tags');
   const metaEl = section.querySelector<HTMLElement>('.sm-exclude-meta');
   if (!tagsEl || !metaEl) return;

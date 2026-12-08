@@ -16,11 +16,15 @@ export const keywordExcludeStyles = `
     width: 200px !important;
     background-color: #f4f4f4 !important;
     border-bottom: 1px solid #e6e6e6 !important;
-    border-left: 3px solid #417abb !important;
     border-radius: 0 0 3px 3px !important;
     padding: 0 !important;
     margin: 0 !important;
     box-sizing: border-box !important;
+  }
+
+  .search-left .sm-exclude-keyword-section.sm-has-active .sm-exclude-title,
+  .search-left .sm-exclude-category-section.sm-has-active .sm-exclude-title {
+    color: #f98d01 !important;
   }
 
   .search-left .sm-exclude-select {
@@ -164,9 +168,9 @@ export const keywordExcludeStyles = `
     padding: 2px 6px !important;
     font-size: 11px !important;
     font-weight: 600 !important;
-    color: #1e5288 !important;
-    background-color: #e6eff8 !important;
-    border: 1px solid #bfd7ef !important;
+    color: #666666 !important;
+    background-color: #eeeeee !important;
+    border: 1px solid #dedede !important;
     border-radius: 2px !important;
     line-height: 14px !important;
     word-break: break-word !important;
@@ -179,7 +183,7 @@ export const keywordExcludeStyles = `
     margin: 0 !important;
     font-size: 13px !important;
     line-height: 1 !important;
-    color: #3875ba !important;
+    color: #666666 !important;
     cursor: pointer !important;
   }
 

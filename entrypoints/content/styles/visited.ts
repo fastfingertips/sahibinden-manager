@@ -18,10 +18,6 @@ export const visitedStyles = `
     border-bottom: 1px solid #dce8f5 !important;
   }
 
-  #searchResultsTable tr.searchResultsItem.sm-visited-listing td:first-child {
-    border-left: 3px solid #3875ba !important;
-  }
-
   #searchResultsTable tr.searchResultsItem.sm-visited-listing:hover td {
     background-color: #e4eef9 !important;
   }
@@ -137,8 +133,7 @@ export const visitedStyles = `
     align-items: center !important;
     background-color: #f9f9f9 !important;
     border: 1px solid #dbdbdb !important;
-    border-left: 3px solid #3875ba !important;
-    border-radius: 0px !important;
+    border-radius: 2px !important;
     color: #333333 !important;
     padding: 10px 14px !important;
     margin: 10px 0 !important;

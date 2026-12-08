@@ -39,18 +39,18 @@ export const listingFilterStyles = `
   }
 
   .sm-listing-filter-btn.sm-has-active-filters {
-    border-color: #9bbce0 !important;
-    background-color: #f0f6fc !important;
-    color: #1e5288 !important;
+    border-color: #f98d01 !important;
+    background-color: #fffaf0 !important;
+    color: #b45309 !important;
   }
 
   .sm-listing-filter-btn.sm-has-active-filters svg {
-    color: #3875ba !important;
+    color: #f98d01 !important;
   }
 
   .sm-listing-filter-btn .sm-filter-badge {
     background-color: #eeeeee !important;
-    color: #555555 !important;
+    color: #666666 !important;
     font-size: 9.5px !important;
     font-weight: 700 !important;
     padding: 1px 5px !important;
@@ -59,7 +59,7 @@ export const listingFilterStyles = `
   }
 
   .sm-listing-filter-btn.sm-has-active-filters .sm-filter-badge {
-    background-color: #417abb !important;
+    background-color: #f98d01 !important;
     color: #ffffff !important;
   }
 
