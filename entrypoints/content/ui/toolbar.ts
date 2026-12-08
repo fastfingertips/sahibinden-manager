@@ -16,7 +16,9 @@ export const getOrCreateToolbarContainer = (): HTMLElement | null => {
     group.className = 'sm-toolbar-actions-group';
     const sortedTypes = sortedBar.querySelector('.sortedTypes');
     if (sortedTypes) {
-      sortedBar.insertBefore(group, sortedTypes);
+      // float:right düzeninde önce gelen öğe en sağda kaldığı için,
+      // Sahibinden'in mevcut kontrollerinin (.sortedTypes) hemen soluna yerleşmek üzere arkasına ekliyoruz.
+      sortedTypes.after(group);
     } else {
       sortedBar.appendChild(group);
     }

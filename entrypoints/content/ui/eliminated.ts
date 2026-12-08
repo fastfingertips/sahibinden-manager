@@ -305,12 +305,12 @@ export const setupDetailEliminated = (adId: string, title: string, url: string) 
 
   li.appendChild(link);
 
-  // Not aksiyonunun yanına yerleştir
+  // Tüm eklenti aksiyonlarını mevcut Sahibinden kontrollerinin solunda tut
   const noteAction = eventsList.querySelector('.sm-classified-note-action');
-  if (noteAction && noteAction.nextSibling) {
-    eventsList.insertBefore(li, noteAction.nextSibling);
+  if (noteAction) {
+    noteAction.after(li);
   } else {
-    eventsList.appendChild(li);
+    eventsList.insertBefore(li, eventsList.firstChild);
   }
 
   let dropdown: HTMLDivElement | null = null;
