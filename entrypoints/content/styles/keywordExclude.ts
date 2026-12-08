@@ -161,34 +161,56 @@ export const keywordExcludeStyles = `
   }
 
   .search-left .sm-exclude-tag {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 4px !important;
+    position: relative !important;
+    display: inline-block !important;
     max-width: 100% !important;
-    padding: 2px 6px !important;
-    font-size: 11px !important;
-    font-weight: 600 !important;
+    padding: 5px 25px 4px 7px !important;
+    font-family: SHBGroteskLegacy, Roboto, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.12px !important;
     color: #666666 !important;
     background-color: #eeeeee !important;
-    border: 1px solid #dedede !important;
+    border: none !important;
     border-radius: 2px !important;
     line-height: 14px !important;
-    word-break: break-word !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    box-sizing: border-box !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+  }
+
+  .search-left .sm-exclude-tag:hover {
+    background-color: #e0e0e0 !important;
+    color: #444444 !important;
   }
 
   .search-left .sm-exclude-tag-remove {
-    background: none !important;
+    position: absolute !important;
+    top: 50% !important;
+    right: 6px !important;
+    transform: translateY(-50%) !important;
+    width: 11px !important;
+    height: 11px !important;
+    background-color: #f98d01 !important;
     border: none !important;
-    padding: 0 1px !important;
+    border-radius: 1px !important;
+    padding: 0 !important;
     margin: 0 !important;
-    font-size: 13px !important;
-    line-height: 1 !important;
-    color: #666666 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 11px !important;
+    color: #ffffff !important;
     cursor: pointer !important;
   }
 
   .search-left .sm-exclude-tag-remove:hover {
-    color: #b91c1c !important;
+    background-color: #e07c00 !important;
+    color: #ffffff !important;
   }
 
   .search-left .sm-exclude-meta {
