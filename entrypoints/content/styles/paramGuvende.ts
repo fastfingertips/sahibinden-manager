@@ -6,9 +6,11 @@ export const paramGuvendeStyles = `
 
   html.sm-compact-param-guvende #searchResultsTable td.searchResultsTitleValue .paris-attribute-container,
   html.sm-compact-param-guvende table.searchResultsTable td.searchResultsTitleValue .paris-attribute-container {
-    position: absolute;
-    right: 12px;
-    bottom: 6px;
+    position: absolute !important;
+    top: auto !important;
+    right: 12px !important;
+    bottom: 8px !important;
+    left: auto !important;
     z-index: 4;
     display: inline-flex;
     align-items: center;
@@ -16,7 +18,7 @@ export const paramGuvendeStyles = `
     min-width: 18px;
     max-width: 18px;
     height: 18px;
-    margin: 0;
+    margin: 0 !important;
     overflow: hidden;
     background-position: 2px 50%;
     background-size: 14px 14px;
@@ -34,10 +36,11 @@ export const paramGuvendeStyles = `
   html.sm-compact-param-guvende.sm-compact-mini table.searchResultsTable td.searchResultsTitleValue .paris-attribute-container,
   html.sm-compact-param-guvende.sm-compact-hidden #searchResultsTable td.searchResultsTitleValue .paris-attribute-container,
   html.sm-compact-param-guvende.sm-compact-hidden table.searchResultsTable td.searchResultsTitleValue .paris-attribute-container {
-    right: 30px;
-    top: 50%;
-    bottom: auto;
-    transform: translateY(-50%);
+    top: auto !important;
+    right: 30px !important;
+    bottom: 9px !important;
+    left: auto !important;
+    transform: none !important;
   }
 
   html.sm-compact-param-guvende #searchResultsTable td.searchResultsTitleValue .paris-attribute-container .paris-attribute,

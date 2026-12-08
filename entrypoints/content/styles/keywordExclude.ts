@@ -11,12 +11,74 @@ export const keywordExcludeStyles = `
     flex-shrink: 0;
   }
 
+  .search-left .sm-exclude-keyword-section .collapseTitle,
+  .search-left .sm-exclude-category-section .collapseTitle {
+    padding-right: 48px;
+  }
+
+  .search-left .sm-exclude-info {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1px solid #94a3b8;
+    background-color: #ffffff;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 13px;
+    text-align: center;
+    cursor: help;
+    z-index: 6;
+    box-sizing: border-box;
+  }
+
+  .search-left .sm-exclude-info:hover,
+  .search-left .sm-exclude-info:focus-visible {
+    border-color: #438ed8;
+    color: #438ed8;
+    outline: none;
+  }
+
+  .search-left .sm-exclude-tooltip {
+    display: none;
+    position: absolute;
+    left: 22px;
+    top: -6px;
+    width: 245px;
+    padding: 9px 11px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    color: #334155;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: left;
+    white-space: normal;
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  .search-left .sm-exclude-info:hover .sm-exclude-tooltip,
+  .search-left .sm-exclude-info:focus-visible .sm-exclude-tooltip {
+    display: block;
+  }
+
   .search-left .sm-exclude-keyword-section.is-collapsed .collapseContent,
   .search-left .sm-exclude-category-section.is-collapsed .collapseContent {
     display: none;
   }
 
-  .search-left .filterByKeyword .sm-exclude-add-btn {
+  .search-left .filterByKeyword li .sm-exclude-add-btn {
+    display: none;
+  }
+
+  .search-left .filterByKeyword li:focus-within .sm-exclude-add-btn {
     display: inline-block;
   }
 
