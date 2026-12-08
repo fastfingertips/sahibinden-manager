@@ -45,6 +45,55 @@ export const getLastTimestamp = (
   return val.lastVisitedAt || val.visitedAt;
 };
 
+export const resolveFirstVisitedAt = (
+  firstVisitedAt: number | undefined,
+  commentCreatedAt: number | undefined,
+): number | undefined => {
+  if (!commentCreatedAt || commentCreatedAt <= 0) return firstVisitedAt;
+  if (!firstVisitedAt || firstVisitedAt <= 0) return commentCreatedAt;
+  return Math.min(firstVisitedAt, commentCreatedAt);
+};
+
+export const syncVisitedRecordsWithComments = (
+  records: StoredViewedListings,
+  comments: Record<string, ListingCommentItem>,
+): { records: StoredViewedListings; updated: boolean } => {
+  let updated = false;
+  let nextRecords: StoredViewedListings = records;
+
+  for (const [adId, comment] of Object.entries(comments)) {
+    const existing = records[adId];
+    if (!existing || !comment?.createdAt || comment.createdAt <= 0) continue;
+
+    const currentFirst = getFirstTimestamp(existing);
+    if (currentFirst !== undefined && comment.createdAt >= currentFirst) continue;
+
+    if (!updated) {
+      nextRecords = { ...records };
+      updated = true;
+    }
+
+    if (typeof existing === 'number') {
+      nextRecords[adId] = {
+        id: adId,
+        title: comment.title || 'İlan',
+        url: comment.url || '',
+        visitedAt: existing,
+        firstVisitedAt: comment.createdAt,
+        lastVisitedAt: existing,
+        visitCount: 1,
+      };
+    } else {
+      nextRecords[adId] = {
+        ...existing,
+        firstVisitedAt: comment.createdAt,
+      };
+    }
+  }
+
+  return { records: nextRecords, updated };
+};
+
 export const getVisitCount = (val: VisitedListingRecord | number | undefined): number => {
   if (!val) return 0;
   if (typeof val === 'number') return 1;
@@ -88,6 +137,12 @@ export const initVisitedTracking = async () => {
     cachedComments =
       (await storage.getItem<Record<string, ListingCommentItem>>('local:listing-comments')) || {};
     cachedNotes = (await storage.getItem<Record<string, ListingNote>>('local:listing-notes')) || {};
+
+    const initialSync = syncVisitedRecordsWithComments(cachedRecords, cachedComments);
+    if (initialSync.updated) {
+      cachedRecords = initialSync.records;
+      await storage.setItem('local:viewed-listings', cachedRecords);
+    }
 
     const highlightPref = await storage.getItem<boolean>('local:isVisitedHighlightEnabled');
     isHighlightEnabled = highlightPref !== false;
@@ -145,8 +200,13 @@ export const initVisitedTracking = async () => {
       }
     });
 
-    storage.watch<Record<string, ListingCommentItem>>('local:listing-comments', (newVal) => {
+    storage.watch<Record<string, ListingCommentItem>>('local:listing-comments', async (newVal) => {
       cachedComments = newVal || {};
+      const synced = syncVisitedRecordsWithComments(cachedRecords, cachedComments);
+      if (synced.updated) {
+        cachedRecords = synced.records;
+        await storage.setItem('local:viewed-listings', cachedRecords);
+      }
       setVisitedBadgeContext({
         comments: cachedComments,
         notes: cachedNotes,
@@ -195,7 +255,8 @@ export const initVisitedTracking = async () => {
     if (adId) {
       const existing = cachedRecords[adId];
       const now = Date.now();
-      const existingFirst = getFirstTimestamp(existing);
+      const commentCreatedAt = cachedComments[adId]?.createdAt;
+      const existingFirst = resolveFirstVisitedAt(getFirstTimestamp(existing), commentCreatedAt);
       const existingLast = getLastTimestamp(existing);
       const prevCount = getVisitCount(existing);
 
@@ -208,7 +269,7 @@ export const initVisitedTracking = async () => {
         url: window.location.href,
         visitedAt: now,
         lastVisitedAt: now,
-        firstVisitedAt: existingFirst || now,
+        firstVisitedAt: resolveFirstVisitedAt(existingFirst || now, commentCreatedAt) || now,
         visitCount: prevCount + 1,
       };
       await storage.setItem('local:viewed-listings', cachedRecords);
