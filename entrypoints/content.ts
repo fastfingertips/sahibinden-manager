@@ -26,6 +26,11 @@ import { initKeyboardNavigation } from './content/keyboardNav';
 import { initUnvisitedOpener, handleUnvisitedOpenerButton } from './content/unvisitedOpener';
 import { initListingFilter, handleListingFilterButton } from './content/listingFilter';
 import { initCompactView, handleCompactViewButton } from './content/compactView';
+import {
+  initKeywordExclude,
+  handleKeywordExcludeSidebar,
+  applyKeywordExclude,
+} from './content/keywordExclude';
 import { initDevBridge } from './content/devBridge';
 import { commonStyles } from './content/styles/common';
 import { gridStyles } from './content/styles/grid';
@@ -40,6 +45,7 @@ import { unvisitedOpenerStyles } from './content/styles/unvisitedOpener';
 import { eliminatedStyles } from './content/styles/eliminated';
 import { listingFilterStyles } from './content/styles/listingFilter';
 import { compactViewStyles } from './content/styles/compactView';
+import { keywordExcludeStyles } from './content/styles/keywordExclude';
 import { toolbarStyles } from './content/styles/toolbar';
 
 export default defineContentScript({
@@ -65,6 +71,7 @@ export default defineContentScript({
         ${eliminatedStyles}
         ${listingFilterStyles}
         ${compactViewStyles}
+        ${keywordExcludeStyles}
         ${toolbarStyles}
       `;
       document.head.appendChild(style);
@@ -81,6 +88,7 @@ export default defineContentScript({
     initUnvisitedOpener();
     initListingFilter();
     initCompactView();
+    initKeywordExclude();
     if (import.meta.env.DEV) {
       initDevBridge();
     }
@@ -121,6 +129,8 @@ export default defineContentScript({
       runSafe(() => handleUnvisitedOpenerButton());
       runSafe(() => handleListingFilterButton());
       runSafe(() => handleCompactViewButton());
+      runSafe(() => handleKeywordExcludeSidebar());
+      runSafe(() => applyKeywordExclude());
       runSafe(() => trackFilteredAds());
     };
 
@@ -148,7 +158,7 @@ export default defineContentScript({
       // Sadece eklentinin oluşturup DOM'a eklediği özel arayüz widget'ları
       return Boolean(
         el.closest(
-          '.sm-visited-badges, .sm-visited-badge, .sm-detail-visited-banner, .sm-detail-eliminated-banner, .sm-eliminated-dropdown, .sm-row-eliminate-btn, .sm-toolbar-actions-group, .sm-unvisited-opener-btn, .sm-unvisited-opener-container, .sm-listing-filter-btn, .sm-compact-toggle-btn, .sm-filter-modal-backdrop, .sm-filter-modal-dialog, .sm-toast-container, .sm-copy-btn, .sm-note-dialog, .sm-notes-modal, .sm-lightbox, .sm-page-thumb-dl, .sm-main-photo-dl',
+          '.sm-visited-badges, .sm-visited-badge, .sm-detail-visited-banner, .sm-detail-eliminated-banner, .sm-eliminated-dropdown, .sm-row-eliminate-btn, .sm-toolbar-actions-group, .sm-unvisited-opener-btn, .sm-unvisited-opener-container, .sm-listing-filter-btn, .sm-compact-toggle-btn, .sm-exclude-keyword-section, .sm-filter-modal-backdrop, .sm-filter-modal-dialog, .sm-toast-container, .sm-copy-btn, .sm-note-dialog, .sm-notes-modal, .sm-lightbox, .sm-page-thumb-dl, .sm-main-photo-dl',
         ),
       );
     };
