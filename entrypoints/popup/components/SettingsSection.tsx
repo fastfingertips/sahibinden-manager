@@ -1,4 +1,5 @@
 import { AppearanceSettingsGroup } from './AppearanceSettingsGroup';
+import { DataSyncSection } from './DataSyncSection';
 import { SettingItem, SettingSubItem } from './SettingItems';
 
 interface SettingsSectionProps {
@@ -424,5 +425,8 @@ export const SettingsSection = ({
         </div>
       )}
     </div>
+
+    {/* Grup 4: Veri Yedekleme ve Birleştirme */}
+    <DataSyncSection compact />
   </section>
 );

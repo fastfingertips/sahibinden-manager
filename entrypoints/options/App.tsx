@@ -6,23 +6,27 @@ import { SettingsSection } from '../popup/components/SettingsSection';
 import { NotesSection } from '../popup/components/NotesSection';
 import { EliminatedSection } from '../popup/components/EliminatedSection';
 import { HistorySection } from '../popup/components/HistorySection';
+import { DataSyncSection } from '../popup/components/DataSyncSection';
 import { AboutSection } from '../popup/components/AboutSection';
 import { Footer } from '../popup/components/Footer';
 
-const NAV_ITEMS: Array<{ id: TabType; label: string }> = [
+type OptionsTabType = TabType | 'backup';
+
+const NAV_ITEMS: Array<{ id: OptionsTabType; label: string }> = [
   { id: 'settings', label: 'Ayarlar' },
   { id: 'notes', label: 'İlan Notları' },
   { id: 'eliminated', label: 'Elenen İlanlar' },
   { id: 'history', label: 'Ziyaret Geçmişi' },
+  { id: 'backup', label: 'Yedekleme & Birleştirme' },
   { id: 'about', label: 'Hakkında' },
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabType>('settings');
+  const [activeTab, setActiveTab] = useState<OptionsTabType>('settings');
   const stats = useStats();
   const visual = useVisualSettings();
 
-  const getCount = (id: TabType): number | undefined => {
+  const getCount = (id: OptionsTabType): number | undefined => {
     if (id === 'notes') return stats.notesCount;
     if (id === 'eliminated') return stats.eliminatedCount;
     if (id === 'history') return stats.viewedCount;
@@ -209,6 +213,8 @@ export default function App() {
               fullHeight
             />
           )}
+
+          {activeTab === 'backup' && <DataSyncSection />}
 
           {activeTab === 'about' && <AboutSection />}
 

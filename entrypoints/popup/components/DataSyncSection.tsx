@@ -1,0 +1,180 @@
+import { useRef, useState } from 'react';
+import {
+  exportAllStorageBackup,
+  importBackupsIntoStorage,
+  parseBackupJson,
+  type SahibindenManagerBackup,
+} from '@/utils/backup';
+
+interface DataSyncSectionProps {
+  compact?: boolean;
+}
+
+export const DataSyncSection = ({ compact = false }: DataSyncSectionProps) => {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
+  const [includeSettings, setIncludeSettings] = useState(true);
+  const [isBusy, setIsBusy] = useState(false);
+  const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(
+    null,
+  );
+
+  const handleExport = async () => {
+    setIsBusy(true);
+    setFeedback(null);
+    try {
+      const backup = await exportAllStorageBackup();
+      const json = JSON.stringify(backup, null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = `sahibinden-manager-yedek-${dateStr}.json`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+
+      const viewedCount = Object.keys(backup.data.viewedListings).length;
+      const notesCount = Object.keys(backup.data.listingNotes).length;
+      const elimCount = Object.keys(backup.data.eliminatedListings).length;
+      setFeedback({
+        type: 'success',
+        text: `Yedek indirildi (${viewedCount} ziyaret, ${notesCount} not, ${elimCount} elenen).`,
+      });
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Yedek dışa aktarılamadı.',
+      });
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (files.length === 0) return;
+
+    setIsBusy(true);
+    setFeedback(null);
+    try {
+      const backups: SahibindenManagerBackup[] = [];
+      for (const file of files) {
+        const text = await file.text();
+        backups.push(parseBackupJson(text));
+      }
+
+      const summary = await importBackupsIntoStorage(backups, {
+        mode: importMode,
+        includeSettings,
+      });
+
+      setFeedback({
+        type: 'success',
+        text: `${files.length} dosya ${importMode === 'merge' ? 'birleştirildi' : 'yüklendi'}: ${summary.viewedTotal} ziyaret (+${summary.viewedAdded} yeni), ${summary.notesTotal} not (+${summary.notesAdded} yeni), ${summary.eliminatedTotal} elenen (+${summary.eliminatedAdded} yeni), ${summary.keywordsTotal} kelime, ${summary.categoriesTotal} kategori.`,
+      });
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Yedek dosyası okunamadı.',
+      });
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
+  return (
+    <section className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs space-y-3">
+      <div>
+        <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider">
+          Veri Yedekleme & Tarayıcılar Arası Birleştirme
+        </h2>
+        <p className="mt-1 text-[11.5px] text-[#666] dark:text-[#94a3b8] leading-snug">
+          Farklı tarayıcı veya bilgisayarlardaki ziyaret, not, eleme ve hariç tutma verilerinizi
+          JSON olarak dışa aktarıp tek bir yerde birleştirebilirsiniz (aynı anda birden fazla dosya
+          seçebilirsiniz).
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          disabled={isBusy}
+          onClick={handleExport}
+          className="px-3 py-1.5 rounded-xs bg-[#417abb] hover:bg-[#366196] dark:bg-[#2563eb] dark:hover:bg-[#1d4ed8] text-white text-[12px] font-semibold transition-colors cursor-pointer disabled:opacity-50"
+        >
+          Yedeği Dışa Aktar (.json)
+        </button>
+
+        <button
+          type="button"
+          disabled={isBusy}
+          onClick={() => fileInputRef.current?.click()}
+          className="px-3 py-1.5 rounded-xs bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#1e293b] border border-[#cbd5e1] dark:bg-[#0f172a] dark:hover:bg-[#334155] dark:text-[#f1f5f9] dark:border-[#475569] text-[12px] font-semibold transition-colors cursor-pointer disabled:opacity-50"
+        >
+          Yedek Yükle / Birleştir (.json)
+        </button>
+
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="application/json,.json"
+          multiple
+          onChange={handleFileChange}
+          className="hidden"
+        />
+      </div>
+
+      <div
+        className={`pt-2.5 border-t border-[#f0f0f0] dark:border-[#334155] flex ${
+          compact ? 'flex-col gap-2' : 'flex-wrap items-center justify-between gap-3'
+        } text-[11.5px]`}
+      >
+        <div className="flex items-center gap-3">
+          <label className="inline-flex items-center gap-1.5 cursor-pointer text-[#333] dark:text-[#cbd5e1]">
+            <input
+              type="radio"
+              name={`sm-import-mode-${compact ? 'c' : 'f'}`}
+              checked={importMode === 'merge'}
+              onChange={() => setImportMode('merge')}
+            />
+            <span>Birleştir (Önerilen)</span>
+          </label>
+          <label className="inline-flex items-center gap-1.5 cursor-pointer text-[#333] dark:text-[#cbd5e1]">
+            <input
+              type="radio"
+              name={`sm-import-mode-${compact ? 'c' : 'f'}`}
+              checked={importMode === 'replace'}
+              onChange={() => setImportMode('replace')}
+            />
+            <span>Üzerine Yaz</span>
+          </label>
+        </div>
+
+        <label className="inline-flex items-center gap-1.5 cursor-pointer text-[#555] dark:text-[#94a3b8]">
+          <input
+            type="checkbox"
+            checked={includeSettings}
+            onChange={(e) => setIncludeSettings(e.target.checked)}
+          />
+          <span>Eklenti ayarlarını da içe aktar</span>
+        </label>
+      </div>
+
+      {feedback && (
+        <div
+          className={`px-2.5 py-2 rounded-xs text-[11.5px] leading-snug border ${
+            feedback.type === 'success'
+              ? 'bg-[#f0fdf4] border-[#bbf7d0] text-[#166534] dark:bg-[#052e16]/50 dark:border-[#166534] dark:text-[#86efac]'
+              : 'bg-[#fef2f2] border-[#fecaca] text-[#991b1b] dark:bg-[#450a0a]/50 dark:border-[#991b1b] dark:text-[#fca5a5]'
+          }`}
+        >
+          {feedback.text}
+        </div>
+      )}
+    </section>
+  );
+};
