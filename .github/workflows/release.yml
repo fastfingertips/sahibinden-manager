@@ -4,18 +4,77 @@ on:
   push:
     tags:
       - 'v*.*.*'
+  schedule:
+    - cron: '0 3 * * *' # Her gun 03:00 UTC (06:00 TRT) yalnizca eklenti kodu degistiyse yayinlar
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
+  gate:
+    name: Release Gate
+    runs-on: ubuntu-latest
+    outputs:
+      should_release: ${{ steps.check.outputs.should_release }}
+      version: ${{ steps.check.outputs.version }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check release eligibility
+        id: check
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "Manual or tag trigger detected; proceeding with release v$VERSION."
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if git rev-parse "v$VERSION" >/dev/null 2>&1; then
+            echo "Tag v$VERSION already exists; skipping scheduled release."
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          LAST_TAG=$(git describe --tags --match 'v*.*.*' --abbrev=0 2>/dev/null || true)
+          if [ -z "$LAST_TAG" ]; then
+            echo "No previous v* tag found; proceeding with initial release v$VERSION."
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          CHANGED=$(git diff --name-only "$LAST_TAG"..HEAD -- \
+            entrypoints/ utils/ assets/ wxt.config.ts public/ \
+            ':!**/*.test.ts' ':!**/*.test.tsx')
+
+          if [ -z "$CHANGED" ]; then
+            echo "No extension runtime changes since $LAST_TAG; skipping scheduled release."
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "Extension changes detected since $LAST_TAG:"
+          echo "$CHANGED"
+          echo "should_release=true" >> "$GITHUB_OUTPUT"
+
   build-and-release:
+    name: Build, Release & Store Submit
+    needs: gate
+    if: needs.gate.outputs.should_release == 'true'
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -47,10 +106,21 @@ jobs:
       - name: Build and zip Firefox extension
         run: npm run zip:firefox
 
+      - name: Create version tag if missing
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        run: |
+          TAG="v${{ needs.gate.outputs.version }}"
+          if ! git rev-parse "$TAG" >/dev/null 2>&1; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git tag "$TAG"
+            git push origin "$TAG"
+          fi
+
       - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v3
         with:
+          tag_name: v${{ needs.gate.outputs.version }}
           files: |
             .output/*-chrome.zip
             .output/*-firefox.zip
