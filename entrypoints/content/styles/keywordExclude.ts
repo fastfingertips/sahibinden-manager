@@ -1,7 +1,6 @@
 export const keywordExcludeStyles = `
-  /* --- Sol Panel: Hariç Tutma Bölümleri (Sahibinden Native Yapıya Uyum) --- */
-  .search-left .sm-exclude-keyword-section .sm-exclude-brand-badge,
-  .search-left .sm-exclude-category-section .sm-exclude-brand-badge {
+  /* --- Sol Panel: Native filterByKeyword Yapısına Küçük Eklenti Uyumları --- */
+  .search-left .sm-exclude-brand-badge {
     display: inline-block;
     margin-left: 5px;
     padding: 1px 4px;
@@ -19,30 +18,8 @@ export const keywordExcludeStyles = `
     display: none;
   }
 
-  .search-left .sm-exclude-input-row {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    width: 170px;
-  }
-
-  .search-left .sm-exclude-input-row input.filterKeyword.sm-exclude-input {
-    float: none;
-    flex: 1;
-    min-width: 0;
-    width: auto;
-    height: 32px;
-    box-sizing: border-box;
-    margin: 0;
-  }
-
-  .search-left .sm-exclude-input-row button.filterByKeywordButton.sm-exclude-add-btn {
-    float: none;
+  .search-left .filterByKeyword .sm-exclude-add-btn {
     display: inline-block;
-    flex-shrink: 0;
-    margin: 0;
-    height: 32px;
-    line-height: 32px;
   }
 
   .search-left .sm-exclude-select {
@@ -65,8 +42,7 @@ export const keywordExcludeStyles = `
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    width: 170px;
-    margin-top: 8px;
+    padding: 8px 15px 0 0;
   }
 
   .search-left .sm-exclude-tags:empty {
@@ -122,8 +98,7 @@ export const keywordExcludeStyles = `
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 170px;
-    margin-top: 6px;
+    padding: 6px 15px 0 0;
     font-size: 11px;
     color: #666666;
   }

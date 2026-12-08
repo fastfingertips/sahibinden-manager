@@ -133,24 +133,24 @@ export const handleKeywordExcludeSidebar = (): void => {
   const sidebar = document.querySelector('.search-left');
   if (!sidebar) return;
 
-  const keywordSection = sidebar.querySelector('.search-filter-section.filterByKeyword');
+  const keywordSection = sidebar.querySelector(
+    '.search-filter-section.filterByKeyword:not(.sm-exclude-keyword-section):not(.sm-exclude-category-section)',
+  );
   const submitBtn = sidebar.querySelector('.search-submit');
   if (!keywordSection && !submitBtn) return;
 
   const section = document.createElement('div');
-  section.className = `search-filter-section ${SECTION_CLASS} clearfix`;
+  section.className = `search-filter-section filterByKeyword ${SECTION_CLASS} clearfix`;
   section.innerHTML = `
-    <dl>
+    <dl class="">
       <dt class="collapseTitle" title="Sahibinden Manager tarafından sağlanan kelime hariç tutma filtresi">
         Kelime hariç tut <span class="sm-exclude-brand-badge">SM</span>
       </dt>
       <dd class="collapseContent">
         <ul class="facetedSearchList">
           <li>
-            <div class="sm-exclude-input-row">
-              <input type="text" class="filterKeyword sm-exclude-input" placeholder="Örn: hasarlı, takas" aria-label="Hariç tutulacak kelimeler" />
-              <button type="button" class="btn btn-link filterByKeywordSubmit filterByKeywordButton sm-exclude-add-btn">Ekle</button>
-            </div>
+            <input type="text" class="filterKeyword filterByKeywordButtonText sm-exclude-input" placeholder="Örn: hasarlı, takas" aria-label="Hariç tutulacak kelimeler" />
+            <button type="button" class="btn btn-link filterByKeywordSubmit filterByKeywordButton sm-exclude-add-btn">Ekle</button>
             <div class="sm-exclude-tags"></div>
             <div class="sm-exclude-meta" style="display:none"></div>
           </li>

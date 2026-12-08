@@ -199,15 +199,17 @@ export const handleCategoryExcludeSidebar = (): void => {
   if (!sidebar) return;
 
   const categorySection = sidebar.querySelector('#searchResultLeft-category');
-  const keywordSection = sidebar.querySelector('.search-filter-section.filterByKeyword');
+  const keywordSection = sidebar.querySelector(
+    '.search-filter-section.filterByKeyword:not(.sm-exclude-keyword-section):not(.sm-exclude-category-section)',
+  );
   if (!categorySection && !keywordSection) return;
 
   const subcategories = getSidebarSubcategories();
 
   const section = document.createElement('div');
-  section.className = `search-filter-section ${SECTION_CLASS} clearfix`;
+  section.className = `search-filter-section filterByKeyword ${SECTION_CLASS} clearfix`;
   section.innerHTML = `
-    <dl>
+    <dl class="">
       <dt class="collapseTitle" title="Sahibinden Manager tarafından sağlanan kategori hariç tutma filtresi">
         Kategori hariç tut <span class="sm-exclude-brand-badge">SM</span>
       </dt>
@@ -227,10 +229,8 @@ export const handleCategoryExcludeSidebar = (): void => {
                   </select>`
                 : ''
             }
-            <div class="sm-exclude-input-row">
-              <input type="text" class="filterKeyword sm-exclude-input" placeholder="Örn: yedek parça" aria-label="Hariç tutulacak kategori" />
-              <button type="button" class="btn btn-link filterByKeywordSubmit filterByKeywordButton sm-exclude-add-btn">Ekle</button>
-            </div>
+            <input type="text" class="filterKeyword filterByKeywordButtonText sm-exclude-input" placeholder="Örn: yedek parça" aria-label="Hariç tutulacak kategori" />
+            <button type="button" class="btn btn-link filterByKeywordSubmit filterByKeywordButton sm-exclude-add-btn">Ekle</button>
             <div class="sm-exclude-tags"></div>
             <div class="sm-exclude-meta" style="display:none"></div>
           </li>
