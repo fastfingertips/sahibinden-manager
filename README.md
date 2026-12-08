@@ -10,23 +10,24 @@
 
 > **[Chrome Web Store'dan Yükle](https://chromewebstore.google.com/detail/sahibinden-manager/clmhdfffongojikfoeficbgkddkhobkc)** — Tek tıkla kurun, güncellemeleri otomatik alın.
 
-![Sahibinden Manager Önizleme](assets/store/screenshot-1280x800.png)
-
 ---
 
-## Özellik Özeti
+## Özellikler
 
-| Modül                           | Açıklama                                                                                                                             |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **Kompakt Liste Görünümü**      | **Mini Resim** (hover ile 3.5x önizleme) ve **Resimsiz** (ultra kompakt tablo) modları ile tek ekranda çok daha fazla ilan inceleme. |
-| **Ziyaret Takibi & Rozetler**   | İncelenen ilanları satır hizasını bozmadan ilk/son ziyaret zamanı ve ziyaret sayısı rozetleriyle otomatik işaretleme.                |
-| **Tek Tıkla İlan Eleme**        | Arama listesi satırında veya detay sayfasında tek tıkla ilan eleme, isteğe bağlı eleme nedeni ekleme ve listeden gizleme.            |
-| **İlan Filtreleme Penceresi**   | Elenen, ziyaret edilen, yenilenmiş cihaz (Yepy) ve reklam satırlarını ayrı bir filtre penceresinden anlık gizleme/gösterme.          |
-| **Kelime & Kategori Hariç Tut** | Sol kenar çubuğundan istenmeyen kelimeleri ve alt kategorileri tek tıkla hariç tutarak arama sonuçlarından anında gizleme.           |
-| **Ziyaret Edilmemişleri Aç**    | Sayfadaki incelenmemiş ilanları tek tıkla veya `U` kısayoluyla arka plan sekmelerinde toplu açma.                                    |
-| **Kişisel Not Defteri**         | İlan detayında not ekleme/düzenleme, arama listesinde not rozeti ve popup üzerinden tüm notları yönetme.                             |
-| **Fiyat Geçmişi & Soru-Cevap**  | Fiyat değişim özeti, soru-cevap yanıtlarını otomatik genişletme ve yapılandırılmış ilan verisini Markdown olarak kopyalama.          |
-| **Fotoğraf İndirici & Klavye**  | İlan görsellerini yüksek çözünürlükte (`x16`) indirme, `Yukarı/Aşağı` ok tuşları ve `Enter` ile hızlı gezinme.                       |
+- **Kompakt Liste Görünümü:** Standart, **Mini Resim** (hover ile büyütülmüş önizleme) ve **Resimsiz** modları ile tek ekranda çok daha fazla ilan inceleme.
+- **Ziyaret Takibi & Akıllı Rozetler:** İncelenen ilanları yalnızca ihtiyaç olduğunda açılan ayrı **Takip** sütununda ilk/son kontrol zamanı, not, soru ve eleme rozetleriyle işaretleme (ilk ve son ziyaret aynı zamandaysa tek rozet gösterilir).
+- **Sütun Gizleme / Gösterme:** Arama tablosundaki sütunları sağ kenarlıklarından tek tıkla gizleme ve araç çubuğundaki sütun menüsünden geri açma.
+- **Param Güvende İkon Daraltma:** Arama sonuçlarında "Param Güvende" etiketini sağ kenarda yalnızca ikon olarak gösterip üzerine gelince sola doğru genişletme (ayarlanabilir).
+- **Fiyat Sütunu Isı Haritası:** Sayfadaki görünür ilanların fiyatlarını ucuzdan (yeşil) pahalıya (kırmızı) doğru koşullu arka plan rengiyle vurgulama (isteğe bağlı).
+- **Tek Tıkla İlan Eleme:** Arama listesi satırında veya detay sayfasında tek tıkla ilan eleme, isteğe bağlı eleme nedeni ekleme ve listeden gizleme.
+- **İlan Filtreleme Penceresi:** Elenen, ziyaret edilen, yenilenmiş cihaz (Yepy) ve reklam/doping satırlarını anlık gizleme veya geri açma.
+- **Kelime & Kategori Hariç Tutma:** Sol kenar çubuğundan istenmeyen kelimeleri ve alt kategorileri ekleyerek sonuçlardan anlık gizleme.
+- **Ziyaret Edilmemiş İlanları Toplu Açma:** Sayfadaki incelenmemiş ilanları tek tıkla veya `U` kısayoluyla arka plan sekmelerinde açma.
+- **Kişisel Not Defteri:** İlan detayında not alma, arama listesinde not rozeti görüntüleme ve kontrol panelinden tüm notları yönetme.
+- **Fiyat Geçmişi & Soru-Cevap:** Favori fiyat tarihçesinde oransal değişim analizi, soru-cevap yanıtlarını otomatik genişletme ve yapılandırılmış ilan verisini Markdown olarak kopyalama.
+- **Fotoğraf İndirici & Klavye Gezinimi:** İlan görsellerini yüksek çözünürlükte indirme, `Yukarı/Aşağı` ok tuşları ve `Enter` ile hızlı gezinme.
+- **Tam Sayfa Web Paneli & Sistem Teması:** Popup'ın yanı sıra tarayıcı sekmesinde tam sayfa yönetim paneli (`Tam Sayfa`) ve sistem temasına (`Açık`/`Koyu`) otomatik uyum.
+- **Çoklu Tarayıcı Yedekleme & Birleştirme:** Ziyaret, not, eleme, filtre ve ayarları JSON olarak dışa aktarma; farklı tarayıcılardan alınan birden fazla yedek dosyasını çakışmasız birleştirme.
 
 ---
 
@@ -54,27 +55,7 @@ npm run build:firefox  # Firefox (.output/firefox-mv2)
 
 ---
 
-## Proje Mimarisi
-
-```text
-sahibinden-manager/
-├── entrypoints/
-│   ├── background.ts        # Sekme açma ve görsel indirme servis çalışanı
-│   ├── content.ts           # Ana içerik betiği ve DOM gözlemleyici (AJAX uyumlu)
-│   ├── content/             # Özellik modülleri (compactView, listingFilter, tracker, ui/, styles/)
-│   └── popup/               # React 19 + Tailwind CSS v4 kontrol paneli
-├── utils/                   # Tarih biçimlendirme, pano ve birim testleri
-├── public/                  # Vektörel logo ve çoklu çözünürlük simgeleri
-└── .github/workflows/       # CI kalite kapıları ve otomatik Release akışı
-```
-
----
-
-## Geliştirme ve Kalite Standartları
-
-- **Altyapı:** [WXT](https://wxt.dev/), React 19, TypeScript, Tailwind CSS v4
-- **Test & Analiz:** Vitest, ESLint, Prettier, `tsc --noEmit`, `jscpd`
-- **Otomasyon:** Husky + `lint-staged`, GitHub Actions (Chrome & Firefox derleme doğrulaması), Dependabot
+## Geliştirme
 
 Katkıda bulunmak için [CONTRIBUTING.md](CONTRIBUTING.md) rehberini inceleyebilirsiniz.
 

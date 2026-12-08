@@ -1,7 +1,7 @@
 import { formatDate as formatVisitedDate, formatTimeAgo } from '@/utils/date';
 import type { ListingCommentItem } from '../cqa';
 import { extractAdIdFromElement, isClassicSearchView } from '../utils';
-import { ensureTrackingColumnStructure, getOrCreateTrackingCell } from './trackingColumn';
+import { getOrCreateTrackingCell, syncTrackingColumnVisibility } from './trackingColumn';
 
 export { formatVisitedDate, formatTimeAgo };
 
@@ -329,24 +329,23 @@ export const highlightVisitedListings = (
 
   // 1. Klasik Liste Görünümü (#searchResultsTable tr.searchResultsItem)
   if (isClassicSearchView()) {
-    document
-      .querySelectorAll('#searchResultsTable, table.searchResultsTable')
-      .forEach((table) => ensureTrackingColumnStructure(table));
+    const tables = document.querySelectorAll('#searchResultsTable, table.searchResultsTable');
+    tables.forEach((table) => {
+      const listRows = table.querySelectorAll<HTMLTableRowElement>('tbody tr.searchResultsItem');
+      listRows.forEach((row) => {
+        if (row.classList.contains('nativeAd') || row.classList.contains('classicNativeAd')) return;
+        const trackingCell = getOrCreateTrackingCell(row);
+        const titleLink =
+          row.querySelector<HTMLAnchorElement>('td.searchResultsTitleValue a.classifiedTitle') ||
+          row.querySelector<HTMLAnchorElement>(
+            'td.searchResultsTitleValue a.refurbishment-classified-url',
+          ) ||
+          row.querySelector<HTMLAnchorElement>('td.searchResultsTitleValue a') ||
+          row.querySelector<HTMLAnchorElement>('a.classifiedTitle');
+        applyListingHighlight(row, titleLink, trackingCell);
+      });
 
-    const listRows = document.querySelectorAll<HTMLTableRowElement>(
-      '#searchResultsTable tr.searchResultsItem, table.searchResultsTable tr.searchResultsItem',
-    );
-    listRows.forEach((row) => {
-      if (row.classList.contains('nativeAd') || row.classList.contains('classicNativeAd')) return;
-      const trackingCell = getOrCreateTrackingCell(row);
-      const titleLink =
-        row.querySelector<HTMLAnchorElement>('td.searchResultsTitleValue a.classifiedTitle') ||
-        row.querySelector<HTMLAnchorElement>(
-          'td.searchResultsTitleValue a.refurbishment-classified-url',
-        ) ||
-        row.querySelector<HTMLAnchorElement>('td.searchResultsTitleValue a') ||
-        row.querySelector<HTMLAnchorElement>('a.classifiedTitle');
-      applyListingHighlight(row, titleLink, trackingCell);
+      syncTrackingColumnVisibility(table);
     });
   }
 

@@ -38,6 +38,7 @@ import {
 } from './content/categoryExclude';
 import { initParamGuvende, applyParamGuvendeMode } from './content/paramGuvende';
 import { initPriceHeatmap, applyPriceHeatmap } from './content/priceHeatmap';
+import { initColumnToggle, applyColumnToggles } from './content/columnToggle';
 import { initDevBridge } from './content/devBridge';
 import { commonStyles } from './content/styles/common';
 import { gridStyles } from './content/styles/grid';
@@ -56,6 +57,7 @@ import { keywordExcludeStyles } from './content/styles/keywordExclude';
 import { toolbarStyles } from './content/styles/toolbar';
 import { paramGuvendeStyles } from './content/styles/paramGuvende';
 import { priceHeatmapStyles } from './content/styles/priceHeatmap';
+import { columnToggleStyles } from './content/styles/columnToggle';
 
 export default defineContentScript({
   matches: ['*://*.sahibinden.com/*'],
@@ -84,6 +86,7 @@ export default defineContentScript({
         ${toolbarStyles}
         ${paramGuvendeStyles}
         ${priceHeatmapStyles}
+        ${columnToggleStyles}
       `;
       document.head.appendChild(style);
     };
@@ -103,6 +106,7 @@ export default defineContentScript({
     initCategoryExclude();
     initParamGuvende();
     initPriceHeatmap();
+    initColumnToggle();
     if (import.meta.env.DEV || import.meta.env.VITE_SM_QA === 'true') {
       initDevBridge();
     }
@@ -149,6 +153,7 @@ export default defineContentScript({
       runSafe(() => applyCategoryExclude());
       runSafe(() => applyParamGuvendeMode());
       runSafe(() => applyPriceHeatmap());
+      runSafe(() => applyColumnToggles());
       runSafe(() => trackFilteredAds());
     };
 
@@ -176,7 +181,7 @@ export default defineContentScript({
       // Sadece eklentinin oluşturup DOM'a eklediği özel arayüz widget'ları
       return Boolean(
         el.closest(
-          '.sm-visited-badges, .sm-visited-badge, .sm-tracking-cell, .sm-tracking-header, .sm-detail-visited-banner, .sm-detail-eliminated-banner, .sm-eliminated-dropdown, .sm-row-eliminate-btn, .sm-toolbar-actions-group, .sm-unvisited-opener-btn, .sm-unvisited-opener-container, .sm-listing-filter-btn, .sm-compact-toggle-btn, .sm-exclude-keyword-section, .sm-exclude-category-section, .sm-filter-modal-backdrop, .sm-filter-modal-dialog, .sm-toast-container, .sm-copy-btn, .sm-note-dialog, .sm-notes-modal, .sm-lightbox, .sm-page-thumb-dl, .sm-main-photo-dl',
+          '.sm-visited-badges, .sm-visited-badge, .sm-tracking-cell, .sm-tracking-header, .sm-detail-visited-banner, .sm-detail-eliminated-banner, .sm-eliminated-dropdown, .sm-row-eliminate-btn, .sm-toolbar-actions-group, .sm-unvisited-opener-btn, .sm-unvisited-opener-container, .sm-listing-filter-btn, .sm-compact-toggle-btn, .sm-col-edge-toggle, .sm-columns-btn-wrap, .sm-exclude-keyword-section, .sm-exclude-category-section, .sm-filter-modal-backdrop, .sm-filter-modal-dialog, .sm-toast-container, .sm-copy-btn, .sm-note-dialog, .sm-notes-modal, .sm-lightbox, .sm-page-thumb-dl, .sm-main-photo-dl',
         ),
       );
     };

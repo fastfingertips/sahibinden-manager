@@ -26,6 +26,42 @@ export const ensureTrackingColumnStructure = (table: Element): void => {
   });
 };
 
+export const removeTrackingColumnStructure = (table: Element): void => {
+  table.querySelector('thead tr > td.sm-tracking-header')?.remove();
+  table.querySelectorAll('tbody tr > td.sm-tracking-cell').forEach((cell) => cell.remove());
+  table
+    .querySelectorAll<HTMLTableCellElement>('tbody tr td[data-sm-colspan-adjusted="true"]')
+    .forEach((cell) => {
+      const span = parseInt(cell.getAttribute('colspan') || '0', 10);
+      if (span > 1) {
+        cell.setAttribute('colspan', String(span - 1));
+      }
+      delete cell.dataset.smColspanAdjusted;
+    });
+};
+
+export const syncTrackingColumnVisibility = (table: Element): void => {
+  const listRows = table.querySelectorAll<HTMLTableRowElement>('tbody tr.searchResultsItem');
+  const hasVisibleTrackingBadge = Array.from(listRows).some((row) => {
+    if (
+      row.classList.contains('nativeAd') ||
+      row.classList.contains('classicNativeAd') ||
+      row.classList.contains('sm-excluded-keyword-listing') ||
+      row.classList.contains('sm-excluded-category-listing') ||
+      row.style.display === 'none'
+    ) {
+      return false;
+    }
+    return Boolean(row.querySelector('td.sm-tracking-cell .sm-visited-badge'));
+  });
+
+  if (hasVisibleTrackingBadge) {
+    ensureTrackingColumnStructure(table);
+  } else {
+    removeTrackingColumnStructure(table);
+  }
+};
+
 export const getOrCreateTrackingCell = (row: HTMLTableRowElement): HTMLTableCellElement => {
   const existing = row.querySelector<HTMLTableCellElement>(':scope > td.sm-tracking-cell');
   if (existing) return existing;
