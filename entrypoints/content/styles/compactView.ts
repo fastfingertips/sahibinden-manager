@@ -93,7 +93,7 @@ export const compactViewStyles = `
     width: 52px !important;
     min-width: 52px !important;
     max-width: 52px !important;
-    padding: 2px 4px !important;
+    padding: 0 4px !important;
     text-align: center !important;
     position: relative !important;
     overflow: hidden;
@@ -144,6 +144,7 @@ export const compactViewStyles = `
   html.sm-compact-mini table.searchResultsTable td.sm-tracking-cell .sm-visited-badges {
     flex-direction: row;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 2px;
   }
 
@@ -217,6 +218,7 @@ export const compactViewStyles = `
   html.sm-compact-hidden table.searchResultsTable td.sm-tracking-cell .sm-visited-badges {
     flex-direction: row;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 2px;
   }
 

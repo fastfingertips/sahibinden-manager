@@ -59,17 +59,18 @@ export const visitedStyles = `
   /* --- Liste Görünümü: Ayrı Takip Sütunu --- */
   #searchResultsTable td.sm-tracking-header,
   table.searchResultsTable td.sm-tracking-header {
-    width: 94px;
-    min-width: 94px;
-    text-align: left;
+    width: 100px;
+    min-width: 100px;
+    text-align: center;
     white-space: nowrap;
   }
 
   #searchResultsTable td.sm-tracking-cell,
   table.searchResultsTable td.sm-tracking-cell {
-    width: 94px;
-    min-width: 94px;
+    width: 100px;
+    min-width: 100px;
     padding: 4px 6px;
+    text-align: center;
     vertical-align: middle;
   }
 
@@ -78,7 +79,7 @@ export const visitedStyles = `
     position: static;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 3px;
     white-space: normal;
   }
