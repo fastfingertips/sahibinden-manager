@@ -24,6 +24,7 @@ export interface SahibindenManagerBackup {
 export const BACKUP_SETTING_KEYS = [
   'local:isFullGridEnabled',
   'local:compactViewMode',
+  'local:hidden-search-columns',
   'local:sm-downloader-enabled',
   'local:isVisitedHighlightEnabled',
   'local:isVisitedLastBadgeEnabled',
@@ -86,6 +87,18 @@ export const parseBackupJson = (rawText: string): SahibindenManagerBackup => {
     excludedCategories: Array.isArray(rawData.excludedCategories)
       ? (rawData.excludedCategories as ExcludedCategoryBackupItem[])
       : [],
+    filteredAdsCount:
+      typeof rawData.filteredAdsCount === 'number' &&
+      Number.isFinite(rawData.filteredAdsCount) &&
+      rawData.filteredAdsCount >= 0
+        ? rawData.filteredAdsCount
+        : 0,
+    filteredRefurbishedCount:
+      typeof rawData.filteredRefurbishedCount === 'number' &&
+      Number.isFinite(rawData.filteredRefurbishedCount) &&
+      rawData.filteredRefurbishedCount >= 0
+        ? rawData.filteredRefurbishedCount
+        : 0,
   };
 
   const settings = isPlainObject(parsed.settings) ? parsed.settings : {};
@@ -109,6 +122,8 @@ export const readCurrentBackupData = async (): Promise<BackupDataPayload> => {
     ignoredRefurbishedIds,
     excludedKeywords,
     excludedCategories,
+    filteredAdsCount,
+    filteredRefurbishedCount,
   ] = await Promise.all([
     storage.getItem<Record<string, ViewedBackupValue>>('local:viewed-listings'),
     storage.getItem<Record<string, TimestampedBackupRecord>>('local:listing-notes'),
@@ -117,6 +132,8 @@ export const readCurrentBackupData = async (): Promise<BackupDataPayload> => {
     storage.getItem<Record<string, boolean>>('local:ignored-refurbished-ids'),
     storage.getItem<string[]>('local:excluded-keywords'),
     storage.getItem<ExcludedCategoryBackupItem[]>('local:excluded-categories'),
+    storage.getItem<number>('local:filtered-ads-count'),
+    storage.getItem<number>('local:filtered-yepy-count'),
   ]);
 
   return {
@@ -127,6 +144,9 @@ export const readCurrentBackupData = async (): Promise<BackupDataPayload> => {
     ignoredRefurbishedIds: ignoredRefurbishedIds || {},
     excludedKeywords: Array.isArray(excludedKeywords) ? excludedKeywords : [],
     excludedCategories: Array.isArray(excludedCategories) ? excludedCategories : [],
+    filteredAdsCount: typeof filteredAdsCount === 'number' ? filteredAdsCount : 0,
+    filteredRefurbishedCount:
+      typeof filteredRefurbishedCount === 'number' ? filteredRefurbishedCount : 0,
   };
 };
 
@@ -166,6 +186,8 @@ export const importBackupsIntoStorage = async (
           ignoredRefurbishedIds: {},
           excludedKeywords: [],
           excludedCategories: [],
+          filteredAdsCount: 0,
+          filteredRefurbishedCount: 0,
         }
       : await readCurrentBackupData();
 
@@ -179,6 +201,8 @@ export const importBackupsIntoStorage = async (
     commentsTotal: Object.keys(targetData.listingComments).length,
     keywordsTotal: targetData.excludedKeywords.length,
     categoriesTotal: targetData.excludedCategories.length,
+    filteredAdsCount: targetData.filteredAdsCount ?? 0,
+    filteredRefurbishedCount: targetData.filteredRefurbishedCount ?? 0,
   };
 
   let totalViewedAdded = 0;
@@ -207,13 +231,15 @@ export const importBackupsIntoStorage = async (
     storage.setItem('local:ignored-refurbished-ids', targetData.ignoredRefurbishedIds),
     storage.setItem('local:excluded-keywords', targetData.excludedKeywords),
     storage.setItem('local:excluded-categories', targetData.excludedCategories),
+    storage.setItem('local:filtered-ads-count', targetData.filteredAdsCount ?? 0),
+    storage.setItem('local:filtered-yepy-count', targetData.filteredRefurbishedCount ?? 0),
   ]);
 
   if (options.includeSettings && backups.length > 0) {
-    const latestSettings = backups[backups.length - 1].settings;
+    const mergedSettings = Object.assign({}, ...backups.map((b) => b.settings));
     const validKeySet = new Set<string>(BACKUP_SETTING_KEYS);
     await Promise.all(
-      Object.entries(latestSettings)
+      Object.entries(mergedSettings)
         .filter(([key]) => validKeySet.has(key))
         .map(([key, val]) => storage.setItem(key as `local:${string}`, val)),
     );

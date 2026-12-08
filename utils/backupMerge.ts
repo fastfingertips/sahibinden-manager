@@ -30,6 +30,8 @@ export interface BackupDataPayload {
   ignoredRefurbishedIds: Record<string, boolean>;
   excludedKeywords: string[];
   excludedCategories: ExcludedCategoryBackupItem[];
+  filteredAdsCount?: number;
+  filteredRefurbishedCount?: number;
 }
 
 export interface MergeSummary {
@@ -42,6 +44,8 @@ export interface MergeSummary {
   commentsTotal: number;
   keywordsTotal: number;
   categoriesTotal: number;
+  filteredAdsCount: number;
+  filteredRefurbishedCount: number;
 }
 
 export const isPlainObject = (val: unknown): val is Record<string, unknown> =>
@@ -235,6 +239,12 @@ export const mergeBackupData = (
     incoming.excludedCategories,
   );
 
+  const filteredAdsCount = Math.max(current.filteredAdsCount ?? 0, incoming.filteredAdsCount ?? 0);
+  const filteredRefurbishedCount = Math.max(
+    current.filteredRefurbishedCount ?? 0,
+    incoming.filteredRefurbishedCount ?? 0,
+  );
+
   const merged: BackupDataPayload = {
     viewedListings: viewed.merged,
     listingNotes: notes.merged,
@@ -243,6 +253,8 @@ export const mergeBackupData = (
     ignoredRefurbishedIds,
     excludedKeywords,
     excludedCategories,
+    filteredAdsCount,
+    filteredRefurbishedCount,
   };
 
   return {
@@ -257,6 +269,8 @@ export const mergeBackupData = (
       commentsTotal: Object.keys(merged.listingComments).length,
       keywordsTotal: merged.excludedKeywords.length,
       categoriesTotal: merged.excludedCategories.length,
+      filteredAdsCount,
+      filteredRefurbishedCount,
     },
   };
 };

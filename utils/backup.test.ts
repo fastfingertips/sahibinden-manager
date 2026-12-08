@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BACKUP_SETTING_KEYS,
   mergeBackupData,
   mergeExcludedCategories,
   mergeExcludedKeywords,
@@ -106,6 +107,8 @@ describe('utils/backup', () => {
 
     const parsed = parseBackupJson(raw);
     expect(parsed.data.excludedKeywords).toEqual(['takas']);
+    expect(parsed.data.filteredAdsCount).toBe(0);
+    expect(parsed.data.filteredRefurbishedCount).toBe(0);
 
     const { summary } = mergeBackupData(emptyPayload, emptyPayload);
     expect(summary.viewedTotal).toBe(1);
@@ -113,5 +116,38 @@ describe('utils/backup', () => {
 
     expect(() => parseBackupJson('not json')).toThrow();
     expect(() => parseBackupJson('{"app":"other","data":{}}')).toThrow();
+  });
+
+  it('merges filtered ad and yepy counters via max and includes hidden columns key', () => {
+    const first: BackupDataPayload = {
+      viewedListings: {},
+      listingNotes: {},
+      eliminatedListings: {},
+      listingComments: {},
+      ignoredRefurbishedIds: { '55': true },
+      excludedKeywords: [],
+      excludedCategories: [],
+      filteredAdsCount: 3989,
+      filteredRefurbishedCount: 62,
+    };
+    const second: BackupDataPayload = {
+      viewedListings: {},
+      listingNotes: {},
+      eliminatedListings: {},
+      listingComments: {},
+      ignoredRefurbishedIds: { '66': true },
+      excludedKeywords: [],
+      excludedCategories: [],
+      filteredAdsCount: 2233,
+      filteredRefurbishedCount: 347,
+    };
+
+    const { merged, summary } = mergeBackupData(first, second);
+    expect(merged.filteredAdsCount).toBe(3989);
+    expect(merged.filteredRefurbishedCount).toBe(347);
+    expect(summary.filteredAdsCount).toBe(3989);
+    expect(summary.filteredRefurbishedCount).toBe(347);
+    expect(merged.ignoredRefurbishedIds).toEqual({ '55': true, '66': true });
+    expect(BACKUP_SETTING_KEYS).toContain('local:hidden-search-columns');
   });
 });

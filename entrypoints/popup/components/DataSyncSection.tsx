@@ -39,9 +39,11 @@ export const DataSyncSection = ({ compact = false }: DataSyncSectionProps) => {
       const viewedCount = Object.keys(backup.data.viewedListings).length;
       const notesCount = Object.keys(backup.data.listingNotes).length;
       const elimCount = Object.keys(backup.data.eliminatedListings).length;
+      const filteredCount =
+        (backup.data.filteredAdsCount ?? 0) + (backup.data.filteredRefurbishedCount ?? 0);
       setFeedback({
         type: 'success',
-        text: `Yedek indirildi (${viewedCount} ziyaret, ${notesCount} not, ${elimCount} elenen).`,
+        text: `Yedek indirildi (${viewedCount} ziyaret, ${notesCount} not, ${elimCount} elenen, ${filteredCount} reklam/yepy).`,
       });
     } catch (err) {
       setFeedback({
@@ -72,9 +74,10 @@ export const DataSyncSection = ({ compact = false }: DataSyncSectionProps) => {
         includeSettings,
       });
 
+      const totalFiltered = summary.filteredAdsCount + summary.filteredRefurbishedCount;
       setFeedback({
         type: 'success',
-        text: `${files.length} dosya ${importMode === 'merge' ? 'birleştirildi' : 'yüklendi'}: ${summary.viewedTotal} ziyaret (+${summary.viewedAdded} yeni), ${summary.notesTotal} not (+${summary.notesAdded} yeni), ${summary.eliminatedTotal} elenen (+${summary.eliminatedAdded} yeni), ${summary.keywordsTotal} kelime, ${summary.categoriesTotal} kategori.`,
+        text: `${files.length} dosya ${importMode === 'merge' ? 'birleştirildi' : 'yüklendi'}: ${summary.viewedTotal} ziyaret (+${summary.viewedAdded} yeni), ${summary.notesTotal} not (+${summary.notesAdded} yeni), ${summary.eliminatedTotal} elenen (+${summary.eliminatedAdded} yeni), ${summary.keywordsTotal} kelime, ${summary.categoriesTotal} kategori, ${totalFiltered} reklam/yepy.`,
       });
     } catch (err) {
       setFeedback({
