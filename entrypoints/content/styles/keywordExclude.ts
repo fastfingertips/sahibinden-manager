@@ -1,6 +1,7 @@
 export const keywordExcludeStyles = `
-  /* --- Sol Panel: Kelime Hariç Tut (Sahibinden Manager) --- */
-  .search-left .sm-exclude-keyword-section {
+  /* --- Sol Panel: Kelime / Kategori Hariç Tut (Sahibinden Manager) --- */
+  .search-left .sm-exclude-keyword-section,
+  .search-left .sm-exclude-category-section {
     width: 200px !important;
     margin: 0 0 2px 0 !important;
     padding: 0 !important;
@@ -10,7 +11,8 @@ export const keywordExcludeStyles = `
     box-sizing: border-box !important;
   }
 
-  .search-left .sm-exclude-keyword-section dl {
+  .search-left .sm-exclude-keyword-section dl,
+  .search-left .sm-exclude-category-section dl {
     width: 200px !important;
     background-color: #f4f4f4 !important;
     border-bottom: 1px solid #e6e6e6 !important;
@@ -19,6 +21,26 @@ export const keywordExcludeStyles = `
     padding: 0 !important;
     margin: 0 !important;
     box-sizing: border-box !important;
+  }
+
+  .search-left .sm-exclude-select {
+    width: 100% !important;
+    height: 28px !important;
+    margin-bottom: 5px !important;
+    padding: 3px 6px !important;
+    font-family: SHBGroteskLegacy, Roboto, sans-serif !important;
+    font-size: 11.5px !important;
+    color: #292d2e !important;
+    background-color: #ffffff !important;
+    border: 1px solid #c0c0c0 !important;
+    border-radius: 2px !important;
+    box-sizing: border-box !important;
+    outline: none !important;
+    cursor: pointer !important;
+  }
+
+  .search-left .sm-exclude-select:focus {
+    border-color: #438ed8 !important;
   }
 
   .search-left .sm-exclude-title {
@@ -63,11 +85,13 @@ export const keywordExcludeStyles = `
     line-height: 1 !important;
   }
 
-  .search-left .sm-exclude-keyword-section.is-collapsed .sm-exclude-chevron {
+  .search-left .sm-exclude-keyword-section.is-collapsed .sm-exclude-chevron,
+  .search-left .sm-exclude-category-section.is-collapsed .sm-exclude-chevron {
     transform: rotate(-90deg) !important;
   }
 
-  .search-left .sm-exclude-keyword-section.is-collapsed .sm-exclude-content {
+  .search-left .sm-exclude-keyword-section.is-collapsed .sm-exclude-content,
+  .search-left .sm-exclude-category-section.is-collapsed .sm-exclude-content {
     display: none !important;
   }
 
@@ -190,7 +214,11 @@ export const keywordExcludeStyles = `
   #searchResultsTable tr.searchResultsItem.sm-excluded-keyword-listing,
   table.searchResultsTable tr.searchResultsItem.sm-excluded-keyword-listing,
   #searchResultsGallery td.searchResultsGalleryItem.sm-excluded-keyword-listing,
-  table.searchResultsGallery td.searchResultsGalleryItem.sm-excluded-keyword-listing {
+  table.searchResultsGallery td.searchResultsGalleryItem.sm-excluded-keyword-listing,
+  #searchResultsTable tr.searchResultsItem.sm-excluded-category-listing,
+  table.searchResultsTable tr.searchResultsItem.sm-excluded-category-listing,
+  #searchResultsGallery td.searchResultsGalleryItem.sm-excluded-category-listing,
+  table.searchResultsGallery td.searchResultsGalleryItem.sm-excluded-category-listing {
     display: none !important;
   }
 `;
