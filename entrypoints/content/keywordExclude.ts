@@ -83,7 +83,8 @@ const updateSidebarUi = (hiddenCount: number): void => {
   const section = document.querySelector(`.${SECTION_CLASS}`);
   if (!section) return;
 
-  section.classList.toggle('sm-has-active', excludedKeywords.length > 0);
+  const dlEl = section.querySelector('dl');
+  dlEl?.classList.toggle('selected', excludedKeywords.length > 0);
 
   const tagsEl = section.querySelector<HTMLElement>('.sm-exclude-tags');
   const metaEl = section.querySelector<HTMLElement>('.sm-exclude-meta');
@@ -91,22 +92,15 @@ const updateSidebarUi = (hiddenCount: number): void => {
 
   tagsEl.innerHTML = '';
   for (const keyword of excludedKeywords) {
-    const tag = document.createElement('span');
-    tag.className = 'sm-exclude-tag';
-
-    const label = document.createElement('span');
-    label.textContent = keyword;
-
-    const removeBtn = document.createElement('button');
-    removeBtn.type = 'button';
-    removeBtn.className = 'sm-exclude-tag-remove';
-    removeBtn.title = `"${keyword}" filtresini kaldır`;
-    removeBtn.textContent = '×';
-    removeBtn.addEventListener('click', () => {
+    const tag = document.createElement('a');
+    tag.href = '#';
+    tag.className = 'facetedFilteredLink sm-exclude-tag';
+    tag.title = `"${keyword}" filtresini kaldır`;
+    tag.textContent = keyword;
+    tag.addEventListener('click', (e) => {
+      e.preventDefault();
       void saveKeywords(excludedKeywords.filter((k) => k !== keyword));
     });
-
-    tag.append(label, removeBtn);
     tagsEl.appendChild(tag);
   }
 
@@ -147,20 +141,18 @@ export const handleKeywordExcludeSidebar = (): void => {
   section.className = `search-filter-section ${SECTION_CLASS} clearfix`;
   section.innerHTML = `
     <dl>
-      <dt class="sm-exclude-title" title="Sahibinden Manager tarafından sağlanan kelime hariç tutma filtresi">
-        <span class="sm-exclude-title-left">
-          <span>Kelime hariç tut</span>
-          <span class="sm-exclude-brand-badge">SM</span>
-        </span>
-        <span class="sm-exclude-chevron" aria-hidden="true">&#9662;</span>
+      <dt class="collapseTitle" title="Sahibinden Manager tarafından sağlanan kelime hariç tutma filtresi">
+        Kelime hariç tut <span class="sm-exclude-brand-badge">SM</span>
       </dt>
-      <dd class="sm-exclude-content">
-        <div class="sm-exclude-input-row">
-          <input type="text" class="sm-exclude-input" placeholder="Örn: hasarlı, takas" aria-label="Hariç tutulacak kelimeler" />
-          <button type="button" class="sm-exclude-add-btn">Ekle</button>
-        </div>
-        <div class="sm-exclude-tags"></div>
-        <div class="sm-exclude-meta" style="display:none"></div>
+      <dd class="collapseContent">
+        <ul class="facetedSearchList">
+          <li>
+            <input type="text" class="filterKeyword sm-exclude-input" placeholder="Örn: hasarlı, takas" aria-label="Hariç tutulacak kelimeler" />
+            <button type="button" class="btn btn-link filterByKeywordSubmit filterByKeywordButton sm-exclude-add-btn">Ekle</button>
+            <div class="sm-exclude-tags"></div>
+            <div class="sm-exclude-meta" style="display:none"></div>
+          </li>
+        </ul>
       </dd>
     </dl>
   `;
@@ -172,12 +164,13 @@ export const handleKeywordExcludeSidebar = (): void => {
     submitBtn.insertAdjacentElement('beforebegin', section);
   }
 
-  const titleEl = section.querySelector<HTMLElement>('.sm-exclude-title');
+  const titleEl = section.querySelector<HTMLElement>('.collapseTitle');
   const inputEl = section.querySelector<HTMLInputElement>('.sm-exclude-input');
   const addBtn = section.querySelector<HTMLButtonElement>('.sm-exclude-add-btn');
 
   titleEl?.addEventListener('click', () => {
     section.classList.toggle('is-collapsed');
+    titleEl.classList.toggle('collapseClosed');
   });
 
   const handleAdd = () => {
