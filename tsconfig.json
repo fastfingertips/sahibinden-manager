@@ -4,5 +4,6 @@
     "allowImportingTsExtensions": true,
     "jsx": "react-jsx",
     "noUncheckedIndexedAccess": false
-  }
+  },
+  "exclude": ["node_modules", "**/node_modules", ".output", "local-*"]
 }
