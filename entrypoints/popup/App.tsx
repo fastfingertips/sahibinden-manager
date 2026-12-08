@@ -84,7 +84,7 @@ function App() {
   } = useVisualSettings();
 
   return (
-    <div className="min-w-[420px] max-w-[440px] p-3 bg-[#f8f8f8] text-[#222] font-sans">
+    <div className="min-w-[440px] max-w-[460px] p-3 bg-[#f8f8f8] text-[#222] dark:bg-[#0f172a] dark:text-[#e2e8f0] font-sans">
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -94,7 +94,7 @@ function App() {
       />
 
       {isSahibinden === false && (
-        <div className="mt-2.5 px-2.5 py-1.5 bg-[#f4f7fa] border border-[#ccd8e5] rounded-sm text-[10.5px] text-[#335577] leading-tight">
+        <div className="mt-2.5 px-2.5 py-2 bg-[#f4f7fa] border border-[#ccd8e5] rounded-sm text-[11.5px] text-[#335577] dark:bg-[#1e293b] dark:border-[#334155] dark:text-[#93c5fd] leading-snug">
           <span className="font-bold">Kapsam Dışı:</span> Bu eklenti yalnızca sahibinden.com alan
           adı üzerinde etkindir.
         </div>

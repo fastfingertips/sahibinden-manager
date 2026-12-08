@@ -130,11 +130,11 @@ export const SettingsSection = ({
     />
 
     {/* Grup 2: Arama ve İlan Takibi */}
-    <div className="p-3 rounded-sm bg-white border border-[#dbdbdb] shadow-xs">
-      <h2 className="text-[10px] font-bold text-[#666] uppercase tracking-wider mb-2">
+    <div className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs">
+      <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider mb-2.5">
         Arama & İlan Takibi
       </h2>
-      <div className="space-y-2.5">
+      <div className="space-y-3">
         <SettingItem
           label="Ziyaret Edilen İlanları Vurgula"
           description="Daha önce incelediğiniz ilanları liste satırında mavi vurgu çizgisi ve rozetle öne çıkarır."
@@ -166,14 +166,15 @@ export const SettingsSection = ({
             />
           )}
           {viewedCount > 0 && onClearHistory && (
-            <div className="mt-1.5 ml-1 pl-3 border-l-2 border-[#d0dbe5] flex items-center justify-between text-[10px] text-[#666] bg-[#f9fafb] py-1 px-2 rounded-r-xs">
+            <div className="mt-1.5 ml-1 pl-3 border-l-2 border-[#d0dbe5] dark:border-[#3b82f6]/50 flex items-center justify-between text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f9fafb] dark:bg-[#0f172a]/50 py-1.5 px-2.5 rounded-r-xs">
               <span>
-                İncelenen İlan Kaydı: <strong className="text-[#222]">{viewedCount}</strong>
+                İncelenen İlan Kaydı:{' '}
+                <strong className="text-[#222] dark:text-[#f1f5f9]">{viewedCount}</strong>
               </span>
               <button
                 type="button"
                 onClick={onClearHistory}
-                className="text-[9.5px] text-[#888] hover:text-[#c00] transition-colors cursor-pointer"
+                className="text-[11px] text-[#777] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
               >
                 Geçmişi Temizle
               </button>
@@ -189,19 +190,21 @@ export const SettingsSection = ({
           borderTop
         >
           {isUnvisitedOpenerEnabled && (
-            <div className="mt-1.5 ml-1 pl-3 border-l-2 border-[#d0dbe5] flex flex-col space-y-2 py-1.5 bg-[#f9fafb] rounded-r-xs pr-2">
+            <div className="mt-1.5 ml-1 pl-3 border-l-2 border-[#d0dbe5] dark:border-[#3b82f6]/50 flex flex-col space-y-2 py-1.5 bg-[#f9fafb] dark:bg-[#0f172a]/50 rounded-r-xs pr-2.5">
               <div className="flex items-center justify-between gap-1 flex-wrap">
-                <span className="text-[10.5px] font-medium text-[#333]">Açılacak İlan Adedi:</span>
+                <span className="text-[11.5px] font-medium text-[#333] dark:text-[#e2e8f0]">
+                  Açılacak İlan Adedi:
+                </span>
                 <div className="flex items-center gap-1">
                   {[3, 5, 10, 20, 0].map((cnt) => (
                     <button
                       key={cnt}
                       type="button"
                       onClick={() => onChangeUnvisitedOpenerCount?.(cnt)}
-                      className={`text-[9.5px] font-semibold px-1.5 py-0.5 rounded cursor-pointer transition-colors ${
+                      className={`text-[11px] font-semibold px-2 py-0.5 rounded cursor-pointer transition-colors ${
                         unvisitedOpenerCount === cnt
-                          ? 'bg-[#1a4f82] text-white'
-                          : 'bg-white text-[#555] border border-[#d0dbe5] hover:bg-[#f0f6fc]'
+                          ? 'bg-[#1a4f82] text-white dark:bg-[#2563eb]'
+                          : 'bg-white text-[#555] border border-[#d0dbe5] hover:bg-[#f0f6fc] dark:bg-[#1e293b] dark:text-[#cbd5e1] dark:border-[#475569] dark:hover:bg-[#334155]'
                       }`}
                       title={
                         cnt === 0
@@ -215,11 +218,11 @@ export const SettingsSection = ({
                 </div>
               </div>
               {onToggleUnvisitedOpenerShortcut && (
-                <label className="flex items-center justify-between group cursor-pointer pt-1 border-t border-[#edf2f7]">
-                  <span className="text-[10px] text-[#444] group-hover:text-[#417abb] transition-colors">
+                <label className="flex items-center justify-between group cursor-pointer pt-1.5 border-t border-[#edf2f7] dark:border-[#334155]">
+                  <span className="text-[11.5px] text-[#444] dark:text-[#cbd5e1] group-hover:text-[#417abb] dark:group-hover:text-[#60a5fa] transition-colors">
                     Klavye Kısayolu (U tuşu)
                   </span>
-                  <div className="sh-switch scale-75 origin-right">
+                  <div className="sh-switch scale-90 origin-right">
                     <input
                       type="checkbox"
                       checked={isUnvisitedOpenerShortcutEnabled}
@@ -231,10 +234,10 @@ export const SettingsSection = ({
               )}
               {onToggleUnvisitedOpenerButton && (
                 <label className="flex items-center justify-between group cursor-pointer">
-                  <span className="text-[10px] text-[#444] group-hover:text-[#417abb] transition-colors">
+                  <span className="text-[11.5px] text-[#444] dark:text-[#cbd5e1] group-hover:text-[#417abb] dark:group-hover:text-[#60a5fa] transition-colors">
                     Liste Üzerinde Hızlı Aç Butonu
                   </span>
-                  <div className="sh-switch scale-75 origin-right">
+                  <div className="sh-switch scale-90 origin-right">
                     <input
                       type="checkbox"
                       checked={isUnvisitedOpenerButtonEnabled}
@@ -300,11 +303,11 @@ export const SettingsSection = ({
     </div>
 
     {/* Grup 3: Filtreleme ve Temizlik */}
-    <div className="p-3 rounded-sm bg-white border border-[#dbdbdb] shadow-xs">
-      <h2 className="text-[10px] font-bold text-[#666] uppercase tracking-wider mb-2">
+    <div className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs">
+      <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider mb-2.5">
         Listeden İlan Gizleme (Filtreleme)
       </h2>
-      <div className="space-y-2.5">
+      <div className="space-y-3">
         <SettingItem
           label="Elenen İlanları Gizle"
           description="Elediğiniz ilanları arama sonuç listesinden tamamen kaldırır."
@@ -328,27 +331,31 @@ export const SettingsSection = ({
           borderTop
         >
           {(isHideRefurbishedEnabled || ignoredRefurbishedCount > 0) && (
-            <div className="mt-1.5 ml-1 pl-3 border-l-2 border-[#d0dbe5] flex items-center justify-between text-[10px] text-[#666] bg-[#f9fafb] py-1 px-2 rounded-r-xs">
+            <div className="mt-1.5 ml-1 pl-3 border-l-2 border-[#d0dbe5] dark:border-[#3b82f6]/50 flex items-center justify-between text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f9fafb] dark:bg-[#0f172a]/50 py-1.5 px-2.5 rounded-r-xs">
               <div className="flex flex-col space-y-0.5">
                 {isHideRefurbishedEnabled && (
                   <span>
                     Filtrelenen Yepy:{' '}
-                    <strong className="text-[#222]">{filteredRefurbishedCount}</strong>
+                    <strong className="text-[#222] dark:text-[#f1f5f9]">
+                      {filteredRefurbishedCount}
+                    </strong>
                   </span>
                 )}
                 {ignoredRefurbishedCount > 0 && (
                   <span>
                     Tekil Gizlenen:{' '}
-                    <strong className="text-[#222]">{ignoredRefurbishedCount}</strong>
+                    <strong className="text-[#222] dark:text-[#f1f5f9]">
+                      {ignoredRefurbishedCount}
+                    </strong>
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 {filteredRefurbishedCount > 0 && onClearFilteredRefurbished && (
                   <button
                     type="button"
                     onClick={onClearFilteredRefurbished}
-                    className="text-[9.5px] text-[#888] hover:text-[#c00] transition-colors cursor-pointer"
+                    className="text-[11px] text-[#777] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
                   >
                     Sıfırla
                   </button>
@@ -357,7 +364,7 @@ export const SettingsSection = ({
                   <button
                     type="button"
                     onClick={onClearIgnoredRefurbished}
-                    className="text-[9.5px] text-[#417abb] hover:text-[#2d5889] font-medium cursor-pointer"
+                    className="text-[11px] text-[#417abb] hover:text-[#2d5889] dark:text-[#60a5fa] dark:hover:text-[#93c5fd] font-medium cursor-pointer"
                   >
                     Gizlenenleri Aç
                   </button>
@@ -375,16 +382,16 @@ export const SettingsSection = ({
           borderTop
         >
           {isHideAdsEnabled && (
-            <div className="mt-1.5 ml-1 pl-3 border-l-2 border-[#d0dbe5] flex items-center justify-between text-[10px] text-[#666] bg-[#f9fafb] py-1 px-2 rounded-r-xs">
+            <div className="mt-1.5 ml-1 pl-3 border-l-2 border-[#d0dbe5] dark:border-[#3b82f6]/50 flex items-center justify-between text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f9fafb] dark:bg-[#0f172a]/50 py-1.5 px-2.5 rounded-r-xs">
               <span>
                 Filtrelenen Reklam / Tanıtım:{' '}
-                <strong className="text-[#222]">{filteredAdsCount}</strong>
+                <strong className="text-[#222] dark:text-[#f1f5f9]">{filteredAdsCount}</strong>
               </span>
               {filteredAdsCount > 0 && onClearFilteredAds && (
                 <button
                   type="button"
                   onClick={onClearFilteredAds}
-                  className="text-[9.5px] text-[#888] hover:text-[#c00] transition-colors cursor-pointer"
+                  className="text-[11px] text-[#777] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
                 >
                   Sıfırla
                 </button>
@@ -395,10 +402,10 @@ export const SettingsSection = ({
       </div>
 
       {(isHideAdsEnabled || isHideRefurbishedEnabled) && (
-        <div className="mt-2.5 pt-2 border-t border-[#f0f0f0] flex items-center justify-between text-[10.5px]">
-          <span className="text-[#666]">
+        <div className="mt-2.5 pt-2.5 border-t border-[#f0f0f0] dark:border-[#334155] flex items-center justify-between text-[11.5px]">
+          <span className="text-[#666] dark:text-[#94a3b8]">
             Toplam Filtrelenen Öğe:{' '}
-            <strong className="text-[#222]">
+            <strong className="text-[#222] dark:text-[#f1f5f9]">
               {filteredAdsCount + filteredRefurbishedCount + ignoredRefurbishedCount}
             </strong>
           </span>
@@ -409,7 +416,7 @@ export const SettingsSection = ({
                 onClearFilteredAds?.();
                 onClearFilteredRefurbished?.();
               }}
-              className="text-[9.5px] text-[#888] hover:text-[#c00] transition-colors cursor-pointer"
+              className="text-[11px] text-[#777] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
             >
               Sayaçları Sıfırla
             </button>

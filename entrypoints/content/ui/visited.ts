@@ -66,6 +66,11 @@ export const setVisitedBadgeContext = (context: ListingBadgeContext): void => {
   };
 };
 
+export const hasDistinctVisitTime = (firstTimestamp?: number, lastTimestamp?: number): boolean => {
+  if (!firstTimestamp || !lastTimestamp || firstTimestamp === lastTimestamp) return false;
+  return formatTimeAgo(firstTimestamp) !== formatTimeAgo(lastTimestamp);
+};
+
 const createOrUpdateBadge = (
   container: HTMLElement,
   firstTimestamp?: number,
@@ -85,7 +90,7 @@ const createOrUpdateBadge = (
   const showComment = options.showCommentBadge !== false;
 
   const displayTime = lastTimestamp || firstTimestamp;
-  const isMultiple = Boolean(firstTimestamp && lastTimestamp && firstTimestamp !== lastTimestamp);
+  const isMultiple = hasDistinctVisitTime(firstTimestamp, lastTimestamp);
 
   const shouldRenderLast = showLast && Boolean(displayTime);
   const shouldRenderFirst = showFirst && Boolean(firstTimestamp) && (!showLast || isMultiple);

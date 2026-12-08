@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { extractFirstTimestamp, extractLastTimestamp, extractVisitCount } from './visited';
+import {
+  extractFirstTimestamp,
+  extractLastTimestamp,
+  extractVisitCount,
+  hasDistinctVisitTime,
+} from './visited';
 
 describe('entrypoints/content/ui/visited timestamp helpers', () => {
   it('handles legacy numeric timestamps', () => {
@@ -25,5 +30,13 @@ describe('entrypoints/content/ui/visited timestamp helpers', () => {
     expect(extractFirstTimestamp(null)).toBeUndefined();
     expect(extractLastTimestamp({})).toBeUndefined();
     expect(extractVisitCount(undefined)).toBe(1);
+  });
+
+  it('detects whether first and last visit times are visibly distinct', () => {
+    const now = Date.now();
+    expect(hasDistinctVisitTime(now, now)).toBe(false);
+    expect(hasDistinctVisitTime(now - 5_000, now)).toBe(false);
+    expect(hasDistinctVisitTime(now - 3 * 24 * 60 * 60 * 1000, now)).toBe(true);
+    expect(hasDistinctVisitTime(undefined, now)).toBe(false);
   });
 });

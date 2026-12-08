@@ -13,16 +13,16 @@ export const HistorySection = ({ history, onClearHistory, onRemoveItem }: Histor
   };
 
   return (
-    <section className="p-3 rounded-sm bg-white border border-[#dbdbdb] shadow-xs">
-      <div className="flex items-center justify-between border-b border-[#eee] pb-2 mb-2">
-        <h2 className="text-[10px] font-bold text-[#666] uppercase tracking-wider">
+    <section className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs">
+      <div className="flex items-center justify-between border-b border-[#eee] dark:border-[#334155] pb-2 mb-2.5">
+        <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider">
           Ziyaret Geçmişi ({history.length})
         </h2>
         {history.length > 0 && (
           <button
             type="button"
             onClick={onClearHistory}
-            className="text-[10px] text-[#888] hover:text-[#c00] transition-colors cursor-pointer"
+            className="text-[11px] text-[#777] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
           >
             Tümünü Temizle
           </button>
@@ -30,70 +30,77 @@ export const HistorySection = ({ history, onClearHistory, onRemoveItem }: Histor
       </div>
 
       {history.length === 0 ? (
-        <div className="py-6 text-center text-[11px] text-[#888] leading-relaxed">
+        <div className="py-6 text-center text-[12px] text-[#777] dark:text-[#94a3b8] leading-relaxed">
           Henüz incelenmiş bir ilan kaydı bulunmuyor.
           <br />
           Ziyaret ettiğiniz ilanlar otomatik olarak burada listelenecektir.
         </div>
       ) : (
-        <div className="max-h-[260px] overflow-y-auto space-y-2 pr-1 divide-y divide-[#f4f4f4]">
-          {history.map((item) => (
-            <div key={item.id} className="pt-2 first:pt-0 group flex flex-col gap-0.5">
-              <div className="flex items-start justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleOpenLink(item.url)}
-                  className="text-left text-[11.5px] font-semibold text-[#222] hover:text-[#417abb] transition-colors line-clamp-1 cursor-pointer flex-1"
-                  title={item.title}
-                >
-                  {item.title}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onRemoveItem(item.id)}
-                  className="text-[10px] text-[#bbb] hover:text-[#c00] transition-colors cursor-pointer opacity-80 group-hover:opacity-100 flex-shrink-0"
-                  title="Kaydı Kaldır"
-                >
-                  Kaldır
-                </button>
-              </div>
+        <div className="max-h-[280px] overflow-y-auto space-y-2.5 pr-1 divide-y divide-[#f4f4f4] dark:divide-[#334155]">
+          {history.map((item) => {
+            const firstAgo = formatTimeAgo(item.firstVisitedAt);
+            const lastAgo = formatTimeAgo(item.lastVisitedAt);
+            const showBothTimes =
+              Boolean(item.firstVisitedAt && item.lastVisitedAt) &&
+              item.firstVisitedAt !== item.lastVisitedAt &&
+              firstAgo !== lastAgo;
 
-              <div className="flex items-center justify-between text-[9.5px] text-[#888]">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-mono text-[#555]">#{item.id}</span>
-                  {item.visitCount > 1 && (
-                    <span className="px-1 py-0.2 bg-[#f0f4f8] text-[#417abb] rounded-xs font-semibold">
-                      {item.visitCount} kez
-                    </span>
-                  )}
+            return (
+              <div key={item.id} className="pt-2.5 first:pt-0 group flex flex-col gap-1">
+                <div className="flex items-start justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenLink(item.url)}
+                    className="text-left text-[13px] font-semibold text-[#222] dark:text-[#f1f5f9] hover:text-[#417abb] dark:hover:text-[#60a5fa] transition-colors line-clamp-1 cursor-pointer flex-1"
+                    title={item.title}
+                  >
+                    {item.title}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveItem(item.id)}
+                    className="text-[11px] text-[#999] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer opacity-80 group-hover:opacity-100 flex-shrink-0"
+                    title="Kaydı Kaldır"
+                  >
+                    Kaldır
+                  </button>
                 </div>
-                <div
-                  className="flex items-center gap-1.5 text-[9.5px]"
-                  title={
-                    item.firstVisitedAt &&
-                    item.lastVisitedAt &&
-                    item.firstVisitedAt !== item.lastVisitedAt
-                      ? `İlk: ${formatDate(item.firstVisitedAt)} (${formatTimeAgo(item.firstVisitedAt)})\nSon: ${formatDate(item.lastVisitedAt)} (${formatTimeAgo(item.lastVisitedAt)})`
-                      : `İlk ziyaret: ${formatDate(item.firstVisitedAt || item.lastVisitedAt)} (${formatTimeAgo(item.firstVisitedAt || item.lastVisitedAt)})`
-                  }
-                >
-                  {item.firstVisitedAt &&
-                  item.lastVisitedAt &&
-                  item.firstVisitedAt !== item.lastVisitedAt ? (
-                    <>
-                      <span>İlk: {formatTimeAgo(item.firstVisitedAt)}</span>
-                      <span>·</span>
-                      <span>Son: {formatTimeAgo(item.lastVisitedAt)}</span>
-                    </>
-                  ) : (
-                    <span>
-                      İlk ziyaret: {formatTimeAgo(item.firstVisitedAt || item.lastVisitedAt)}
-                    </span>
-                  )}
+
+                <div className="flex items-center justify-between text-[11px] text-[#777] dark:text-[#94a3b8]">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-mono text-[#555] dark:text-[#cbd5e1]">#{item.id}</span>
+                    {item.visitCount > 1 && (
+                      <span className="px-1.5 py-0.2 bg-[#f0f4f8] text-[#417abb] dark:bg-[#1e3a5f]/60 dark:text-[#93c5fd] rounded-xs font-semibold">
+                        {item.visitCount} kez
+                      </span>
+                    )}
+                  </div>
+                  <div
+                    className="flex items-center gap-1.5 text-[11px]"
+                    title={
+                      item.firstVisitedAt &&
+                      item.lastVisitedAt &&
+                      item.firstVisitedAt !== item.lastVisitedAt
+                        ? `İlk: ${formatDate(item.firstVisitedAt)} (${firstAgo})\nSon: ${formatDate(item.lastVisitedAt)} (${lastAgo})`
+                        : `İlk ziyaret: ${formatDate(item.firstVisitedAt || item.lastVisitedAt)} (${formatTimeAgo(item.firstVisitedAt || item.lastVisitedAt)})`
+                    }
+                  >
+                    {showBothTimes ? (
+                      <>
+                        <span>İlk: {firstAgo}</span>
+                        <span>·</span>
+                        <span>Son: {lastAgo}</span>
+                      </>
+                    ) : (
+                      <span>
+                        Son ziyaret: {formatTimeAgo(item.lastVisitedAt || item.firstVisitedAt)}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </section>

@@ -25,11 +25,11 @@ export const AppearanceSettingsGroup = ({
   isPriceHeatmapEnabled,
   onTogglePriceHeatmap,
 }: AppearanceSettingsGroupProps) => (
-  <div className="p-3 rounded-sm bg-white border border-[#dbdbdb] shadow-xs">
-    <h2 className="text-[10px] font-bold text-[#666] uppercase tracking-wider mb-2">
+  <div className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs">
+    <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider mb-2.5">
       Görünüm & Medya
     </h2>
-    <div className="space-y-2.5">
+    <div className="space-y-3">
       <SettingItem
         label="Izgara Görünümü (Tüm Resimler)"
         description="İlan sayfasındaki küçük resimleri sayfalama olmadan tek bir ızgara düzeninde listeler."
@@ -45,17 +45,19 @@ export const AppearanceSettingsGroup = ({
         borderTop
       />
 
-      <div className="pt-2 border-t border-[#f0f0f0] flex flex-col space-y-1.5">
-        <div className="flex items-center justify-between">
-          <span className="text-[11.5px] font-medium text-[#222]">Kompakt Liste Görünümü</span>
-          <div className="inline-flex rounded-xs border border-[#cbd5e1] p-0.5 bg-[#f1f5f9]">
+      <div className="pt-2.5 border-t border-[#f0f0f0] dark:border-[#334155] flex flex-col space-y-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[13px] font-medium text-[#222] dark:text-[#f1f5f9]">
+            Kompakt Liste Görünümü
+          </span>
+          <div className="inline-flex rounded-xs border border-[#cbd5e1] dark:border-[#475569] p-0.5 bg-[#f1f5f9] dark:bg-[#0f172a]">
             <button
               type="button"
               onClick={() => onChangeCompactViewMode?.('normal')}
-              className={`text-[10px] px-2 py-0.5 rounded-xs font-medium transition-colors cursor-pointer ${
+              className={`text-[11px] px-2 py-0.5 rounded-xs font-medium transition-colors cursor-pointer ${
                 compactViewMode === 'normal'
-                  ? 'bg-white text-[#0f172a] shadow-xs'
-                  : 'text-[#64748b] hover:text-[#0f172a]'
+                  ? 'bg-white text-[#0f172a] dark:bg-[#334155] dark:text-[#f8fafc] shadow-xs'
+                  : 'text-[#64748b] hover:text-[#0f172a] dark:text-[#94a3b8] dark:hover:text-[#f8fafc]'
               }`}
             >
               Standart
@@ -63,10 +65,10 @@ export const AppearanceSettingsGroup = ({
             <button
               type="button"
               onClick={() => onChangeCompactViewMode?.('mini')}
-              className={`text-[10px] px-2 py-0.5 rounded-xs font-medium transition-colors cursor-pointer ${
+              className={`text-[11px] px-2 py-0.5 rounded-xs font-medium transition-colors cursor-pointer ${
                 compactViewMode === 'mini'
                   ? 'bg-[#0284c7] text-white shadow-xs'
-                  : 'text-[#64748b] hover:text-[#0f172a]'
+                  : 'text-[#64748b] hover:text-[#0f172a] dark:text-[#94a3b8] dark:hover:text-[#f8fafc]'
               }`}
             >
               Mini Resim
@@ -74,17 +76,17 @@ export const AppearanceSettingsGroup = ({
             <button
               type="button"
               onClick={() => onChangeCompactViewMode?.('hidden')}
-              className={`text-[10px] px-2 py-0.5 rounded-xs font-medium transition-colors cursor-pointer ${
+              className={`text-[11px] px-2 py-0.5 rounded-xs font-medium transition-colors cursor-pointer ${
                 compactViewMode === 'hidden'
                   ? 'bg-[#0284c7] text-white shadow-xs'
-                  : 'text-[#64748b] hover:text-[#0f172a]'
+                  : 'text-[#64748b] hover:text-[#0f172a] dark:text-[#94a3b8] dark:hover:text-[#f8fafc]'
               }`}
             >
               Resimsiz
             </button>
           </div>
         </div>
-        <p className="text-[10px] text-[#666] leading-snug">
+        <p className="text-[11.5px] text-[#666] dark:text-[#94a3b8] leading-snug">
           {compactViewMode === 'mini'
             ? 'Mini Resim: Küçük resimler ve daraltılmış satırlarla sayfada çok daha fazla ilan görünür (hover ile önizleme büyür).'
             : compactViewMode === 'hidden'

@@ -13,16 +13,16 @@ export const NotesSection = ({ notes, onRemoveNote, onClearAllNotes }: NotesSect
   };
 
   return (
-    <section className="p-3 rounded-sm bg-white border border-[#dbdbdb] shadow-xs">
-      <div className="flex items-center justify-between border-b border-[#eee] pb-2 mb-2">
-        <h2 className="text-[10px] font-bold text-[#666] uppercase tracking-wider">
+    <section className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs">
+      <div className="flex items-center justify-between border-b border-[#eee] dark:border-[#334155] pb-2 mb-2.5">
+        <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider">
           İlan Notları ({notes.length})
         </h2>
         {notes.length > 0 && (
           <button
             type="button"
             onClick={onClearAllNotes}
-            className="text-[10px] text-[#888] hover:text-[#c00] transition-colors cursor-pointer"
+            className="text-[11px] text-[#777] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
           >
             Tümünü Temizle
           </button>
@@ -30,21 +30,21 @@ export const NotesSection = ({ notes, onRemoveNote, onClearAllNotes }: NotesSect
       </div>
 
       {notes.length === 0 ? (
-        <div className="py-6 text-center text-[11px] text-[#888] leading-relaxed">
+        <div className="py-6 text-center text-[12px] text-[#777] dark:text-[#94a3b8] leading-relaxed">
           Henüz ilana özel bir not almadınız.
           <br />
           İlan detay sayfalarındaki &quot;Not Al&quot; butonuyla eklediğiniz notlar burada
           listelenir.
         </div>
       ) : (
-        <div className="max-h-[260px] overflow-y-auto space-y-2.5 pr-1 divide-y divide-[#f4f4f4]">
+        <div className="max-h-[280px] overflow-y-auto space-y-2.5 pr-1 divide-y divide-[#f4f4f4] dark:divide-[#334155]">
           {notes.map((item) => (
-            <div key={item.adId} className="pt-2 first:pt-0 group">
+            <div key={item.adId} className="pt-2.5 first:pt-0 group">
               <div className="flex items-start justify-between gap-2 mb-1">
                 <button
                   type="button"
                   onClick={() => handleOpenLink(item.url)}
-                  className="text-left text-[11.5px] font-semibold text-[#222] hover:text-[#417abb] transition-colors line-clamp-1 cursor-pointer flex-1"
+                  className="text-left text-[13px] font-semibold text-[#222] dark:text-[#f1f5f9] hover:text-[#417abb] dark:hover:text-[#60a5fa] transition-colors line-clamp-1 cursor-pointer flex-1"
                   title={item.title}
                 >
                   {item.title}
@@ -52,19 +52,19 @@ export const NotesSection = ({ notes, onRemoveNote, onClearAllNotes }: NotesSect
                 <button
                   type="button"
                   onClick={() => onRemoveNote(item.adId)}
-                  className="text-[10px] text-[#bbb] hover:text-[#c00] transition-colors cursor-pointer opacity-80 group-hover:opacity-100 flex-shrink-0"
+                  className="text-[11px] text-[#999] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer opacity-80 group-hover:opacity-100 flex-shrink-0"
                   title="Notu Sil"
                 >
                   Sil
                 </button>
               </div>
 
-              <div className="bg-[#fffdf7] border border-[#f5eccb] rounded-xs p-2 text-[10.5px] text-[#333] leading-snug whitespace-pre-wrap break-words">
+              <div className="bg-[#fffdf7] border border-[#f5eccb] dark:bg-[#422006]/30 dark:border-[#854d0e]/50 rounded-xs p-2 text-[12px] text-[#333] dark:text-[#fef3c7] leading-snug whitespace-pre-wrap break-words">
                 {item.text}
               </div>
 
-              <div className="mt-1 flex items-center justify-between text-[9.5px] text-[#888]">
-                <span className="font-mono text-[#555]">#{item.adId}</span>
+              <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#777] dark:text-[#94a3b8]">
+                <span className="font-mono text-[#555] dark:text-[#cbd5e1]">#{item.adId}</span>
                 <div
                   className="flex items-center gap-1.5"
                   title={

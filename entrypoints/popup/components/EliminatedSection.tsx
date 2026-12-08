@@ -30,13 +30,13 @@ export const EliminatedSection = ({
   });
 
   return (
-    <section className="p-3 rounded-sm bg-white border border-[#dbdbdb] shadow-xs">
-      <div className="flex items-center justify-between border-b border-[#eee] pb-2 mb-2">
-        <h2 className="text-[10px] font-bold text-[#b91c1c] uppercase tracking-wider flex items-center gap-1.5">
+    <section className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs">
+      <div className="flex items-center justify-between border-b border-[#eee] dark:border-[#334155] pb-2 mb-2.5">
+        <h2 className="text-[11px] font-bold text-[#b91c1c] dark:text-[#f87171] uppercase tracking-wider flex items-center gap-1.5">
           <svg
             viewBox="0 0 24 24"
-            width="12"
-            height="12"
+            width="13"
+            height="13"
             fill="none"
             stroke="currentColor"
             strokeWidth="2.5"
@@ -52,7 +52,7 @@ export const EliminatedSection = ({
           <button
             type="button"
             onClick={onClearAllEliminated}
-            className="text-[10px] text-[#888] hover:text-[#b91c1c] transition-colors cursor-pointer"
+            className="text-[11px] text-[#777] hover:text-[#b91c1c] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
           >
             Tümünü Temizle
           </button>
@@ -66,31 +66,31 @@ export const EliminatedSection = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Elenen ilanlarda ara (başlık, neden veya no)..."
-            className="w-full px-2 py-1 text-[11px] bg-[#fdfdfd] border border-[#d1d5db] rounded-xs outline-none focus:border-[#ef4444]"
+            className="w-full px-2.5 py-1.5 text-[12px] bg-[#fdfdfd] border border-[#d1d5db] dark:bg-[#0f172a] dark:border-[#475569] dark:text-[#f1f5f9] rounded-xs outline-none focus:border-[#ef4444]"
           />
         </div>
       )}
 
       {eliminated.length === 0 ? (
-        <div className="py-6 text-center text-[11px] text-[#888] leading-relaxed">
+        <div className="py-6 text-center text-[12px] text-[#777] dark:text-[#94a3b8] leading-relaxed">
           Henüz elenen bir ilan bulunmuyor.
           <br />
           İlan detay sayfalarındaki &quot;İlanı Ele&quot; seçeneğiyle elediğiniz ilanlar burada
           listelenir.
         </div>
       ) : filtered.length === 0 ? (
-        <div className="py-4 text-center text-[11px] text-[#888]">
+        <div className="py-4 text-center text-[12px] text-[#777] dark:text-[#94a3b8]">
           Aramanızla eşleşen elenmiş ilan bulunamadı.
         </div>
       ) : (
-        <div className="max-h-[260px] overflow-y-auto space-y-2.5 pr-1 divide-y divide-[#f4f4f4]">
+        <div className="max-h-[280px] overflow-y-auto space-y-2.5 pr-1 divide-y divide-[#f4f4f4] dark:divide-[#334155]">
           {filtered.map((item) => (
-            <div key={item.adId} className="pt-2 first:pt-0 group">
+            <div key={item.adId} className="pt-2.5 first:pt-0 group">
               <div className="flex items-start justify-between gap-2 mb-1">
                 <button
                   type="button"
                   onClick={() => handleOpenLink(item.url)}
-                  className="text-left text-[11.5px] font-semibold text-[#222] hover:text-[#b91c1c] transition-colors line-clamp-1 cursor-pointer flex-1 line-through"
+                  className="text-left text-[13px] font-semibold text-[#222] dark:text-[#f1f5f9] hover:text-[#b91c1c] dark:hover:text-[#f87171] transition-colors line-clamp-1 cursor-pointer flex-1 line-through"
                   title={item.title}
                 >
                   {item.title}
@@ -98,15 +98,15 @@ export const EliminatedSection = ({
                 <button
                   type="button"
                   onClick={() => onRemoveEliminated(item.adId)}
-                  className="text-[10px] text-[#bbb] hover:text-[#b91c1c] transition-colors cursor-pointer opacity-80 group-hover:opacity-100 flex-shrink-0"
+                  className="text-[11px] text-[#999] hover:text-[#b91c1c] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer opacity-80 group-hover:opacity-100 flex-shrink-0"
                   title="Elemeyi Kaldır"
                 >
                   Elemeyi Kaldır
                 </button>
               </div>
 
-              <div className="bg-[#fef2f2] border border-[#fecaca] rounded-xs p-2 text-[10.5px] text-[#991b1b] leading-snug whitespace-pre-wrap break-words">
-                <span className="font-semibold text-[#7f1d1d]">Neden: </span>
+              <div className="bg-[#fef2f2] border border-[#fecaca] dark:bg-[#450a0a]/40 dark:border-[#991b1b]/60 rounded-xs p-2 text-[12px] text-[#991b1b] dark:text-[#fecaca] leading-snug whitespace-pre-wrap break-words">
+                <span className="font-semibold text-[#7f1d1d] dark:text-[#fca5a5]">Neden: </span>
                 {item.reason && item.reason.trim() ? (
                   item.reason
                 ) : (
@@ -114,13 +114,13 @@ export const EliminatedSection = ({
                 )}
               </div>
 
-              <div className="mt-1 flex items-center justify-between text-[9.5px] text-[#888]">
-                <span className="font-mono text-[#555]">#{item.adId}</span>
+              <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#777] dark:text-[#94a3b8]">
+                <span className="font-mono text-[#555] dark:text-[#cbd5e1]">#{item.adId}</span>
                 <div
                   className="flex items-center gap-1.5"
-                  title={`Elendi: ${formatDate(item.createdAt || item.updatedAt)} (${formatTimeAgo(item.createdAt || item.updatedAt)})`}
+                  title={`Elenme: ${formatDate(item.createdAt || item.updatedAt)} (${formatTimeAgo(item.createdAt || item.updatedAt)})`}
                 >
-                  <span>Elendi: {formatTimeAgo(item.createdAt || item.updatedAt)}</span>
+                  <span>Elenme: {formatTimeAgo(item.createdAt || item.updatedAt)}</span>
                 </div>
               </div>
             </div>
