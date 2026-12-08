@@ -81,7 +81,20 @@ npm run build:firefox  # Firefox (.output/firefox-mv2)
 
 ## Geliştirme
 
-Katkıda bulunmak için [CONTRIBUTING.md](CONTRIBUTING.md) rehberini inceleyebilirsiniz.
+Katkıda bulunmak için [CONTRIBUTING.md](CONTRIBUTING.md) rehberini ve projenin tasarım kurallarını içeren [PRINCIPLES.md](PRINCIPLES.md) dosyasını inceleyebilirsiniz.
+
+---
+
+## Proje Prensipleri
+
+Eklenti aşağıdaki temel kurallara göre geliştirilir:
+
+- **Sahibinden Arayüzüne Uyum:** Eklenen kontroller sitenin mevcut düzeni ve tipografisiyle uyumlu tutulur.
+- **Tam Türkçe Destek:** Arayüz, rozetler, tarih biçimleri ve CSV dışa aktarımları eksiksiz Türkçe çalışır.
+- **Yerel Depolama:** Veriler yalnızca tarayıcının yerel depolamasında (`chrome.storage.local`) saklanır; dış sunucuya aktarılmaz.
+- **Sade Varsayılanlar:** Ekstra sütunlar yalnızca veri olduğunda açılır; kritik silme/sıfırlama işlemleri onay ister.
+
+Tüm maddeler için [PRINCIPLES.md](PRINCIPLES.md) dosyasına bakın.
 
 ---
 
