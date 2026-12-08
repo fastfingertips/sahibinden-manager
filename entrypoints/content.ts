@@ -95,7 +95,7 @@ export default defineContentScript({
     initCompactView();
     initKeywordExclude();
     initCategoryExclude();
-    if (import.meta.env.DEV) {
+    if (import.meta.env.DEV || import.meta.env.VITE_SM_QA === 'true') {
       initDevBridge();
     }
 
