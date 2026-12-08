@@ -1,5 +1,6 @@
 import type { HistoryItem } from '../hooks/useStats';
 import { formatDate, formatTimeAgo } from '@/utils/date';
+import { ConfirmButton } from './ConfirmButton';
 
 interface HistorySectionProps {
   history: HistoryItem[];
@@ -24,15 +25,7 @@ export const HistorySection = ({
         <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider">
           Ziyaret Geçmişi ({history.length})
         </h2>
-        {history.length > 0 && (
-          <button
-            type="button"
-            onClick={onClearHistory}
-            className="text-[11px] text-[#777] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
-          >
-            Tümünü Temizle
-          </button>
-        )}
+        {history.length > 0 && <ConfirmButton label="Tümünü Temizle" onConfirm={onClearHistory} />}
       </div>
 
       {history.length === 0 ? (

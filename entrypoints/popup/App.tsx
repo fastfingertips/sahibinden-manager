@@ -77,8 +77,10 @@ function App() {
   } = useStats();
   const { isSahibinden } = useCurrentTab();
   const {
+    isExtensionEnabled,
     isCompactParamGuvendeEnabled,
     isPriceHeatmapEnabled,
+    toggleExtension,
     toggleCompactParamGuvende,
     togglePriceHeatmap,
   } = useVisualSettings();
@@ -88,10 +90,19 @@ function App() {
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}
+        isExtensionEnabled={isExtensionEnabled}
+        onToggleExtension={toggleExtension}
         notesCount={notesCount}
         eliminatedCount={eliminatedCount}
         historyCount={viewedCount}
       />
+
+      {!isExtensionEnabled && (
+        <div className="mt-2.5 px-2.5 py-2 bg-[#fef2f2] border border-[#fecaca] rounded-sm text-[11.5px] text-[#991b1b] dark:bg-[#450a0a]/40 dark:border-[#991b1b] dark:text-[#fca5a5] leading-snug">
+          <span className="font-bold">Eklenti Devre Dışı:</span> Sahibinden.com sayfalarında
+          özellikler şu an çalıştırılmıyor. Yeniden açmak için üstteki anahtarı kullanın.
+        </div>
+      )}
 
       {isSahibinden === false && (
         <div className="mt-2.5 px-2.5 py-2 bg-[#f4f7fa] border border-[#ccd8e5] rounded-sm text-[11.5px] text-[#335577] dark:bg-[#1e293b] dark:border-[#334155] dark:text-[#93c5fd] leading-snug">

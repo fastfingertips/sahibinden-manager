@@ -56,7 +56,7 @@ export const SettingSubItem = ({
   onChange,
   disabled = false,
 }: SettingSubItemProps) => (
-  <div className="mt-1.5 ml-1 pl-3 border-l-2 border-[#d0dbe5] dark:border-[#3b82f6]/50 flex flex-col space-y-0.5 py-1.5 bg-[#f9fafb] dark:bg-[#0f172a]/50 rounded-r-xs pr-2.5">
+  <div className="mt-1.5 ml-2 px-2.5 py-1.5 border border-[#e2e8f0] dark:border-[#334155] flex flex-col space-y-0.5 bg-[#f8fafc] dark:bg-[#0f172a]/50 rounded-xs">
     <label className="flex items-center justify-between gap-2 group cursor-pointer">
       <span className="text-[12px] font-medium text-[#333] dark:text-[#e2e8f0] group-hover:text-[#417abb] dark:group-hover:text-[#60a5fa] transition-colors">
         {label}

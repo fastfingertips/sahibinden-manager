@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { EliminatedListingItem } from '../hooks/useStats';
 import { formatDate, formatTimeAgo } from '@/utils/date';
+import { ConfirmButton } from './ConfirmButton';
 
 interface EliminatedSectionProps {
   eliminated: EliminatedListingItem[];
@@ -51,13 +52,11 @@ export const EliminatedSection = ({
           Elenen İlanlar ({eliminated.length})
         </h2>
         {eliminated.length > 0 && (
-          <button
-            type="button"
-            onClick={onClearAllEliminated}
+          <ConfirmButton
+            label="Tümünü Temizle"
+            onConfirm={onClearAllEliminated}
             className="text-[11px] text-[#777] hover:text-[#b91c1c] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
-          >
-            Tümünü Temizle
-          </button>
+          />
         )}
       </div>
 

@@ -1,5 +1,6 @@
 import type { ListingNoteItem } from '../hooks/useStats';
 import { formatDate, formatTimeAgo } from '@/utils/date';
+import { ConfirmButton } from './ConfirmButton';
 
 interface NotesSectionProps {
   notes: ListingNoteItem[];
@@ -24,15 +25,7 @@ export const NotesSection = ({
         <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider">
           İlan Notları ({notes.length})
         </h2>
-        {notes.length > 0 && (
-          <button
-            type="button"
-            onClick={onClearAllNotes}
-            className="text-[11px] text-[#777] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
-          >
-            Tümünü Temizle
-          </button>
-        )}
+        {notes.length > 0 && <ConfirmButton label="Tümünü Temizle" onConfirm={onClearAllNotes} />}
       </div>
 
       {notes.length === 0 ? (

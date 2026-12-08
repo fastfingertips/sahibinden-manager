@@ -3,6 +3,8 @@ export type TabType = 'settings' | 'notes' | 'eliminated' | 'history' | 'about';
 interface HeaderProps {
   activeTab: TabType;
   onTabChange: (tab: TabType) => void;
+  isExtensionEnabled: boolean;
+  onToggleExtension: () => void;
   notesCount?: number;
   eliminatedCount?: number;
   historyCount?: number;
@@ -11,42 +13,62 @@ interface HeaderProps {
 export const Header = ({
   activeTab,
   onTabChange,
+  isExtensionEnabled,
+  onToggleExtension,
   notesCount,
   eliminatedCount,
   historyCount,
 }: HeaderProps) => (
   <header className="mb-2.5">
-    <div className="bg-[#ffda00] px-3.5 py-2.5 rounded-t -m-3 mb-0 flex items-center justify-between shadow-xs border-b border-black/10">
+    <div className="bg-[#ffda00] px-3.5 py-2.5 rounded-t -m-3 mb-0 flex items-center justify-between gap-2 shadow-xs border-b border-black/10">
       <div className="flex flex-col">
         <h1 className="text-[#222] font-bold text-[15px] tracking-tight uppercase leading-none">
           Sahibinden Manager
         </h1>
         <span className="text-[10.5px] text-[#222]/70 font-bold uppercase tracking-wider mt-0.5">
-          Kontrol Paneli
+          Kontrol Paneli · {isExtensionEnabled ? 'Aktif' : 'Pasif'}
         </span>
       </div>
-      <button
-        type="button"
-        onClick={() => browser.runtime.openOptionsPage()}
-        title="Tarayıcı sekmesinde tam sayfa olarak aç"
-        className="px-2 py-1 rounded-xs bg-black/10 hover:bg-black/20 text-[#222] text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          width="12"
-          height="12"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+      <div className="flex items-center gap-2">
+        <label
+          className="flex items-center gap-1.5 px-2 py-1 rounded-xs bg-black/10 hover:bg-black/15 cursor-pointer transition-colors"
+          title={
+            isExtensionEnabled
+              ? 'Eklentiyi geçici olarak devre dışı bırak'
+              : 'Eklentiyi yeniden etkinleştir'
+          }
         >
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-        </svg>
-        <span>Tam Sayfa</span>
-      </button>
+          <span className="text-[11px] font-bold text-[#222]">
+            {isExtensionEnabled ? 'Açık' : 'Kapalı'}
+          </span>
+          <div className="sh-switch scale-75 origin-right">
+            <input type="checkbox" checked={isExtensionEnabled} onChange={onToggleExtension} />
+            <div className="slider"></div>
+          </div>
+        </label>
+        <button
+          type="button"
+          onClick={() => browser.runtime.openOptionsPage()}
+          title="Tarayıcı sekmesinde tam sayfa olarak aç"
+          className="px-2 py-1 rounded-xs bg-black/10 hover:bg-black/20 text-[#222] text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="12"
+            height="12"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+          <span>Tam Sayfa</span>
+        </button>
+      </div>
     </div>
 
     <nav className="flex border-b border-[#dbdbdb] dark:border-[#334155] -mx-3 bg-white dark:bg-[#1e293b] shadow-xs">

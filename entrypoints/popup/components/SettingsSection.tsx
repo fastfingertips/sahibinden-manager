@@ -1,4 +1,5 @@
 import { AppearanceSettingsGroup } from './AppearanceSettingsGroup';
+import { ConfirmButton } from './ConfirmButton';
 import { DataSyncSection } from './DataSyncSection';
 import { SettingItem, SettingSubItem } from './SettingItems';
 
@@ -167,18 +168,12 @@ export const SettingsSection = ({
             />
           )}
           {viewedCount > 0 && onClearHistory && (
-            <div className="mt-1.5 ml-1 pl-3 border-l-2 border-[#d0dbe5] dark:border-[#3b82f6]/50 flex items-center justify-between text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f9fafb] dark:bg-[#0f172a]/50 py-1.5 px-2.5 rounded-r-xs">
+            <div className="mt-1.5 ml-2 px-2.5 py-1.5 border border-[#e2e8f0] dark:border-[#334155] flex items-center justify-between text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f8fafc] dark:bg-[#0f172a]/50 rounded-xs">
               <span>
                 İncelenen İlan Kaydı:{' '}
                 <strong className="text-[#222] dark:text-[#f1f5f9]">{viewedCount}</strong>
               </span>
-              <button
-                type="button"
-                onClick={onClearHistory}
-                className="text-[11px] text-[#777] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
-              >
-                Geçmişi Temizle
-              </button>
+              <ConfirmButton label="Geçmişi Temizle" onConfirm={onClearHistory} />
             </div>
           )}
         </SettingItem>
@@ -191,7 +186,7 @@ export const SettingsSection = ({
           borderTop
         >
           {isUnvisitedOpenerEnabled && (
-            <div className="mt-1.5 ml-1 pl-3 border-l-2 border-[#d0dbe5] dark:border-[#3b82f6]/50 flex flex-col space-y-2 py-1.5 bg-[#f9fafb] dark:bg-[#0f172a]/50 rounded-r-xs pr-2.5">
+            <div className="mt-1.5 ml-2 px-2.5 py-1.5 border border-[#e2e8f0] dark:border-[#334155] flex flex-col space-y-2 bg-[#f8fafc] dark:bg-[#0f172a]/50 rounded-xs">
               <div className="flex items-center justify-between gap-1 flex-wrap">
                 <span className="text-[11.5px] font-medium text-[#333] dark:text-[#e2e8f0]">
                   Açılacak İlan Adedi:
@@ -332,7 +327,7 @@ export const SettingsSection = ({
           borderTop
         >
           {(isHideRefurbishedEnabled || ignoredRefurbishedCount > 0) && (
-            <div className="mt-1.5 ml-1 pl-3 border-l-2 border-[#d0dbe5] dark:border-[#3b82f6]/50 flex items-center justify-between text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f9fafb] dark:bg-[#0f172a]/50 py-1.5 px-2.5 rounded-r-xs">
+            <div className="mt-1.5 ml-2 px-2.5 py-1.5 border border-[#e2e8f0] dark:border-[#334155] flex items-center justify-between text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f8fafc] dark:bg-[#0f172a]/50 rounded-xs">
               <div className="flex flex-col space-y-0.5">
                 {isHideRefurbishedEnabled && (
                   <span>
@@ -353,22 +348,14 @@ export const SettingsSection = ({
               </div>
               <div className="flex items-center gap-2">
                 {filteredRefurbishedCount > 0 && onClearFilteredRefurbished && (
-                  <button
-                    type="button"
-                    onClick={onClearFilteredRefurbished}
-                    className="text-[11px] text-[#777] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
-                  >
-                    Sıfırla
-                  </button>
+                  <ConfirmButton label="Sıfırla" onConfirm={onClearFilteredRefurbished} />
                 )}
                 {ignoredRefurbishedCount > 0 && onClearIgnoredRefurbished && (
-                  <button
-                    type="button"
-                    onClick={onClearIgnoredRefurbished}
+                  <ConfirmButton
+                    label="Gizlenenleri Aç"
+                    onConfirm={onClearIgnoredRefurbished}
                     className="text-[11px] text-[#417abb] hover:text-[#2d5889] dark:text-[#60a5fa] dark:hover:text-[#93c5fd] font-medium cursor-pointer"
-                  >
-                    Gizlenenleri Aç
-                  </button>
+                  />
                 )}
               </div>
             </div>
@@ -383,19 +370,13 @@ export const SettingsSection = ({
           borderTop
         >
           {isHideAdsEnabled && (
-            <div className="mt-1.5 ml-1 pl-3 border-l-2 border-[#d0dbe5] dark:border-[#3b82f6]/50 flex items-center justify-between text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f9fafb] dark:bg-[#0f172a]/50 py-1.5 px-2.5 rounded-r-xs">
+            <div className="mt-1.5 ml-2 px-2.5 py-1.5 border border-[#e2e8f0] dark:border-[#334155] flex items-center justify-between text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f8fafc] dark:bg-[#0f172a]/50 rounded-xs">
               <span>
                 Filtrelenen Reklam / Tanıtım:{' '}
                 <strong className="text-[#222] dark:text-[#f1f5f9]">{filteredAdsCount}</strong>
               </span>
               {filteredAdsCount > 0 && onClearFilteredAds && (
-                <button
-                  type="button"
-                  onClick={onClearFilteredAds}
-                  className="text-[11px] text-[#777] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
-                >
-                  Sıfırla
-                </button>
+                <ConfirmButton label="Sıfırla" onConfirm={onClearFilteredAds} />
               )}
             </div>
           )}
@@ -411,16 +392,13 @@ export const SettingsSection = ({
             </strong>
           </span>
           {(filteredAdsCount > 0 || filteredRefurbishedCount > 0) && (
-            <button
-              type="button"
-              onClick={() => {
+            <ConfirmButton
+              label="Sayaçları Sıfırla"
+              onConfirm={() => {
                 onClearFilteredAds?.();
                 onClearFilteredRefurbished?.();
               }}
-              className="text-[11px] text-[#777] hover:text-[#c00] dark:text-[#94a3b8] dark:hover:text-[#f87171] transition-colors cursor-pointer"
-            >
-              Sayaçları Sıfırla
-            </button>
+            />
           )}
         </div>
       )}

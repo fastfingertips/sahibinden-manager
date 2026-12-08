@@ -33,7 +33,7 @@ export const AboutSection = () => (
       </div>
 
       {/* Sağ Sütun: Proje Amacı */}
-      <div className="space-y-2.5 border-l border-[#f0f0f0] dark:border-[#334155] pl-3">
+      <div className="space-y-2.5">
         <div>
           <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider mb-1">
             Proje Amacı

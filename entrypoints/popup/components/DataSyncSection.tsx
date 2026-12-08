@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { ConfirmButton } from './ConfirmButton';
 import {
   exportAllStorageBackup,
   importBackupsIntoStorage,
@@ -75,9 +76,13 @@ export const DataSyncSection = ({ compact = false }: DataSyncSectionProps) => {
       });
 
       const totalFiltered = summary.filteredAdsCount + summary.filteredRefurbishedCount;
+      const modeDetail =
+        importMode === 'merge'
+          ? 'Mevcut verileriniz korundu; çakışan kayıtlarda en güncel not/eleme, en eski ilk ziyaret ve en yüksek sayaç esas alındı.'
+          : 'Mevcut veriler silindi ve yalnızca seçilen yedek dosyalarındaki kayıtlar yüklendi.';
       setFeedback({
         type: 'success',
-        text: `${files.length} dosya ${importMode === 'merge' ? 'birleştirildi' : 'yüklendi'}: ${summary.viewedTotal} ziyaret (+${summary.viewedAdded} yeni), ${summary.notesTotal} not (+${summary.notesAdded} yeni), ${summary.eliminatedTotal} elenen (+${summary.eliminatedAdded} yeni), ${summary.keywordsTotal} kelime, ${summary.categoriesTotal} kategori, ${totalFiltered} reklam/yepy.`,
+        text: `${files.length} dosya ${importMode === 'merge' ? 'birleştirildi' : 'yüklendi'}: ${summary.viewedTotal} ziyaret (+${summary.viewedAdded} yeni), ${summary.notesTotal} not (+${summary.notesAdded} yeni), ${summary.eliminatedTotal} elenen (+${summary.eliminatedAdded} yeni), ${summary.keywordsTotal} kelime, ${summary.categoriesTotal} kategori, ${totalFiltered} reklam/yepy. ${modeDetail}`,
       });
     } catch (err) {
       setFeedback({
@@ -112,14 +117,23 @@ export const DataSyncSection = ({ compact = false }: DataSyncSectionProps) => {
           Yedeği Dışa Aktar (.json)
         </button>
 
-        <button
-          type="button"
-          disabled={isBusy}
-          onClick={() => fileInputRef.current?.click()}
-          className="px-3 py-1.5 rounded-xs bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#1e293b] border border-[#cbd5e1] dark:bg-[#0f172a] dark:hover:bg-[#334155] dark:text-[#f1f5f9] dark:border-[#475569] text-[12px] font-semibold transition-colors cursor-pointer disabled:opacity-50"
-        >
-          Yedek Yükle / Birleştir (.json)
-        </button>
+        {importMode === 'replace' ? (
+          <ConfirmButton
+            label="Yedek Yükle / Üzerine Yaz (.json)"
+            confirmLabel="Mevcut veriler silinecek!"
+            onConfirm={() => fileInputRef.current?.click()}
+            className="px-3 py-1.5 rounded-xs bg-[#fef2f2] hover:bg-[#fee2e2] text-[#991b1b] border border-[#fecaca] dark:bg-[#450a0a]/40 dark:hover:bg-[#450a0a]/70 dark:text-[#fca5a5] dark:border-[#991b1b] text-[12px] font-semibold transition-colors cursor-pointer"
+          />
+        ) : (
+          <button
+            type="button"
+            disabled={isBusy}
+            onClick={() => fileInputRef.current?.click()}
+            className="px-3 py-1.5 rounded-xs bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#1e293b] border border-[#cbd5e1] dark:bg-[#0f172a] dark:hover:bg-[#334155] dark:text-[#f1f5f9] dark:border-[#475569] text-[12px] font-semibold transition-colors cursor-pointer disabled:opacity-50"
+          >
+            Yedek Yükle / Birleştir (.json)
+          </button>
+        )}
 
         <input
           ref={fileInputRef}
@@ -166,6 +180,12 @@ export const DataSyncSection = ({ compact = false }: DataSyncSectionProps) => {
           <span>Eklenti ayarlarını da içe aktar</span>
         </label>
       </div>
+
+      <p className="text-[11px] text-[#666] dark:text-[#94a3b8] leading-snug bg-[#f8fafc] dark:bg-[#0f172a]/50 border border-[#e2e8f0] dark:border-[#334155] rounded-xs px-2.5 py-1.5">
+        {importMode === 'merge'
+          ? 'Birleştirme modu mevcut verilerinizi silmez; iki taraftaki ziyaret, not, eleme, kelime ve kategori kayıtlarını birleştirir.'
+          : 'Dikkat: Üzerine Yaz modu mevcut tüm verilerinizi siler ve yalnızca seçilen dosyalardaki kayıtları yükler.'}
+      </p>
 
       {feedback && (
         <div

@@ -62,6 +62,23 @@ import { columnToggleStyles } from './content/styles/columnToggle';
 export default defineContentScript({
   matches: ['*://*.sahibinden.com/*'],
   async main() {
+    const isExtensionEnabled = await storage.getItem<boolean>('local:isExtensionEnabled');
+    if (isExtensionEnabled === false) {
+      console.log('Sahibinden Manager: Pasif (Ana anahtar kapalı)');
+      storage.watch<boolean>('local:isExtensionEnabled', (newVal) => {
+        if (newVal !== false) {
+          window.location.reload();
+        }
+      });
+      return;
+    }
+
+    storage.watch<boolean>('local:isExtensionEnabled', (newVal) => {
+      if (newVal === false) {
+        window.location.reload();
+      }
+    });
+
     console.log('Sahibinden Manager: Aktif');
 
     const injectStyles = () => {

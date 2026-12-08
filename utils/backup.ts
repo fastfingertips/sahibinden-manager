@@ -22,6 +22,7 @@ export interface SahibindenManagerBackup {
 }
 
 export const BACKUP_SETTING_KEYS = [
+  'local:isExtensionEnabled',
   'local:isFullGridEnabled',
   'local:compactViewMode',
   'local:hidden-search-columns',

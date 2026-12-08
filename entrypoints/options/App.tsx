@@ -44,21 +44,52 @@ export default function App() {
                 Sahibinden Manager
               </h1>
               <span className="text-[11px] text-[#222]/75 font-bold uppercase tracking-wider mt-1">
-                Web Yönetim Paneli
+                Web Yönetim Paneli · {visual.isExtensionEnabled ? 'Aktif' : 'Pasif'}
               </span>
             </div>
           </div>
 
-          <a
-            href="https://www.sahibinden.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-1.5 rounded-sm bg-[#222] text-[#ffda00] text-[12px] font-semibold hover:bg-[#111] transition-colors"
-          >
-            Sahibinden.com&apos;a Git
-          </a>
+          <div className="flex items-center gap-2.5">
+            <label
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-sm bg-black/10 hover:bg-black/15 cursor-pointer transition-colors"
+              title={
+                visual.isExtensionEnabled
+                  ? 'Eklentiyi geçici olarak devre dışı bırak'
+                  : 'Eklentiyi yeniden etkinleştir'
+              }
+            >
+              <span className="text-[12px] font-bold text-[#222]">
+                {visual.isExtensionEnabled ? 'Eklenti Açık' : 'Eklenti Kapalı'}
+              </span>
+              <div className="sh-switch scale-90 origin-right">
+                <input
+                  type="checkbox"
+                  checked={visual.isExtensionEnabled}
+                  onChange={visual.toggleExtension}
+                />
+                <div className="slider"></div>
+              </div>
+            </label>
+            <a
+              href="https://www.sahibinden.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-sm bg-[#222] text-[#ffda00] text-[12px] font-semibold hover:bg-[#111] transition-colors"
+            >
+              Sahibinden.com&apos;a Git
+            </a>
+          </div>
         </div>
       </header>
+
+      {!visual.isExtensionEnabled && (
+        <div className="max-w-5xl w-full mx-auto px-5 pt-4">
+          <div className="px-3.5 py-2.5 bg-[#fef2f2] border border-[#fecaca] rounded-sm text-[12.5px] text-[#991b1b] dark:bg-[#450a0a]/40 dark:border-[#991b1b] dark:text-[#fca5a5] leading-snug">
+            <span className="font-bold">Eklenti Devre Dışı:</span> Sahibinden.com sayfalarında
+            hiçbir özellik çalıştırılmıyor. Yeniden etkinleştirmek için sağ üstteki anahtarı açın.
+          </div>
+        </div>
+      )}
 
       {/* Ana İçerik */}
       <div className="max-w-5xl w-full mx-auto px-5 py-6 flex-1 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-5 items-start">
