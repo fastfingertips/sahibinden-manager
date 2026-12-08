@@ -4,6 +4,7 @@ import {
 } from '@/utils/date';
 import { setVisitedBadgeContext } from './visited';
 import { showToast } from '../unvisitedOpener';
+import { isClassicSearchView } from '../utils';
 
 export interface EliminatedListing {
   adId: string;
@@ -29,7 +30,7 @@ const QUICK_REASONS = [
 export const getCachedEliminated = (): Record<string, EliminatedListing> => cachedEliminated;
 
 export const highlightEliminatedListings = () => {
-  if (!isEliminatedFeatureEnabled) {
+  if (!isEliminatedFeatureEnabled || !isClassicSearchView()) {
     document.querySelectorAll('.sm-eliminated-listing').forEach((el) => {
       el.classList.remove('sm-eliminated-listing');
     });
@@ -39,7 +40,7 @@ export const highlightEliminatedListings = () => {
     return;
   }
 
-  // 1. Liste Görünümü
+  // Klasik Görünüm (#searchResultsTable)
   const rows = document.querySelectorAll<HTMLTableRowElement>(
     '#searchResultsTable tr.searchResultsItem, table.searchResultsTable tr.searchResultsItem',
   );
@@ -78,92 +79,6 @@ export const highlightEliminatedListings = () => {
     // Satıra tek tıkla hızlı ele butonu ekle / güncelle
     if (titleLink && titleLink.parentElement) {
       let btn = row.querySelector<HTMLButtonElement>('.sm-row-eliminate-btn');
-      if (!btn) {
-        btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'sm-row-eliminate-btn';
-        titleLink.parentElement.appendChild(btn);
-      }
-
-      btn.classList.toggle('is-eliminated', isEliminated);
-      btn.title = isEliminated
-        ? `İlan #${id} elendi. Elemeyi kaldırmak için tıklayın.`
-        : `İlanı tek tıkla ele (#${id})`;
-      btn.innerHTML = isEliminated
-        ? `<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>`
-        : `<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-          </svg>`;
-
-      btn.onclick = async (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-
-        if (cachedEliminated[id!]) {
-          delete cachedEliminated[id!];
-          await storage.setItem('local:eliminated-listings', cachedEliminated);
-          showToast(`İlan #${id} elemesi kaldırıldı.`, 'info');
-        } else {
-          const adTitle = titleLink.title || titleLink.textContent?.trim() || `İlan #${id}`;
-          const adUrl = titleLink.href || `https://www.sahibinden.com/ilan/${id}/detay`;
-          const now = Date.now();
-          cachedEliminated[id!] = {
-            adId: id!,
-            reason: '',
-            title: adTitle,
-            url: adUrl,
-            createdAt: now,
-            updatedAt: now,
-          };
-          await storage.setItem('local:eliminated-listings', cachedEliminated);
-          showToast(`İlan #${id} tek tıkla elendi.`, 'info');
-        }
-      };
-    }
-  });
-
-  // 2. Galeri Görünümü
-  const cells = document.querySelectorAll<HTMLTableCellElement>(
-    '#searchResultsGallery td.searchResultsGalleryItem, table.searchResultsGallery td.searchResultsGalleryItem',
-  );
-  cells.forEach((cell) => {
-    if (cell.classList.contains('nativeAd')) return;
-
-    let id = cell.getAttribute('data-id') || cell.getAttribute('data-classified-id');
-    const titleLink = cell.querySelector<HTMLAnchorElement>(
-      'a.classifiedTitle, a.refurbishment-classified-url, a[href*="/ilan/"]',
-    );
-
-    if (!id && cell.id) {
-      const match = cell.id.match(/\d{8,12}/);
-      if (match) id = match[0];
-    }
-    if (!id && titleLink?.href) {
-      const match =
-        titleLink.href.match(/(\d{8,12})\/detay/) ||
-        titleLink.href.match(/-(\d{8,12})(?:\/|$|\?)/) ||
-        titleLink.href.match(/\/(\d{8,12})(?:\/|$|\?)/);
-      if (match) id = match[1];
-    }
-
-    if (!id) return;
-
-    const isEliminated = Boolean(cachedEliminated[id]);
-
-    if (isEliminated) {
-      if (!cell.classList.contains('sm-eliminated-listing')) {
-        cell.classList.add('sm-eliminated-listing');
-      }
-    } else if (cell.classList.contains('sm-eliminated-listing')) {
-      cell.classList.remove('sm-eliminated-listing');
-    }
-
-    // Galeri hücresine hızlı ele butonu
-    if (titleLink && titleLink.parentElement) {
-      let btn = cell.querySelector<HTMLButtonElement>('.sm-row-eliminate-btn');
       if (!btn) {
         btn = document.createElement('button');
         btn.type = 'button';
