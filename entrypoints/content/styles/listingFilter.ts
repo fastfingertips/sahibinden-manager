@@ -35,31 +35,31 @@ export const listingFilterStyles = `
 
   .sm-listing-filter-btn svg {
     flex-shrink: 0 !important;
-    color: #475569 !important;
+    color: #555555 !important;
   }
 
   .sm-listing-filter-btn.sm-has-active-filters {
-    border-color: #f59e0b !important;
-    background-color: #fffbeb !important;
-    color: #92400e !important;
+    border-color: #9bbce0 !important;
+    background-color: #f0f6fc !important;
+    color: #1e5288 !important;
   }
 
   .sm-listing-filter-btn.sm-has-active-filters svg {
-    color: #d97706 !important;
+    color: #3875ba !important;
   }
 
   .sm-listing-filter-btn .sm-filter-badge {
-    background-color: #e2e8f0 !important;
-    color: #475569 !important;
+    background-color: #eeeeee !important;
+    color: #555555 !important;
     font-size: 9.5px !important;
     font-weight: 700 !important;
-    padding: 1px 6px !important;
-    border-radius: 9999px !important;
+    padding: 1px 5px !important;
+    border-radius: 2px !important;
     line-height: 12px !important;
   }
 
   .sm-listing-filter-btn.sm-has-active-filters .sm-filter-badge {
-    background-color: #f59e0b !important;
+    background-color: #417abb !important;
     color: #ffffff !important;
   }
 
@@ -97,8 +97,9 @@ export const listingFilterStyles = `
     width: 460px !important;
     max-width: 94vw !important;
     background: #ffffff !important;
-    border-radius: 8px !important;
-    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.08) !important;
+    border-radius: 3px !important;
+    border: 1px solid #dbdbdb !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2) !important;
     overflow: hidden !important;
     font-family: SHBGroteskLegacy, Roboto, sans-serif, inherit !important;
     animation: smFilterPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -108,9 +109,9 @@ export const listingFilterStyles = `
   }
 
   .sm-filter-modal-header {
-    padding: 14px 18px !important;
-    background: #f8fafc !important;
-    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 12px 16px !important;
+    background: #f7f7f7 !important;
+    border-bottom: 1px solid #e5e5e5 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -123,14 +124,14 @@ export const listingFilterStyles = `
   }
 
   .sm-filter-modal-title-area svg {
-    color: #0284c7 !important;
+    color: #417abb !important;
     flex-shrink: 0 !important;
   }
 
   .sm-filter-modal-title {
-    font-size: 13.5px !important;
+    font-size: 13px !important;
     font-weight: 700 !important;
-    color: #0f172a !important;
+    color: #333333 !important;
     margin: 0 !important;
     line-height: 1.2 !important;
   }
@@ -170,11 +171,11 @@ export const listingFilterStyles = `
 
   /* Kategori Satırı */
   .sm-filter-category-item {
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 6px !important;
+    border: 1px solid #e5e5e5 !important;
+    border-radius: 3px !important;
     padding: 10px 12px !important;
     background: #ffffff !important;
-    transition: all 0.15s ease !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease !important;
     display: flex !important;
     align-items: flex-start !important;
     justify-content: space-between !important;
@@ -182,13 +183,13 @@ export const listingFilterStyles = `
   }
 
   .sm-filter-category-item:hover {
-    border-color: #cbd5e1 !important;
-    background: #f8fafc !important;
+    border-color: #cccccc !important;
+    background: #fafafa !important;
   }
 
   .sm-filter-category-item.sm-category-active {
-    border-color: #bfdbfe !important;
-    background: #eff6ff !important;
+    border-color: #bfd7ef !important;
+    background: #f0f6fc !important;
   }
 
   .sm-filter-category-content {
@@ -221,7 +222,7 @@ export const listingFilterStyles = `
 
   .sm-filter-category-item.sm-category-active .sm-filter-category-badge {
     background: #dbeafe !important;
-    color: #1d4ed8 !important;
+    color: #1e5288 !important;
   }
 
   .sm-filter-category-desc {
@@ -273,7 +274,7 @@ export const listingFilterStyles = `
   }
 
   .sm-filter-switch input:checked + .sm-filter-slider {
-    background-color: #0284c7 !important;
+    background-color: #417abb !important;
   }
 
   .sm-filter-switch input:checked + .sm-filter-slider:before {
@@ -282,9 +283,9 @@ export const listingFilterStyles = `
 
   /* Modal Footer */
   .sm-filter-modal-footer {
-    padding: 12px 18px !important;
-    background: #f8fafc !important;
-    border-top: 1px solid #e2e8f0 !important;
+    padding: 12px 16px !important;
+    background: #f7f7f7 !important;
+    border-top: 1px solid #e5e5e5 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -309,20 +310,20 @@ export const listingFilterStyles = `
   .sm-filter-btn-secondary {
     font-family: inherit !important;
     font-size: 11px !important;
-    font-weight: 500 !important;
-    color: #475569 !important;
+    font-weight: 600 !important;
+    color: #444444 !important;
     background: #ffffff !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 4px !important;
+    border: 1px solid #cccccc !important;
+    border-radius: 2px !important;
     padding: 4px 10px !important;
     cursor: pointer !important;
-    transition: all 0.15s ease !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
   }
 
   .sm-filter-btn-secondary:hover {
-    background: #f1f5f9 !important;
-    color: #0f172a !important;
-    border-color: #94a3b8 !important;
+    background: #f5f5f5 !important;
+    color: #222222 !important;
+    border-color: #b5b5b5 !important;
   }
 
   .sm-filter-btn-primary {
@@ -330,16 +331,16 @@ export const listingFilterStyles = `
     font-size: 11px !important;
     font-weight: 600 !important;
     color: #ffffff !important;
-    background: #0284c7 !important;
-    border: 1px solid #0284c7 !important;
-    border-radius: 4px !important;
+    background: #417abb !important;
+    border: 1px solid #366196 !important;
+    border-radius: 2px !important;
     padding: 4px 12px !important;
     cursor: pointer !important;
-    transition: all 0.15s ease !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
   }
 
   .sm-filter-btn-primary:hover {
-    background: #0369a1 !important;
-    border-color: #0369a1 !important;
+    background: #366196 !important;
+    border-color: #2c517e !important;
   }
 `;

@@ -241,16 +241,16 @@ export const eliminatedStyles = `
     font-family: SHBGroteskLegacy, Roboto, sans-serif, inherit !important;
     background: #fff5f5 !important;
     border: 1px solid #fca5a5 !important;
-    border-left: 4px solid #dc2626 !important;
-    border-radius: 4px !important;
-    padding: 8px 12px !important;
+    border-left: 3px solid #dc2626 !important;
+    border-radius: 2px !important;
+    padding: 9px 14px !important;
     margin-top: 10px !important;
     margin-bottom: 8px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 10px !important;
-    box-shadow: 0 1px 3px rgba(220, 38, 38, 0.08) !important;
+    box-shadow: none !important;
   }
 
   .sm-detail-eliminated-banner-left {

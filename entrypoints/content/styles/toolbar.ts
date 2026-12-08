@@ -28,17 +28,17 @@ export const toolbarStyles = `
     height: 25px !important;
     line-height: 23px !important;
     padding: 0 9px !important;
-    border-radius: 3px !important;
-    border: 1px solid #cbd5e1 !important;
+    border-radius: 2px !important;
+    border: 1px solid #dbdbdb !important;
     background: #ffffff !important;
-    color: #334155 !important;
+    color: #333333 !important;
     display: inline-flex !important;
     align-items: center !important;
     gap: 5px !important;
     cursor: pointer !important;
     margin: 0 !important;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
-    transition: all 0.15s ease !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
     vertical-align: middle !important;
     user-select: none !important;
     box-sizing: border-box !important;
@@ -47,10 +47,10 @@ export const toolbarStyles = `
   .sm-toolbar-actions-group .sm-unvisited-opener-btn:hover,
   .sm-toolbar-actions-group .sm-listing-filter-btn:hover,
   .sm-toolbar-actions-group .sm-compact-toggle-btn:hover {
-    background: #f8fafc !important;
-    border-color: #94a3b8 !important;
-    color: #0f172a !important;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+    background: #f5f5f5 !important;
+    border-color: #c2c2c2 !important;
+    color: #111111 !important;
+    box-shadow: none !important;
   }
 
   .sm-toolbar-actions-group .sm-unvisited-opener-btn:active,
