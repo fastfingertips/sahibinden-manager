@@ -1,6 +1,7 @@
 import { formatDate as formatVisitedDate, formatTimeAgo } from '@/utils/date';
 import type { ListingCommentItem } from '../cqa';
 import { extractAdIdFromElement } from '../utils';
+import { ensureTrackingColumnStructure, getOrCreateTrackingCell } from './trackingColumn';
 
 export { formatVisitedDate, formatTimeAgo };
 
@@ -74,8 +75,9 @@ const createOrUpdateBadge = (
   noteItem?: { text: string; updatedAt: number; createdAt?: number },
   eliminatedItem?: { reason: string; createdAt: number; updatedAt: number },
   options: VisitedBadgeOptions = currentBadgeOptions,
+  badgeHost?: HTMLElement,
 ): void => {
-  const parent = container.parentElement;
+  const parent = badgeHost || container.parentElement;
   if (!parent) return;
 
   const showLast = options.showLastBadge !== false;
@@ -113,7 +115,11 @@ const createOrUpdateBadge = (
       e.stopPropagation();
       container.click();
     });
-    parent.insertBefore(badgesWrapper, container);
+    if (badgeHost) {
+      badgeHost.appendChild(badgesWrapper);
+    } else {
+      parent.insertBefore(badgesWrapper, container);
+    }
   }
 
   // 1. Son Kontrol Rozeti
@@ -275,7 +281,11 @@ export const highlightVisitedListings = (
     )
     .forEach((el) => el.remove());
 
-  const applyListingHighlight = (el: HTMLElement, titleLink: HTMLAnchorElement | null) => {
+  const applyListingHighlight = (
+    el: HTMLElement,
+    titleLink: HTMLAnchorElement | null,
+    badgeHost?: HTMLElement,
+  ) => {
     const id = extractAdIdFromElement(el, titleLink);
     if (!id) return;
 
@@ -306,17 +316,23 @@ export const highlightVisitedListings = (
           noteItem,
           eliminatedItem,
           currentBadgeOptions,
+          badgeHost,
         );
       }
     }
   };
 
   // 1. Liste Görünümü (#searchResultsTable tr.searchResultsItem)
+  document
+    .querySelectorAll('#searchResultsTable, table.searchResultsTable')
+    .forEach((table) => ensureTrackingColumnStructure(table));
+
   const listRows = document.querySelectorAll<HTMLTableRowElement>(
     '#searchResultsTable tr.searchResultsItem, table.searchResultsTable tr.searchResultsItem',
   );
   listRows.forEach((row) => {
     if (row.classList.contains('nativeAd') || row.classList.contains('classicNativeAd')) return;
+    const trackingCell = getOrCreateTrackingCell(row);
     const titleLink =
       row.querySelector<HTMLAnchorElement>('td.searchResultsTitleValue a.classifiedTitle') ||
       row.querySelector<HTMLAnchorElement>(
@@ -324,7 +340,7 @@ export const highlightVisitedListings = (
       ) ||
       row.querySelector<HTMLAnchorElement>('td.searchResultsTitleValue a') ||
       row.querySelector<HTMLAnchorElement>('a.classifiedTitle');
-    applyListingHighlight(row, titleLink);
+    applyListingHighlight(row, titleLink, trackingCell);
   });
 
   // 2. Galeri Görünümü (#searchResultsGallery td.searchResultsGalleryItem)

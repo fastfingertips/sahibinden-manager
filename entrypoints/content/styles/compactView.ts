@@ -140,13 +140,11 @@ export const compactViewStyles = `
     white-space: normal !important;
   }
 
-  html.sm-compact-mini #searchResultsTable td.searchResultsTitleValue .sm-visited-badges,
-  html.sm-compact-mini table.searchResultsTable td.searchResultsTitleValue .sm-visited-badges {
-    position: static !important;
-    display: inline-flex !important;
-    vertical-align: middle !important;
-    margin-right: 6px !important;
-    margin-top: -1px !important;
+  html.sm-compact-mini #searchResultsTable td.sm-tracking-cell .sm-visited-badges,
+  html.sm-compact-mini table.searchResultsTable td.sm-tracking-cell .sm-visited-badges {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 2px !important;
   }
 
   html.sm-compact-mini #searchResultsTable td.searchResultsTitleValue a.classifiedTitle,
@@ -209,13 +207,11 @@ export const compactViewStyles = `
     white-space: normal !important;
   }
 
-  html.sm-compact-hidden #searchResultsTable td.searchResultsTitleValue .sm-visited-badges,
-  html.sm-compact-hidden table.searchResultsTable td.searchResultsTitleValue .sm-visited-badges {
-    position: static !important;
-    display: inline-flex !important;
-    vertical-align: middle !important;
-    margin-right: 6px !important;
-    margin-top: -1px !important;
+  html.sm-compact-hidden #searchResultsTable td.sm-tracking-cell .sm-visited-badges,
+  html.sm-compact-hidden table.searchResultsTable td.sm-tracking-cell .sm-visited-badges {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 2px !important;
   }
 
   html.sm-compact-hidden #searchResultsTable td.searchResultsTitleValue a.classifiedTitle,

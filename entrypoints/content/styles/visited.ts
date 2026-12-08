@@ -56,21 +56,31 @@ export const visitedStyles = `
     white-space: nowrap !important;
   }
 
-  /* Liste Görünümünde (#searchResultsTable):
-     Başlığın dikey hizasını ve satır akışını KESİNLİKLE bozmamak için
-     rozetler mutlak konumlandırma (absolute) ile başlığın üstündeki boşluğa yerleştirilir. */
-  #searchResultsTable td.searchResultsTitleValue,
-  table.searchResultsTable td.searchResultsTitleValue {
-    position: relative !important;
+  /* --- Liste Görünümü: Ayrı Takip Sütunu --- */
+  #searchResultsTable td.sm-tracking-header,
+  table.searchResultsTable td.sm-tracking-header {
+    width: 94px !important;
+    min-width: 94px !important;
+    text-align: left !important;
+    white-space: nowrap !important;
   }
 
-  #searchResultsTable td.searchResultsTitleValue .sm-visited-badges,
-  table.searchResultsTable td.searchResultsTitleValue .sm-visited-badges {
-    position: absolute !important;
-    top: 10px !important;
-    left: 4px !important;
-    margin: 0 !important;
-    z-index: 2 !important;
+  #searchResultsTable td.sm-tracking-cell,
+  table.searchResultsTable td.sm-tracking-cell {
+    width: 94px !important;
+    min-width: 94px !important;
+    padding: 4px 6px !important;
+    vertical-align: middle !important;
+  }
+
+  #searchResultsTable td.sm-tracking-cell .sm-visited-badges,
+  table.searchResultsTable td.sm-tracking-cell .sm-visited-badges {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 3px !important;
+    white-space: normal !important;
   }
 
   /* --- Sahibinden Uyumlu Ziyaret Rozetleri (Badge) --- */
