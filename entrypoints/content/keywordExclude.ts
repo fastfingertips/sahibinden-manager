@@ -1,3 +1,5 @@
+import { SM_APP_ICON_SVG } from './styles/keywordExclude';
+
 // WXT tarafından sağlanan global 'storage' kullanılıyor
 
 const STORAGE_KEY = 'local:excluded-keywords';
@@ -138,7 +140,7 @@ export const handleKeywordExcludeSidebar = (): void => {
   section.innerHTML = `
     <dl class="">
       <dt class="collapseTitle" title="Sahibinden Manager tarafından sağlanan kelime hariç tutma filtresi">
-        Kelime hariç tut <span class="sm-exclude-brand-badge">SM</span>
+        Kelime hariç tut ${SM_APP_ICON_SVG}
       </dt>
       <dd class="collapseContent">
         <ul class="facetedSearchList">
@@ -153,13 +155,23 @@ export const handleKeywordExcludeSidebar = (): void => {
     </dl>
   `;
 
-  sidebar.prepend(section);
+  const excludeCategorySection = sidebar.querySelector('.sm-exclude-category-section');
+  const categorySection = sidebar.querySelector('#searchResultLeft-category');
+  if (excludeCategorySection) {
+    excludeCategorySection.insertAdjacentElement('afterend', section);
+  } else if (categorySection) {
+    categorySection.insertAdjacentElement('afterend', section);
+  } else {
+    sidebar.prepend(section);
+  }
 
   const titleEl = section.querySelector<HTMLElement>('.collapseTitle');
   const inputEl = section.querySelector<HTMLInputElement>('.sm-exclude-input');
   const addBtn = section.querySelector<HTMLButtonElement>('.sm-exclude-add-btn');
 
-  titleEl?.addEventListener('click', () => {
+  titleEl?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
     section.classList.toggle('is-collapsed');
     titleEl.classList.toggle('collapseClosed');
   });

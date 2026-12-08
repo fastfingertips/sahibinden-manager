@@ -1,3 +1,5 @@
+import { SM_APP_ICON_SVG } from './styles/keywordExclude';
+
 // WXT tarafından sağlanan global 'storage' kullanılıyor
 
 export interface ExcludedCategoryItem {
@@ -205,7 +207,7 @@ export const handleCategoryExcludeSidebar = (): void => {
   section.innerHTML = `
     <dl class="">
       <dt class="collapseTitle" title="Sahibinden Manager tarafından sağlanan kategori hariç tutma filtresi">
-        Kategori hariç tut <span class="sm-exclude-brand-badge">SM</span>
+        Kategori hariç tut ${SM_APP_ICON_SVG}
       </dt>
       <dd class="collapseContent">
         <ul class="facetedSearchList">
@@ -233,9 +235,9 @@ export const handleCategoryExcludeSidebar = (): void => {
     </dl>
   `;
 
-  const excludeKeywordSection = sidebar.querySelector('.sm-exclude-keyword-section');
-  if (excludeKeywordSection) {
-    excludeKeywordSection.insertAdjacentElement('afterend', section);
+  const categorySection = sidebar.querySelector('#searchResultLeft-category');
+  if (categorySection) {
+    categorySection.insertAdjacentElement('afterend', section);
   } else {
     sidebar.prepend(section);
   }
@@ -245,7 +247,9 @@ export const handleCategoryExcludeSidebar = (): void => {
   const inputEl = section.querySelector<HTMLInputElement>('.sm-exclude-input');
   const addBtn = section.querySelector<HTMLButtonElement>('.sm-exclude-add-btn');
 
-  titleEl?.addEventListener('click', () => {
+  titleEl?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
     section.classList.toggle('is-collapsed');
     titleEl.classList.toggle('collapseClosed');
   });

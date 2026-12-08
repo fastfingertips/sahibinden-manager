@@ -1,16 +1,14 @@
+export const SM_APP_ICON_SVG = `<svg class="sm-exclude-app-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#ffda00"/><g stroke="#18181b" stroke-width="2.6" stroke-linecap="square"><line x1="6" y1="25" x2="15" y2="-1"/><line x1="11" y1="25" x2="20" y2="-1"/><line x1="16" y1="25" x2="25" y2="-1"/></g><path d="M18.5 6.5H8.5C6.5 6.5 5.5 7.7 5.5 9.2C5.5 10.8 6.8 11.8 9 12L15 12.6C17.2 12.8 18.5 13.8 18.5 15.5C18.5 17.2 17.2 18.2 15 18.2H5.5" fill="none" stroke="#ffda00" stroke-width="2.8" stroke-linecap="round"/></svg>`;
+
 export const keywordExcludeStyles = `
   /* --- Sol Panel: Native filterByKeyword Yapısına Küçük Eklenti Uyumları --- */
-  .search-left .sm-exclude-brand-badge {
+  .search-left .sm-exclude-app-icon {
     display: inline-block;
+    width: 14px;
+    height: 14px;
     margin-left: 5px;
-    padding: 1px 4px;
-    font-size: 9px;
-    font-weight: 700;
-    line-height: 12px;
-    color: #ffffff;
-    background-color: #438ed8;
-    border-radius: 2px;
-    vertical-align: middle;
+    vertical-align: -2px;
+    flex-shrink: 0;
   }
 
   .search-left .sm-exclude-keyword-section.is-collapsed .collapseContent,
