@@ -138,6 +138,7 @@ export const compactViewStyles = `
     vertical-align: middle;
     white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   html.sm-compact-mini #searchResultsTable td.sm-tracking-cell .sm-visited-badges,
@@ -150,10 +151,8 @@ export const compactViewStyles = `
 
   html.sm-compact-mini #searchResultsTable td.searchResultsTitleValue a.classifiedTitle,
   html.sm-compact-mini table.searchResultsTable td.searchResultsTitleValue a.classifiedTitle {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: inline;
+    vertical-align: middle;
     line-height: 1.3;
     font-size: 11.5px;
   }
@@ -212,6 +211,7 @@ export const compactViewStyles = `
     vertical-align: middle;
     white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   html.sm-compact-hidden #searchResultsTable td.sm-tracking-cell .sm-visited-badges,
@@ -224,10 +224,8 @@ export const compactViewStyles = `
 
   html.sm-compact-hidden #searchResultsTable td.searchResultsTitleValue a.classifiedTitle,
   html.sm-compact-hidden table.searchResultsTable td.searchResultsTitleValue a.classifiedTitle {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: inline;
+    vertical-align: middle;
     line-height: 1.3;
     font-size: 11.5px;
   }
