@@ -2,7 +2,7 @@
   "name": "sahibinden-manager",
   "description": "Sahibinden.com için arayüz ve veri yönetim araçları.",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "scripts": {
     "dev": "wxt",
@@ -22,6 +22,7 @@
     "test:watch": "vitest",
     "architecture:check": "node tools/architecture-audit.mjs",
     "architecture:ratchet:update": "node tools/architecture-audit.mjs --update-ratchet",
+    "version:info": "node tools/auto-version.mjs --info",
     "prepush": "npm run architecture:check && npm run compile && npm test",
     "verify:push": "npm run format:check && npm run lint:strict && npm run compile && npm test && npm run architecture:check && npm run jscpd && npm run build && npm run build:firefox",
     "jscpd": "jscpd entrypoints --threshold 5"
