@@ -5,9 +5,15 @@ interface HistorySectionProps {
   history: HistoryItem[];
   onClearHistory: () => void;
   onRemoveItem: (id: string) => void;
+  fullHeight?: boolean;
 }
 
-export const HistorySection = ({ history, onClearHistory, onRemoveItem }: HistorySectionProps) => {
+export const HistorySection = ({
+  history,
+  onClearHistory,
+  onRemoveItem,
+  fullHeight = false,
+}: HistorySectionProps) => {
   const handleOpenLink = (url: string) => {
     browser.tabs.create({ url });
   };
@@ -36,7 +42,9 @@ export const HistorySection = ({ history, onClearHistory, onRemoveItem }: Histor
           Ziyaret ettiğiniz ilanlar otomatik olarak burada listelenecektir.
         </div>
       ) : (
-        <div className="max-h-[280px] overflow-y-auto space-y-2.5 pr-1 divide-y divide-[#f4f4f4] dark:divide-[#334155]">
+        <div
+          className={`${fullHeight ? 'max-h-[68vh]' : 'max-h-[280px]'} overflow-y-auto space-y-2.5 pr-1 divide-y divide-[#f4f4f4] dark:divide-[#334155]`}
+        >
           {history.map((item) => {
             const firstAgo = formatTimeAgo(item.firstVisitedAt);
             const lastAgo = formatTimeAgo(item.lastVisitedAt);

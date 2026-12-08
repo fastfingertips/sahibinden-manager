@@ -6,12 +6,14 @@ interface EliminatedSectionProps {
   eliminated: EliminatedListingItem[];
   onRemoveEliminated: (adId: string) => void;
   onClearAllEliminated: () => void;
+  fullHeight?: boolean;
 }
 
 export const EliminatedSection = ({
   eliminated,
   onRemoveEliminated,
   onClearAllEliminated,
+  fullHeight = false,
 }: EliminatedSectionProps) => {
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -83,7 +85,9 @@ export const EliminatedSection = ({
           Aramanızla eşleşen elenmiş ilan bulunamadı.
         </div>
       ) : (
-        <div className="max-h-[280px] overflow-y-auto space-y-2.5 pr-1 divide-y divide-[#f4f4f4] dark:divide-[#334155]">
+        <div
+          className={`${fullHeight ? 'max-h-[68vh]' : 'max-h-[280px]'} overflow-y-auto space-y-2.5 pr-1 divide-y divide-[#f4f4f4] dark:divide-[#334155]`}
+        >
           {filtered.map((item) => (
             <div key={item.adId} className="pt-2.5 first:pt-0 group">
               <div className="flex items-start justify-between gap-2 mb-1">

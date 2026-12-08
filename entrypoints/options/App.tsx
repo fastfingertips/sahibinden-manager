@@ -1,0 +1,220 @@
+import { useState } from 'react';
+import { useStats } from '../popup/hooks/useStats';
+import { useVisualSettings } from '../popup/hooks/useVisualSettings';
+import type { TabType } from '../popup/components/Header';
+import { SettingsSection } from '../popup/components/SettingsSection';
+import { NotesSection } from '../popup/components/NotesSection';
+import { EliminatedSection } from '../popup/components/EliminatedSection';
+import { HistorySection } from '../popup/components/HistorySection';
+import { AboutSection } from '../popup/components/AboutSection';
+import { Footer } from '../popup/components/Footer';
+
+const NAV_ITEMS: Array<{ id: TabType; label: string }> = [
+  { id: 'settings', label: 'Ayarlar' },
+  { id: 'notes', label: 'İlan Notları' },
+  { id: 'eliminated', label: 'Elenen İlanlar' },
+  { id: 'history', label: 'Ziyaret Geçmişi' },
+  { id: 'about', label: 'Hakkında' },
+];
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<TabType>('settings');
+  const stats = useStats();
+  const visual = useVisualSettings();
+
+  const getCount = (id: TabType): number | undefined => {
+    if (id === 'notes') return stats.notesCount;
+    if (id === 'eliminated') return stats.eliminatedCount;
+    if (id === 'history') return stats.viewedCount;
+    return undefined;
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f4f6f8] text-[#222] dark:bg-[#0f172a] dark:text-[#e2e8f0] flex flex-col">
+      {/* Üst Başlık Çubuğu */}
+      <header className="bg-[#ffda00] border-b border-black/10 shadow-xs">
+        <div className="max-w-5xl mx-auto px-5 py-3 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="flex flex-col">
+              <h1 className="text-[#222] font-bold text-[17px] tracking-tight uppercase leading-none">
+                Sahibinden Manager
+              </h1>
+              <span className="text-[11px] text-[#222]/75 font-bold uppercase tracking-wider mt-1">
+                Web Yönetim Paneli
+              </span>
+            </div>
+          </div>
+
+          <a
+            href="https://www.sahibinden.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-1.5 rounded-sm bg-[#222] text-[#ffda00] text-[12px] font-semibold hover:bg-[#111] transition-colors"
+          >
+            Sahibinden.com&apos;a Git
+          </a>
+        </div>
+      </header>
+
+      {/* Ana İçerik */}
+      <div className="max-w-5xl w-full mx-auto px-5 py-6 flex-1 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-5 items-start">
+        {/* Sol Gezinti ve Özet */}
+        <aside className="space-y-4">
+          <nav className="p-2 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs space-y-1">
+            {NAV_ITEMS.map((item) => {
+              const count = getCount(item.id);
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  className={`w-full px-3 py-2 rounded-xs text-left text-[13px] font-semibold flex items-center justify-between transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-[#eff6ff] text-[#1d4ed8] dark:bg-[#1e3a5f]/70 dark:text-[#93c5fd]'
+                      : 'text-[#555] hover:bg-[#f8fafc] dark:text-[#cbd5e1] dark:hover:bg-[#334155]/60'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {typeof count === 'number' && count > 0 && (
+                    <span className="text-[11px] px-1.5 py-0.2 rounded-xs bg-[#f1f5f9] text-[#334155] dark:bg-[#0f172a] dark:text-[#cbd5e1] font-bold">
+                      {count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Hızlı İstatistikler */}
+          <div className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs space-y-2">
+            <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider">
+              Özet İstatistikler
+            </h2>
+            <div className="grid grid-cols-2 gap-2 text-[12px]">
+              <div className="p-2 rounded-xs bg-[#f8fafc] dark:bg-[#0f172a]/60">
+                <div className="text-[11px] text-[#666] dark:text-[#94a3b8]">İncelenen</div>
+                <div className="text-[15px] font-bold text-[#222] dark:text-[#f1f5f9]">
+                  {stats.viewedCount}
+                </div>
+              </div>
+              <div className="p-2 rounded-xs bg-[#f8fafc] dark:bg-[#0f172a]/60">
+                <div className="text-[11px] text-[#666] dark:text-[#94a3b8]">Notlar</div>
+                <div className="text-[15px] font-bold text-[#222] dark:text-[#f1f5f9]">
+                  {stats.notesCount}
+                </div>
+              </div>
+              <div className="p-2 rounded-xs bg-[#f8fafc] dark:bg-[#0f172a]/60">
+                <div className="text-[11px] text-[#666] dark:text-[#94a3b8]">Elenen</div>
+                <div className="text-[15px] font-bold text-[#b91c1c] dark:text-[#f87171]">
+                  {stats.eliminatedCount}
+                </div>
+              </div>
+              <div className="p-2 rounded-xs bg-[#f8fafc] dark:bg-[#0f172a]/60">
+                <div className="text-[11px] text-[#666] dark:text-[#94a3b8]">Reklam / Yepy</div>
+                <div className="text-[15px] font-bold text-[#222] dark:text-[#f1f5f9]">
+                  {stats.filteredAdsCount +
+                    stats.filteredRefurbishedCount +
+                    stats.ignoredRefurbishedCount}
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        {/* Sağ Ana Panel */}
+        <main className="min-w-0">
+          {activeTab === 'settings' && (
+            <SettingsSection
+              isFullGridEnabled={stats.isFullGridEnabled}
+              onToggleFullGrid={stats.toggleFullGrid}
+              compactViewMode={stats.compactViewMode}
+              onChangeCompactViewMode={stats.changeCompactViewMode}
+              isCompactParamGuvendeEnabled={visual.isCompactParamGuvendeEnabled}
+              onToggleCompactParamGuvende={visual.toggleCompactParamGuvende}
+              isPriceHeatmapEnabled={visual.isPriceHeatmapEnabled}
+              onTogglePriceHeatmap={visual.togglePriceHeatmap}
+              isDownloaderEnabled={stats.isDownloaderEnabled}
+              onToggleDownloader={stats.toggleDownloader}
+              isVisitedHighlightEnabled={stats.isVisitedHighlightEnabled}
+              onToggleVisitedHighlight={stats.toggleVisitedHighlight}
+              isVisitedLastBadgeEnabled={stats.isVisitedLastBadgeEnabled}
+              onToggleVisitedLastBadge={stats.toggleVisitedLastBadge}
+              isVisitedFirstBadgeEnabled={stats.isVisitedFirstBadgeEnabled}
+              onToggleVisitedFirstBadge={stats.toggleVisitedFirstBadge}
+              isVisitedCommentBadgeEnabled={stats.isVisitedCommentBadgeEnabled}
+              onToggleVisitedCommentBadge={stats.toggleVisitedCommentBadge}
+              isUnvisitedOpenerEnabled={stats.isUnvisitedOpenerEnabled}
+              onToggleUnvisitedOpener={stats.toggleUnvisitedOpener}
+              unvisitedOpenerCount={stats.unvisitedOpenerCount}
+              onChangeUnvisitedOpenerCount={stats.changeUnvisitedOpenerCount}
+              isUnvisitedOpenerShortcutEnabled={stats.isUnvisitedOpenerShortcutEnabled}
+              onToggleUnvisitedOpenerShortcut={stats.toggleUnvisitedOpenerShortcut}
+              isUnvisitedOpenerButtonEnabled={stats.isUnvisitedOpenerButtonEnabled}
+              onToggleUnvisitedOpenerButton={stats.toggleUnvisitedOpenerButton}
+              isNotesEnabled={stats.isNotesEnabled}
+              onToggleNotes={stats.toggleNotes}
+              isPriceHistoryEnabled={stats.isPriceHistoryEnabled}
+              onTogglePriceHistory={stats.togglePriceHistory}
+              isHideEliminatedEnabled={stats.isHideEliminatedEnabled}
+              onToggleHideEliminated={stats.toggleHideEliminated}
+              isHideVisitedEnabled={stats.isHideVisitedEnabled}
+              onToggleHideVisited={stats.toggleHideVisited}
+              isAutoExpandQnAEnabled={stats.isAutoExpandQnAEnabled}
+              onToggleAutoExpandQnA={stats.toggleAutoExpandQnA}
+              isKeyboardNavEnabled={stats.isKeyboardNavEnabled}
+              onToggleKeyboardNav={stats.toggleKeyboardNav}
+              isKeyboardNewTabEnabled={stats.isKeyboardNewTabEnabled}
+              onToggleKeyboardNewTab={stats.toggleKeyboardNewTab}
+              isHideRefurbishedEnabled={stats.isHideRefurbishedEnabled}
+              onToggleHideRefurbished={stats.toggleHideRefurbished}
+              ignoredRefurbishedCount={stats.ignoredRefurbishedCount}
+              onClearIgnoredRefurbished={stats.clearIgnoredRefurbished}
+              filteredRefurbishedCount={stats.filteredRefurbishedCount}
+              onClearFilteredRefurbished={stats.clearFilteredRefurbished}
+              isHideAdsEnabled={stats.isHideAdsEnabled}
+              onToggleHideAds={stats.toggleHideAds}
+              isEliminatedHighlightEnabled={stats.isEliminatedHighlightEnabled}
+              onToggleEliminatedHighlight={stats.toggleEliminatedHighlight}
+              filteredAdsCount={stats.filteredAdsCount}
+              onClearFilteredAds={stats.clearFilteredAds}
+              viewedCount={stats.viewedCount}
+              onClearHistory={stats.clearHistory}
+            />
+          )}
+
+          {activeTab === 'notes' && (
+            <NotesSection
+              notes={stats.notes}
+              onRemoveNote={stats.removeNote}
+              onClearAllNotes={stats.clearAllNotes}
+              fullHeight
+            />
+          )}
+
+          {activeTab === 'eliminated' && (
+            <EliminatedSection
+              eliminated={stats.eliminated}
+              onRemoveEliminated={stats.removeEliminated}
+              onClearAllEliminated={stats.clearAllEliminated}
+              fullHeight
+            />
+          )}
+
+          {activeTab === 'history' && (
+            <HistorySection
+              history={stats.history}
+              onClearHistory={stats.clearHistory}
+              onRemoveItem={stats.removeHistoryItem}
+              fullHeight
+            />
+          )}
+
+          {activeTab === 'about' && <AboutSection />}
+
+          <Footer />
+        </main>
+      </div>
+    </div>
+  );
+}

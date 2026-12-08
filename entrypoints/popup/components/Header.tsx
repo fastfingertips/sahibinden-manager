@@ -25,6 +25,28 @@ export const Header = ({
           Kontrol Paneli
         </span>
       </div>
+      <button
+        type="button"
+        onClick={() => browser.runtime.openOptionsPage()}
+        title="Tarayıcı sekmesinde tam sayfa olarak aç"
+        className="px-2 py-1 rounded-xs bg-black/10 hover:bg-black/20 text-[#222] text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="12"
+          height="12"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+        <span>Tam Sayfa</span>
+      </button>
     </div>
 
     <nav className="flex border-b border-[#dbdbdb] dark:border-[#334155] -mx-3 bg-white dark:bg-[#1e293b] shadow-xs">

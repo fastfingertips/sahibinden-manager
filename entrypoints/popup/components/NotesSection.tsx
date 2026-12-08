@@ -5,9 +5,15 @@ interface NotesSectionProps {
   notes: ListingNoteItem[];
   onRemoveNote: (adId: string) => void;
   onClearAllNotes: () => void;
+  fullHeight?: boolean;
 }
 
-export const NotesSection = ({ notes, onRemoveNote, onClearAllNotes }: NotesSectionProps) => {
+export const NotesSection = ({
+  notes,
+  onRemoveNote,
+  onClearAllNotes,
+  fullHeight = false,
+}: NotesSectionProps) => {
   const handleOpenLink = (url: string) => {
     browser.tabs.create({ url });
   };
@@ -37,7 +43,9 @@ export const NotesSection = ({ notes, onRemoveNote, onClearAllNotes }: NotesSect
           listelenir.
         </div>
       ) : (
-        <div className="max-h-[280px] overflow-y-auto space-y-2.5 pr-1 divide-y divide-[#f4f4f4] dark:divide-[#334155]">
+        <div
+          className={`${fullHeight ? 'max-h-[68vh]' : 'max-h-[280px]'} overflow-y-auto space-y-2.5 pr-1 divide-y divide-[#f4f4f4] dark:divide-[#334155]`}
+        >
           {notes.map((item) => (
             <div key={item.adId} className="pt-2.5 first:pt-0 group">
               <div className="flex items-start justify-between gap-2 mb-1">
