@@ -202,7 +202,7 @@ export default defineContentScript({
       // Sadece eklentinin oluşturup DOM'a eklediği özel arayüz widget'ları
       return Boolean(
         el.closest(
-          '.sm-visited-badges, .sm-visited-badge, .sm-tracking-cell, .sm-tracking-header, .sm-detail-visited-banner, .sm-detail-eliminated-banner, .sm-eliminated-dropdown, .sm-row-eliminate-btn, .sm-toolbar-actions-group, .sm-unvisited-opener-btn, .sm-unvisited-opener-container, .sm-listing-filter-btn, .sm-compact-toggle-btn, .sm-csv-export-btn, .sm-load-all-btn, .sm-col-edge-toggle, .sm-columns-btn-wrap, .sm-exclude-keyword-section, .sm-exclude-category-section, .sm-filter-modal-backdrop, .sm-filter-modal-dialog, .sm-toast-container, .sm-copy-btn, .sm-note-dialog, .sm-notes-modal, .sm-lightbox, .sm-page-thumb-dl, .sm-main-photo-dl',
+          '.sm-visited-badges, .sm-visited-badge, .sm-tracking-cell, .sm-tracking-header, .sm-detail-visited-banner, .sm-detail-eliminated-banner, .sm-eliminated-dropdown, .sm-row-eliminate-btn, .sm-toolbar-actions-group, .sm-unvisited-opener-btn, .sm-unvisited-opener-container, .sm-listing-filter-btn, .sm-compact-toggle-btn, .sm-csv-export-btn, .sm-load-all-li, .sm-load-all-btn, .sm-col-edge-toggle, .sm-columns-btn-wrap, .sm-exclude-keyword-section, .sm-exclude-category-section, .sm-filter-modal-backdrop, .sm-filter-modal-dialog, .sm-toast-container, .sm-copy-btn, .sm-note-dialog, .sm-notes-modal, .sm-lightbox, .sm-page-thumb-dl, .sm-main-photo-dl',
         ),
       );
     };

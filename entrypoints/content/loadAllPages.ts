@@ -6,9 +6,9 @@ import {
   parseTotalPagesFromText,
 } from '@/utils/pagination';
 import { isClassicSearchView } from './utils';
-import { getOrCreateToolbarContainer } from './ui/toolbar';
 
 const BTN_CLASS = 'sm-load-all-btn';
+const LI_CLASS = 'sm-load-all-li';
 const REQUEST_DELAY_MS = 1100;
 
 let activeController: AbortController | null = null;
@@ -173,14 +173,17 @@ export const handleLoadAllPagesButton = (): void => {
     isFinishedForCurrentUrl = false;
   }
 
-  const container = getOrCreateToolbarContainer();
-  if (!container) return;
+  const nav = document.querySelector('.pageNavigator');
+  if (!nav) return;
 
-  const existing = container.querySelector<HTMLButtonElement>(`.${BTN_CLASS}`);
+  const pageNavList = nav.querySelector<HTMLUListElement>('ul.pageNaviButtons');
+  const host = pageNavList || nav.querySelector<HTMLElement>('.pageNavTable') || nav;
+  const existing = host.querySelector<HTMLButtonElement>(`.${BTN_CLASS}`);
   const meta = getPaginationMeta();
 
   if (!meta && !isFinishedForCurrentUrl) {
-    if (existing) existing.remove();
+    host.querySelector(`.${LI_CLASS}`)?.remove();
+    existing?.remove();
     return;
   }
 
@@ -196,5 +199,12 @@ export const handleLoadAllPagesButton = (): void => {
     void loadRemainingPages(btn);
   });
 
-  container.appendChild(btn);
+  if (pageNavList) {
+    const li = document.createElement('li');
+    li.className = LI_CLASS;
+    li.appendChild(btn);
+    pageNavList.appendChild(li);
+  } else {
+    host.appendChild(btn);
+  }
 };

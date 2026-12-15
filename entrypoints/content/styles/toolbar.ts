@@ -22,8 +22,7 @@ export const toolbarStyles = `
   .sm-toolbar-actions-group .sm-unvisited-opener-btn,
   .sm-toolbar-actions-group .sm-listing-filter-btn,
   .sm-toolbar-actions-group .sm-compact-toggle-btn,
-  .sm-toolbar-actions-group .sm-csv-export-btn,
-  .sm-toolbar-actions-group .sm-load-all-btn {
+  .sm-toolbar-actions-group .sm-csv-export-btn {
     font-family: SHBGroteskLegacy, Roboto, sans-serif, inherit !important;
     font-size: 11px !important;
     font-weight: 600 !important;
@@ -49,8 +48,7 @@ export const toolbarStyles = `
   .sm-toolbar-actions-group .sm-unvisited-opener-btn:hover,
   .sm-toolbar-actions-group .sm-listing-filter-btn:hover,
   .sm-toolbar-actions-group .sm-compact-toggle-btn:hover,
-  .sm-toolbar-actions-group .sm-csv-export-btn:hover,
-  .sm-toolbar-actions-group .sm-load-all-btn:hover {
+  .sm-toolbar-actions-group .sm-csv-export-btn:hover {
     background: #f5f5f5 !important;
     border-color: #c2c2c2 !important;
     color: #111111 !important;
@@ -60,8 +58,46 @@ export const toolbarStyles = `
   .sm-toolbar-actions-group .sm-unvisited-opener-btn:active,
   .sm-toolbar-actions-group .sm-listing-filter-btn:active,
   .sm-toolbar-actions-group .sm-compact-toggle-btn:active,
-  .sm-toolbar-actions-group .sm-csv-export-btn:active,
-  .sm-toolbar-actions-group .sm-load-all-btn:active {
+  .sm-toolbar-actions-group .sm-csv-export-btn:active {
     transform: scale(0.98) !important;
+  }
+
+  /* Alt Sayfalama (.pageNavigator) İçindeki Tümünü Yükle Butonu */
+  .pageNavigator .sm-load-all-li {
+    display: inline-block !important;
+    vertical-align: middle !important;
+    margin-left: 8px !important;
+  }
+
+  .pageNavigator .sm-load-all-btn {
+    font-family: SHBGroteskLegacy, Roboto, sans-serif, inherit !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    height: 30px !important;
+    line-height: 28px !important;
+    padding: 0 11px !important;
+    border-radius: 2px !important;
+    border: 1px solid #ccc !important;
+    background: #ffffff !important;
+    color: #039 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    cursor: pointer !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+    box-sizing: border-box !important;
+  }
+
+  .pageNavigator .sm-load-all-btn:hover:not(:disabled) {
+    background: #f5f5f5 !important;
+    border-color: #999 !important;
+  }
+
+  .pageNavigator .sm-load-all-btn:disabled {
+    opacity: 0.75 !important;
+    cursor: default !important;
+    color: #166534 !important;
+    border-color: #bbf7d0 !important;
+    background: #f0fdf4 !important;
   }
 `;
