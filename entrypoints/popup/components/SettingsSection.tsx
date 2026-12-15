@@ -8,8 +8,8 @@ import { RecommendedTag, SettingItem, SettingSubItem } from './SettingItems';
 interface SettingsSectionProps {
   isFullGridEnabled: boolean;
   onToggleFullGrid: () => void;
-  compactViewMode?: 'normal' | 'mini' | 'hidden';
-  onChangeCompactViewMode?: (mode: 'normal' | 'mini' | 'hidden') => void;
+  compactViewMode?: 'normal' | 'mini' | 'hidden' | 'text';
+  onChangeCompactViewMode?: (mode: 'normal' | 'mini' | 'hidden' | 'text') => void;
   isCompactParamGuvendeEnabled?: boolean;
   onToggleCompactParamGuvende?: () => void;
   isPriceHeatmapEnabled?: boolean;

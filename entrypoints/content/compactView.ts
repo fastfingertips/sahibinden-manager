@@ -3,7 +3,7 @@ import { showToast } from './unvisitedOpener';
 import { getOrCreateToolbarContainer } from './ui/toolbar';
 import { isClassicSearchView } from './utils';
 
-export type CompactViewMode = 'normal' | 'mini' | 'hidden';
+export type CompactViewMode = 'normal' | 'mini' | 'hidden' | 'text';
 
 let currentCompactMode: CompactViewMode = 'normal';
 
@@ -12,6 +12,7 @@ export const applyCompactViewClass = (mode: CompactViewMode) => {
   const active = isClassicSearchView();
   root.classList.toggle('sm-compact-mini', active && mode === 'mini');
   root.classList.toggle('sm-compact-hidden', active && mode === 'hidden');
+  root.classList.toggle('sm-compact-text', active && mode === 'text');
 };
 
 export const setCompactViewMode = async (mode: CompactViewMode, notify = true) => {
@@ -25,6 +26,8 @@ export const setCompactViewMode = async (mode: CompactViewMode, notify = true) =
       showToast('Kompakt Görünüm: Mini Resim modu aktif', 'info');
     } else if (mode === 'hidden') {
       showToast('Kompakt Görünüm: Resimsiz (Ultra Kompakt) aktif', 'info');
+    } else if (mode === 'text') {
+      showToast('Görünüm: Metin Tablosu (API Tablo) modu aktif', 'info');
     } else {
       showToast('Kompakt Görünüm: Standart görünüm aktif', 'info');
     }
@@ -33,7 +36,13 @@ export const setCompactViewMode = async (mode: CompactViewMode, notify = true) =
 
 export const cycleCompactViewMode = async () => {
   const nextMode: CompactViewMode =
-    currentCompactMode === 'normal' ? 'mini' : currentCompactMode === 'mini' ? 'hidden' : 'normal';
+    currentCompactMode === 'normal'
+      ? 'mini'
+      : currentCompactMode === 'mini'
+        ? 'hidden'
+        : currentCompactMode === 'hidden'
+          ? 'text'
+          : 'normal';
   await setCompactViewMode(nextMode, true);
 };
 
@@ -82,8 +91,13 @@ export const handleCompactViewButton = () => {
       text.textContent = 'Kompakt';
       badge.textContent = 'Resimsiz';
       btn.classList.add('sm-compact-active');
+      btn.title = 'Şu an: Resimsiz ultra kompakt mod. Metin Tablosu moduna geçmek için tıklayın.';
+    } else if (currentCompactMode === 'text') {
+      text.textContent = 'Görünüm';
+      badge.textContent = 'Metin Tablosu';
+      btn.classList.add('sm-compact-active');
       btn.title =
-        'Şu an: Resimsiz ultra kompakt mod (maksimum satır görünürlüğü). Standart görünüme dönmek için tıklayın.';
+        'Şu an: Metin Tablosu modu (sade veri tablosu görünümü). Standart görünüme dönmek için tıklayın.';
     } else {
       text.textContent = 'Görünüm';
       badge.textContent = 'Standart';
@@ -96,7 +110,12 @@ export const handleCompactViewButton = () => {
 export const initCompactView = async () => {
   try {
     const savedMode = await storage.getItem<CompactViewMode>('local:compactViewMode');
-    if (savedMode === 'mini' || savedMode === 'hidden' || savedMode === 'normal') {
+    if (
+      savedMode === 'mini' ||
+      savedMode === 'hidden' ||
+      savedMode === 'text' ||
+      savedMode === 'normal'
+    ) {
       currentCompactMode = savedMode;
     } else {
       currentCompactMode = 'normal';
@@ -105,7 +124,8 @@ export const initCompactView = async () => {
     applyCompactViewClass(currentCompactMode);
 
     storage.watch<CompactViewMode>('local:compactViewMode', (newVal) => {
-      const mode = newVal === 'mini' || newVal === 'hidden' ? newVal : 'normal';
+      const mode =
+        newVal === 'mini' || newVal === 'hidden' || newVal === 'text' ? newVal : 'normal';
       currentCompactMode = mode;
       applyCompactViewClass(mode);
       handleCompactViewButton();

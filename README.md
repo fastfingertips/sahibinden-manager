@@ -16,7 +16,7 @@
 
 ### Arama Listesi & Görünüm
 
-- **Kompakt Liste Görünümü:** Standart, Mini Resim (üzerine gelince büyük önizleme) ve Resimsiz görünüm seçenekleri.
+- **Kompakt Liste Görünümü:** Standart, Mini Resim (üzerine gelince büyük önizleme), Resimsiz ve Metin Tablosu (hizalı veri tablosu) görünüm seçenekleri.
 - **Sütun Gizleme ve Gösterme:** Arama tablosundaki sütunları sağ kenarlıklarından gizleme ve araç çubuğundaki sütun menüsünden geri açma.
 - **Fiyat Sütunu Isı Haritası:** Arama listesindeki ilan fiyatlarını ucuzdan (yeşil) pahalıya (kırmızı) göre arka plan rengiyle işaretleme.
 - **Param Güvende Etiketi Daraltma:** Arama sonuçlarındaki "Param Güvende" etiketini yalnızca ikon olarak gösterme ve üzerine gelince genişletme.

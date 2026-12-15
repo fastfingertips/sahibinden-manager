@@ -113,7 +113,9 @@ const parseEliminated = (
 
 export const useStats = () => {
   const [isFullGridEnabled, setIsFullGridEnabled] = useState(true);
-  const [compactViewMode, setCompactViewMode] = useState<'normal' | 'mini' | 'hidden'>('normal');
+  const [compactViewMode, setCompactViewMode] = useState<'normal' | 'mini' | 'hidden' | 'text'>(
+    'normal',
+  );
   const [isDownloaderEnabled, setIsDownloaderEnabled] = useState(true);
   const [isVisitedHighlightEnabled, setIsVisitedHighlightEnabled] = useState(true);
   const [isVisitedLastBadgeEnabled, setIsVisitedLastBadgeEnabled] = useState(true);
@@ -143,7 +145,7 @@ export const useStats = () => {
   useEffect(() => {
     const fetchSettings = async () => {
       const fullGrid = await storage.getItem<boolean>('local:isFullGridEnabled');
-      const compactMode = await storage.getItem<'normal' | 'mini' | 'hidden'>(
+      const compactMode = await storage.getItem<'normal' | 'mini' | 'hidden' | 'text'>(
         'local:compactViewMode',
       );
       const downloader = await storage.getItem<boolean>('local:sm-downloader-enabled');
@@ -186,7 +188,9 @@ export const useStats = () => {
 
       setIsFullGridEnabled(fullGrid !== false);
       setCompactViewMode(
-        compactMode === 'mini' || compactMode === 'hidden' ? compactMode : 'normal',
+        compactMode === 'mini' || compactMode === 'hidden' || compactMode === 'text'
+          ? compactMode
+          : 'normal',
       );
       setIsDownloaderEnabled(downloader !== false);
       setIsVisitedHighlightEnabled(visited !== false);
@@ -221,10 +225,12 @@ export const useStats = () => {
     const unwatchGrid = storage.watch<boolean>('local:isFullGridEnabled', (newVal) => {
       setIsFullGridEnabled(newVal !== false);
     });
-    const unwatchCompactMode = storage.watch<'normal' | 'mini' | 'hidden'>(
+    const unwatchCompactMode = storage.watch<'normal' | 'mini' | 'hidden' | 'text'>(
       'local:compactViewMode',
       (newVal) => {
-        setCompactViewMode(newVal === 'mini' || newVal === 'hidden' ? newVal : 'normal');
+        setCompactViewMode(
+          newVal === 'mini' || newVal === 'hidden' || newVal === 'text' ? newVal : 'normal',
+        );
       },
     );
     const unwatchDownloader = storage.watch<boolean>('local:sm-downloader-enabled', (newVal) => {
@@ -387,7 +393,7 @@ export const useStats = () => {
     await storage.setItem('local:isFullGridEnabled', newVal);
   };
 
-  const changeCompactViewMode = async (mode: 'normal' | 'mini' | 'hidden') => {
+  const changeCompactViewMode = async (mode: 'normal' | 'mini' | 'hidden' | 'text') => {
     setCompactViewMode(mode);
     await storage.setItem('local:compactViewMode', mode);
   };

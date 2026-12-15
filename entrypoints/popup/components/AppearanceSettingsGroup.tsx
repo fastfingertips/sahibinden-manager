@@ -5,8 +5,8 @@ interface AppearanceSettingsGroupProps {
   onToggleFullGrid: () => void;
   isDownloaderEnabled: boolean;
   onToggleDownloader: () => void;
-  compactViewMode: 'normal' | 'mini' | 'hidden';
-  onChangeCompactViewMode?: (mode: 'normal' | 'mini' | 'hidden') => void;
+  compactViewMode: 'normal' | 'mini' | 'hidden' | 'text';
+  onChangeCompactViewMode?: (mode: 'normal' | 'mini' | 'hidden' | 'text') => void;
   isCompactParamGuvendeEnabled: boolean;
   onToggleCompactParamGuvende?: () => void;
   isPriceHeatmapEnabled: boolean;
@@ -55,7 +55,7 @@ export const AppearanceSettingsGroup = ({
             </span>
             <RecommendedTag text="Önerilen: Standart" />
           </span>
-          <div className="inline-flex rounded-xs border border-[#cbd5e1] dark:border-[#475569] p-0.5 bg-[#f1f5f9] dark:bg-[#0f172a] shrink-0">
+          <div className="inline-flex flex-wrap rounded-xs border border-[#cbd5e1] dark:border-[#475569] p-0.5 bg-[#f1f5f9] dark:bg-[#0f172a] shrink-0">
             <button
               type="button"
               onClick={() => onChangeCompactViewMode?.('normal')}
@@ -89,6 +89,17 @@ export const AppearanceSettingsGroup = ({
             >
               Resimsiz
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeCompactViewMode?.('text')}
+              className={`text-[11px] px-2 py-0.5 rounded-xs font-medium transition-colors cursor-pointer ${
+                compactViewMode === 'text'
+                  ? 'bg-[#0284c7] text-white shadow-xs'
+                  : 'text-[#64748b] hover:text-[#0f172a] dark:text-[#94a3b8] dark:hover:text-[#f8fafc]'
+              }`}
+            >
+              Metin Tablosu
+            </button>
           </div>
         </div>
         <p className="text-[11.5px] text-[#666] dark:text-[#94a3b8] leading-snug">
@@ -96,7 +107,9 @@ export const AppearanceSettingsGroup = ({
             ? 'Mini Resim: Küçük resimler ve daraltılmış satırlarla sayfada çok daha fazla ilan görünür (hover ile önizleme büyür).'
             : compactViewMode === 'hidden'
               ? 'Resimsiz: Resim sütunu tamamen gizlenir, ultra kompakt veri tablosu görünümü sunulur.'
-              : 'Standart: Sahibinden varsayılan büyük resimli liste görünümü.'}
+              : compactViewMode === 'text'
+                ? 'Metin Tablosu: Görselleri gizler; hizalı başlıklar, eşit satırlar ve okunaklı sütunlarla sade bir veri tablosu sunar.'
+                : 'Standart: Sahibinden varsayılan büyük resimli liste görünümü.'}
         </p>
       </div>
 

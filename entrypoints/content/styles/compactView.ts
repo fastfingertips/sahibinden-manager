@@ -292,4 +292,125 @@ export const compactViewStyles = `
   html.sm-compact-hidden .sm-row-eliminate-btn:hover {
     transform: translateY(-50%) scale(1.08) !important;
   }
+
+  /* ========================================================
+     MOD 3: Metin Tablosu Modu (.sm-compact-text — API Veri Tablosu)
+     ======================================================== */
+  html.sm-compact-text #searchResultsTable,
+  html.sm-compact-text table.searchResultsTable {
+    border-collapse: collapse !important;
+    border: 1px solid #cbd5e1 !important;
+    background-color: #ffffff !important;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 12px !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  html.sm-compact-text #searchResultsTable thead td,
+  html.sm-compact-text #searchResultsTable thead th,
+  html.sm-compact-text table.searchResultsTable thead td,
+  html.sm-compact-text table.searchResultsTable thead th {
+    background-color: #f8fafc !important;
+    color: #475569 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.03em !important;
+    border-bottom: 2px solid #cbd5e1 !important;
+    border-right: 1px solid #e2e8f0 !important;
+    padding: 8px 10px !important;
+    white-space: nowrap !important;
+  }
+
+  html.sm-compact-text #searchResultsTable td.searchResultsFirstColumn,
+  html.sm-compact-text table.searchResultsTable td.searchResultsFirstColumn,
+  html.sm-compact-text #searchResultsTable td.searchResultsLargeThumbnailValue,
+  html.sm-compact-text #searchResultsTable td.searchResultsLargeThumbnail,
+  html.sm-compact-text table.searchResultsTable td.searchResultsLargeThumbnailValue,
+  html.sm-compact-text table.searchResultsTable td.searchResultsLargeThumbnail,
+  html.sm-compact-text #searchResultsTable th.searchResultsLargeThumbnailValue,
+  html.sm-compact-text #searchResultsTable th.searchResultsLargeThumbnail,
+  html.sm-compact-text table.searchResultsTable th.searchResultsLargeThumbnailValue,
+  html.sm-compact-text table.searchResultsTable th.searchResultsLargeThumbnail {
+    display: none !important;
+  }
+
+  html.sm-compact-text #searchResultsTable tr.searchResultsItem,
+  html.sm-compact-text table.searchResultsTable tr.searchResultsItem {
+    height: 32px !important;
+    background-color: #ffffff !important;
+    transition: background-color 0.12s ease !important;
+  }
+
+  html.sm-compact-text #searchResultsTable tr.searchResultsItem:nth-child(even),
+  html.sm-compact-text table.searchResultsTable tr.searchResultsItem:nth-child(even) {
+    background-color: #f8fafc !important;
+  }
+
+  html.sm-compact-text #searchResultsTable tr.searchResultsItem:hover,
+  html.sm-compact-text table.searchResultsTable tr.searchResultsItem:hover {
+    background-color: #eff6ff !important;
+  }
+
+  html.sm-compact-text #searchResultsTable tr.searchResultsItem td,
+  html.sm-compact-text table.searchResultsTable tr.searchResultsItem td {
+    padding: 6px 10px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    border-right: 1px solid #f1f5f9 !important;
+    vertical-align: middle !important;
+    color: #1e293b !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+  }
+
+  html.sm-compact-text #searchResultsTable td.searchResultsTitleValue,
+  html.sm-compact-text table.searchResultsTable td.searchResultsTitleValue {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 360px !important;
+  }
+
+  html.sm-compact-text #searchResultsTable td.searchResultsTitleValue a.classifiedTitle,
+  html.sm-compact-text table.searchResultsTable td.searchResultsTitleValue a.classifiedTitle {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: #0f172a !important;
+    text-decoration: none !important;
+  }
+
+  html.sm-compact-text #searchResultsTable td.searchResultsTitleValue a.classifiedTitle:hover,
+  html.sm-compact-text table.searchResultsTable td.searchResultsTitleValue a.classifiedTitle:hover {
+    color: #1d4ed8 !important;
+    text-decoration: underline !important;
+  }
+
+  html.sm-compact-text #searchResultsTable td.searchResultsPriceValue,
+  html.sm-compact-text table.searchResultsTable td.searchResultsPriceValue {
+    font-weight: 600 !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+  }
+
+  html.sm-compact-text #searchResultsTable td.searchResultsDateValue,
+  html.sm-compact-text table.searchResultsTable td.searchResultsDateValue {
+    text-align: center !important;
+    white-space: nowrap !important;
+    color: #475569 !important;
+  }
+
+  html.sm-compact-text #searchResultsTable td.searchResultsTitleValue .action-wrapper,
+  html.sm-compact-text table.searchResultsTable td.searchResultsTitleValue .action-wrapper,
+  html.sm-compact-text #searchResultsTable td.searchResultsTitleValue .classified-subtitle,
+  html.sm-compact-text table.searchResultsTable td.searchResultsTitleValue .classified-subtitle {
+    display: none !important;
+  }
+
+  html.sm-compact-text .sm-row-eliminate-btn {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    right: 6px !important;
+    width: 18px !important;
+    height: 18px !important;
+  }
 `;
