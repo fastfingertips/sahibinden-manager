@@ -65,19 +65,25 @@ export const toolbarStyles = `
   /* Alt Sayfalama (.pageNavigator) İçindeki Tümünü Yükle Butonu */
   .pageNavigator .sm-load-all-li {
     display: inline-block !important;
-    vertical-align: middle !important;
-    margin-left: 8px !important;
+    width: auto !important;
+    min-width: max-content !important;
+    height: auto !important;
+    vertical-align: baseline !important;
+    margin-left: 10px !important;
   }
 
   .pageNavigator .sm-load-all-btn {
     font-family: SHBGroteskLegacy, Roboto, sans-serif, inherit !important;
     font-size: 12px !important;
     font-weight: 600 !important;
+    width: auto !important;
+    min-width: max-content !important;
+    white-space: nowrap !important;
     height: 30px !important;
     line-height: 28px !important;
-    padding: 0 11px !important;
+    padding: 0 12px !important;
     border-radius: 2px !important;
-    border: 1px solid #ccc !important;
+    border: 1px solid #dedede !important;
     background: #ffffff !important;
     color: #039 !important;
     display: inline-flex !important;

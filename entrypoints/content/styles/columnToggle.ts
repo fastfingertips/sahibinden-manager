@@ -61,27 +61,29 @@ export const columnToggleStyles = `
     font-family: SHBGroteskLegacy, Roboto, sans-serif, inherit !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 6px !important;
+    gap: 5px !important;
     font-size: 11px !important;
     font-weight: 600 !important;
-    color: #334155 !important;
+    color: #333333 !important;
     background-color: #ffffff !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 4px !important;
-    padding: 4px 10px !important;
-    line-height: 16px !important;
+    border: 1px solid #dbdbdb !important;
+    border-radius: 2px !important;
+    height: 25px !important;
+    line-height: 23px !important;
+    padding: 0 9px !important;
     cursor: pointer !important;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
-    transition: all 0.15s ease !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
     user-select: none !important;
     vertical-align: middle !important;
-    margin: 4px 0 4px 6px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
   }
 
   .sm-columns-btn:hover {
-    background-color: #f8fafc !important;
-    border-color: #94a3b8 !important;
-    color: #0f172a !important;
+    background-color: #f5f5f5 !important;
+    border-color: #c2c2c2 !important;
+    color: #111111 !important;
   }
 
   .sm-columns-btn.is-active {
@@ -103,7 +105,7 @@ export const columnToggleStyles = `
   .sm-columns-popover {
     position: absolute;
     top: calc(100% + 4px);
-    left: 6px;
+    right: 0;
     min-width: 190px;
     background-color: #ffffff;
     border: 1px solid #cbd5e1;
