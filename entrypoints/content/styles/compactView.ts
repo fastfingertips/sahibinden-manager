@@ -96,7 +96,14 @@ export const compactViewStyles = `
     padding: 0 4px !important;
     text-align: center !important;
     position: relative !important;
-    overflow: hidden;
+    overflow: visible !important;
+  }
+
+  html.sm-compact-mini #searchResultsTable td.searchResultsLargeThumbnailValue:hover,
+  html.sm-compact-mini #searchResultsTable td.searchResultsLargeThumbnail:hover,
+  html.sm-compact-mini table.searchResultsTable td.searchResultsLargeThumbnailValue:hover,
+  html.sm-compact-mini table.searchResultsTable td.searchResultsLargeThumbnail:hover {
+    z-index: 20 !important;
   }
 
   html.sm-compact-mini #searchResultsTable td.searchResultsLargeThumbnailValue img,
