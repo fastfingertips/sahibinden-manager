@@ -58,10 +58,11 @@ export const setupDownloadButton = (
     stop(e);
     const { url, index } = getInfo();
     if (url) {
+      const safeAdId = adId.replace(/[^a-zA-Z0-9_-]/g, '') || 'ilan';
       browser.runtime.sendMessage({
         type: 'DOWNLOAD_IMAGE',
         url: getHighResUrl(url),
-        filename: `${adId}_${parseInt(index.toString()) + 1}.jpg`,
+        filename: `Sahibinden/${safeAdId}/${safeAdId}_${parseInt(index.toString()) + 1}.jpg`,
       });
     }
   };
