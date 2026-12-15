@@ -107,7 +107,6 @@ const loadRemainingPages = async (btn: HTMLButtonElement): Promise<void> => {
     if (row.dataset.id) seenIds.add(row.dataset.id);
   });
 
-  let totalAdded = 0;
   let stoppedReason: 'aborted' | 'limit' | 'done' = 'done';
 
   try {
@@ -134,7 +133,6 @@ const loadRemainingPages = async (btn: HTMLButtonElement): Promise<void> => {
       }
 
       const added = appendRowsFromDocument(doc, tbody, seenIds);
-      totalAdded += added;
       if (added === 0) break;
     }
   } catch (err) {
@@ -152,14 +150,14 @@ const loadRemainingPages = async (btn: HTMLButtonElement): Promise<void> => {
   if (stoppedReason === 'done') {
     isFinishedForCurrentUrl = true;
     btn.disabled = true;
-    setButtonLabel(btn, `Tümü Yüklendi (+${totalAdded})`);
+    setButtonLabel(btn, `Tümü Yüklendi (${seenIds.size} ilan)`);
     return;
   }
 
   if (stoppedReason === 'limit') {
-    setButtonLabel(btn, `Durduruldu (+${totalAdded})`);
+    setButtonLabel(btn, `Durduruldu (${seenIds.size} ilan)`);
   } else {
-    setButtonLabel(btn, `Devam Et (+${totalAdded})`);
+    setButtonLabel(btn, `Devam Et (${seenIds.size} ilan)`);
   }
 };
 
