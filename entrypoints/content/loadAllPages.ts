@@ -8,14 +8,11 @@ import {
 import { isClassicSearchView } from './utils';
 
 const BTN_CLASS = 'sm-load-all-btn';
-const LI_CLASS = 'sm-load-all-li';
 const REQUEST_DELAY_MS = 1100;
 
 let activeController: AbortController | null = null;
 let activeUrl = '';
 let isFinishedForCurrentUrl = false;
-
-const ICON_SVG = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>`;
 
 const sleep = (ms: number, signal: AbortSignal): Promise<void> =>
   new Promise((resolve, reject) => {
@@ -36,6 +33,7 @@ const sleep = (ms: number, signal: AbortSignal): Promise<void> =>
 
 const getPaginationMeta = (): {
   currentPage: number;
+  totalPages: number;
   maxReachablePage: number;
   pageSize: number;
   hasNext: boolean;
@@ -46,7 +44,8 @@ const getPaginationMeta = (): {
   const hasNext = Boolean(nav.querySelector('a.prevNextBut[title="Sonraki"]'));
   const currentEl = nav.querySelector('span.currentPage');
   const currentPage = Number.parseInt(currentEl?.textContent?.trim() || '1', 10) || 1;
-  const totalPagesText = nav.querySelector('p.mbdef')?.textContent || '';
+  const mbdef = nav.querySelector<HTMLElement>('p.mbdef');
+  const totalPagesText = mbdef?.dataset.smOrigText || mbdef?.textContent || '';
   const totalPages = parseTotalPagesFromText(totalPagesText);
   const itemCount = document.querySelectorAll(
     '#searchResultsTable tbody tr.searchResultsItem[data-id], table.searchResultsTable tbody tr.searchResultsItem[data-id]',
@@ -56,12 +55,29 @@ const getPaginationMeta = (): {
 
   if (!hasNext && currentPage >= maxReachablePage) return null;
 
-  return { currentPage, maxReachablePage, pageSize, hasNext };
+  return { currentPage, totalPages, maxReachablePage, pageSize, hasNext };
+};
+
+const updatePageNavigatorSummary = (
+  startPage: number,
+  endPage: number,
+  totalPages: number,
+  loadedCount: number,
+): void => {
+  const mbdef = document.querySelector<HTMLElement>('.pageNavigator p.mbdef');
+  if (!mbdef) return;
+  if (!mbdef.dataset.smOrigText) {
+    mbdef.dataset.smOrigText = mbdef.textContent || '';
+  }
+  const formattedTotal = totalPages.toLocaleString('tr-TR');
+  mbdef.textContent =
+    endPage > startPage
+      ? `Toplam ${formattedTotal} sayfa içinden ${startPage}–${endPage}. sayfalar gösteriliyor (${loadedCount} ilan).`
+      : mbdef.dataset.smOrigText;
 };
 
 const setButtonLabel = (btn: HTMLButtonElement, text: string): void => {
-  const span = btn.querySelector('span');
-  if (span) span.textContent = text;
+  btn.textContent = text;
 };
 
 const appendRowsFromDocument = (
@@ -134,6 +150,7 @@ const loadRemainingPages = async (btn: HTMLButtonElement): Promise<void> => {
 
       const added = appendRowsFromDocument(doc, tbody, seenIds);
       if (added === 0) break;
+      updatePageNavigatorSummary(meta.currentPage, page, meta.totalPages, seenIds.size);
     }
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') {
@@ -150,14 +167,30 @@ const loadRemainingPages = async (btn: HTMLButtonElement): Promise<void> => {
   if (stoppedReason === 'done') {
     isFinishedForCurrentUrl = true;
     btn.disabled = true;
-    setButtonLabel(btn, `Tümü Yüklendi (${seenIds.size} ilan)`);
+    btn.classList.add('is-active');
+    setButtonLabel(btn, `Tümü (${seenIds.size})`);
     return;
   }
 
   if (stoppedReason === 'limit') {
-    setButtonLabel(btn, `Durduruldu (${seenIds.size} ilan)`);
+    setButtonLabel(btn, `Durduruldu (${seenIds.size})`);
   } else {
-    setButtonLabel(btn, `Devam Et (${seenIds.size} ilan)`);
+    setButtonLabel(btn, `Devam Et (${seenIds.size})`);
+  }
+};
+
+const insertButtonIntoSortSizeOptions = (
+  sortSizeOptions: HTMLElement,
+  btn: HTMLButtonElement,
+): void => {
+  const trailingText = Array.from(sortSizeOptions.childNodes).find(
+    (node) => node.nodeType === Node.TEXT_NODE && /sonuç/i.test(node.textContent || ''),
+  );
+  if (trailingText) {
+    sortSizeOptions.insertBefore(btn, trailingText);
+    sortSizeOptions.insertBefore(document.createTextNode(' '), trailingText);
+  } else {
+    sortSizeOptions.appendChild(btn);
   }
 };
 
@@ -176,13 +209,12 @@ export const handleLoadAllPagesButton = (): void => {
   const nav = document.querySelector('.pageNavigator');
   if (!nav) return;
 
-  const pageNavList = nav.querySelector<HTMLUListElement>('ul.pageNaviButtons');
-  const host = pageNavList || nav.querySelector<HTMLElement>('.pageNavTable') || nav;
+  const sortSizeOptions = nav.querySelector<HTMLElement>('.sortSizeOptions');
+  const host = sortSizeOptions || nav;
   const existing = host.querySelector<HTMLButtonElement>(`.${BTN_CLASS}`);
   const meta = getPaginationMeta();
 
   if (!meta && !isFinishedForCurrentUrl) {
-    host.querySelector(`.${LI_CLASS}`)?.remove();
     existing?.remove();
     return;
   }
@@ -193,17 +225,14 @@ export const handleLoadAllPagesButton = (): void => {
   btn.type = 'button';
   btn.className = BTN_CLASS;
   btn.title = 'Sonraki sayfalardaki ilanları sırayla bu tabloya ekler (en fazla 1000 ilan)';
-  btn.innerHTML = `${ICON_SVG}<span>Tümünü Yükle</span>`;
+  btn.textContent = 'Tümü';
 
   btn.addEventListener('click', () => {
     void loadRemainingPages(btn);
   });
 
-  if (pageNavList) {
-    const li = document.createElement('li');
-    li.className = LI_CLASS;
-    li.appendChild(btn);
-    pageNavList.appendChild(li);
+  if (sortSizeOptions) {
+    insertButtonIntoSortSizeOptions(sortSizeOptions, btn);
   } else {
     host.appendChild(btn);
   }

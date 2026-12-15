@@ -62,45 +62,38 @@ export const toolbarStyles = `
     transform: scale(0.98) !important;
   }
 
-  /* Alt Sayfalama (.pageNavigator) İçindeki Tümünü Yükle Butonu */
-  .pageNavigator .sm-load-all-li {
-    display: inline-block !important;
-    width: auto !important;
-    min-width: max-content !important;
-    height: auto !important;
-    vertical-align: baseline !important;
-    margin-left: 10px !important;
-  }
-
-  .pageNavigator .sm-load-all-btn {
+  /* Alt Sayfalama (.sortSizeOptions) İçindeki Tümü Seçeneği */
+  .pageNavigator .sortSizeOptions .sm-load-all-btn {
     font-family: SHBGroteskLegacy, Roboto, sans-serif, inherit !important;
     font-size: 12px !important;
     font-weight: 600 !important;
     width: auto !important;
     min-width: max-content !important;
     white-space: nowrap !important;
-    height: 30px !important;
-    line-height: 28px !important;
-    padding: 0 12px !important;
+    height: 24px !important;
+    line-height: 22px !important;
+    padding: 0 8px !important;
+    margin: 0 4px !important;
     border-radius: 2px !important;
     border: 1px solid #dedede !important;
     background: #ffffff !important;
     color: #039 !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 5px !important;
+    vertical-align: baseline !important;
     cursor: pointer !important;
     transition: background-color 0.15s ease, border-color 0.15s ease !important;
     box-sizing: border-box !important;
   }
 
-  .pageNavigator .sm-load-all-btn:hover:not(:disabled) {
+  .pageNavigator .sortSizeOptions .sm-load-all-btn:hover:not(:disabled) {
     background: #f5f5f5 !important;
-    border-color: #999 !important;
+    border-color: #bbb !important;
   }
 
-  .pageNavigator .sm-load-all-btn:disabled {
-    opacity: 0.75 !important;
+  .pageNavigator .sortSizeOptions .sm-load-all-btn:disabled,
+  .pageNavigator .sortSizeOptions .sm-load-all-btn.is-active {
+    opacity: 0.9 !important;
     cursor: default !important;
     color: #166534 !important;
     border-color: #bbf7d0 !important;
