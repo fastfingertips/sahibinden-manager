@@ -42,14 +42,38 @@ export default defineBackground(() => {
         saveAs: false,
       });
     } else if (message.type === 'OPEN_TABS' && Array.isArray(message.urls)) {
-      message.urls.forEach((url: string) => {
-        if (typeof url === 'string' && url.startsWith('http')) {
-          browser.tabs.create({
-            url,
-            active: false,
-          });
+      const validUrls = message.urls.filter(
+        (url: unknown): url is string => typeof url === 'string' && url.startsWith('http'),
+      );
+      if (validUrls.length === 0) return;
+
+      void (async () => {
+        const createdTabs = await Promise.all(
+          validUrls.map((url) => browser.tabs.create({ url, active: false })),
+        );
+        const tabIds = createdTabs
+          .map((t) => t.id)
+          .filter((id): id is number => typeof id === 'number');
+
+        if (tabIds.length > 1 && typeof browser.tabs.group === 'function') {
+          try {
+            const groupId = await browser.tabs.group({ tabIds });
+            const tabGroupsApi = (
+              browser as unknown as {
+                tabGroups?: {
+                  update: (
+                    id: number,
+                    props: { title?: string; color?: string },
+                  ) => Promise<unknown>;
+                };
+              }
+            ).tabGroups;
+            await tabGroupsApi?.update(groupId, { title: 'Sahibinden', color: 'yellow' });
+          } catch {
+            // Sekme grubu desteklenmiyorsa normal sekmeler açık kalır
+          }
         }
-      });
+      })();
     }
   });
 });

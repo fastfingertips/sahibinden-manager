@@ -11,7 +11,7 @@ export default defineConfig({
     const isChrome = targetBrowser !== 'firefox';
     const permissions = ['storage', 'downloads', 'activeTab', 'tabs', 'contextMenus'];
     if (isChrome) {
-      permissions.push('sidePanel');
+      permissions.push('sidePanel', 'tabGroups');
     }
 
     return {
