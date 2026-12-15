@@ -222,7 +222,7 @@ export const applyColumnToggles = (): void => {
   table.querySelectorAll<HTMLTableRowElement>('tbody tr').forEach((row) => {
     const cells = Array.from(row.children) as HTMLTableCellElement[];
     if (cells.length === 1 && cells[0].hasAttribute('colspan')) return;
-    if (cells.length !== columns.length) return;
+    if (cells.length !== headerCells.length) return;
 
     columns.forEach((col) => {
       cells[col.index]?.classList.toggle('sm-col-hidden', hiddenSet.has(col.key));
