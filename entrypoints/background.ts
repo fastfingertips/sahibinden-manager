@@ -54,14 +54,14 @@ export default defineBackground(() => {
         saveAs: false,
       });
     } else if (message.type === 'OPEN_TABS' && Array.isArray(message.urls)) {
-      const validUrls = message.urls.filter(
+      const validUrls: string[] = message.urls.filter(
         (url: unknown): url is string => typeof url === 'string' && url.startsWith('http'),
       );
       if (validUrls.length === 0) return;
 
       void (async () => {
         const createdTabs = await Promise.all(
-          validUrls.map((url) => browser.tabs.create({ url, active: false })),
+          validUrls.map((url: string) => browser.tabs.create({ url, active: false })),
         );
         const tabIds = createdTabs
           .map((t) => t.id)
@@ -69,7 +69,10 @@ export default defineBackground(() => {
 
         if (tabIds.length > 1 && typeof browser.tabs.group === 'function') {
           try {
-            const groupId = await browser.tabs.group({ tabIds });
+            const nonEmptyTabIds = tabIds as [number, ...number[]];
+            const groupId = (await browser.tabs.group({
+              tabIds: nonEmptyTabIds,
+            })) as unknown as number;
             const tabGroupsApi = (
               browser as unknown as {
                 tabGroups?: {
