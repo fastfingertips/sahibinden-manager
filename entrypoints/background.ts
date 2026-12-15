@@ -30,6 +30,18 @@ export default defineBackground(() => {
     }
   });
 
+  browser.commands?.onCommand.addListener((command) => {
+    if (command !== 'open-side-panel') return;
+    browser.windows.getCurrent().then((win) => {
+      const sidePanelApi = (browser as unknown as SidePanelBgApi).sidePanel;
+      if (sidePanelApi?.open && typeof win.id === 'number') {
+        void sidePanelApi.open({ windowId: win.id });
+      } else {
+        void browser.runtime.openOptionsPage();
+      }
+    });
+  });
+
   browser.runtime.onMessage.addListener((message) => {
     if (IS_DEV_QA && message.type === 'SM_DEV_RELOAD') {
       browser.runtime.reload();

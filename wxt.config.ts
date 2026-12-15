@@ -27,7 +27,17 @@ export default defineConfig({
           128: 'icon/128.png',
         },
       },
-      ...(isChrome ? { side_panel: { default_path: 'options.html' } } : {}),
+      ...(isChrome
+        ? {
+            side_panel: { default_path: 'options.html' },
+            commands: {
+              'open-side-panel': {
+                suggested_key: { default: 'Alt+Shift+S' },
+                description: 'Sahibinden Manager yan panelini aç',
+              },
+            },
+          }
+        : {}),
       permissions,
       host_permissions: ['https://*.sahibinden.com/*'],
       homepage_url: 'https://github.com/fastfingertips/sahibinden-manager',
