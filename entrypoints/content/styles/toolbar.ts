@@ -62,41 +62,45 @@ export const toolbarStyles = `
     transform: scale(0.98) !important;
   }
 
-  /* Alt Sayfalama (.sortSizeOptions) İçindeki Tümü Seçeneği */
-  .pageNavigator .sortSizeOptions .sm-load-all-btn {
-    font-family: SHBGroteskLegacy, Roboto, sans-serif, inherit !important;
-    font-size: 12px !important;
-    font-weight: 600 !important;
+  /* Alt Sayfalama (.sortSizeOptions ul.sort-size-menu) İçindeki Tümü Seçeneği */
+  .pageNavigator .sortSizeOptions ul.sort-size-menu .sm-load-all-li {
+    margin: 0 0 0 10px !important;
+    padding: 0 !important;
     width: auto !important;
-    min-width: max-content !important;
+  }
+
+  .pageNavigator .sortSizeOptions .sm-load-all-btn {
+    display: block !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    width: auto !important;
+    min-width: 40px !important;
     white-space: nowrap !important;
-    height: 24px !important;
-    line-height: 22px !important;
-    padding: 0 8px !important;
-    margin: 0 4px !important;
+    padding: 7px 10px !important;
+    margin: 0 !important;
+    line-height: normal !important;
     border-radius: 2px !important;
     border: 1px solid #dedede !important;
-    background: #ffffff !important;
-    color: #039 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    vertical-align: baseline !important;
+    background-color: #ffffff !important;
+    color: #3e3e3e !important;
+    text-decoration: none !important;
     cursor: pointer !important;
-    transition: background-color 0.15s ease, border-color 0.15s ease !important;
     box-sizing: border-box !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
   }
 
   .pageNavigator .sortSizeOptions .sm-load-all-btn:hover:not(:disabled) {
-    background: #f5f5f5 !important;
-    border-color: #bbb !important;
+    background-color: #f5f5f5 !important;
+    border-color: #cccccc !important;
   }
 
   .pageNavigator .sortSizeOptions .sm-load-all-btn:disabled,
   .pageNavigator .sortSizeOptions .sm-load-all-btn.is-active {
-    opacity: 0.9 !important;
+    opacity: 1 !important;
     cursor: default !important;
-    color: #166534 !important;
-    border-color: #bbf7d0 !important;
-    background: #f0fdf4 !important;
+    background-color: #8598aa !important;
+    border-color: #8598aa !important;
+    color: #ffffff !important;
   }
 `;

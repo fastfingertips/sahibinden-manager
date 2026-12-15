@@ -183,6 +183,15 @@ const insertButtonIntoSortSizeOptions = (
   sortSizeOptions: HTMLElement,
   btn: HTMLButtonElement,
 ): void => {
+  const menu = sortSizeOptions.querySelector<HTMLUListElement>('ul.sort-size-menu');
+  if (menu) {
+    const li = document.createElement('li');
+    li.className = 'sm-load-all-li';
+    li.appendChild(btn);
+    menu.appendChild(li);
+    return;
+  }
+
   const trailingText = Array.from(sortSizeOptions.childNodes).find(
     (node) => node.nodeType === Node.TEXT_NODE && /sonuç/i.test(node.textContent || ''),
   );
