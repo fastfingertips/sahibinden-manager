@@ -86,7 +86,7 @@ function App() {
   } = useVisualSettings();
 
   return (
-    <div className="min-w-[440px] max-w-[460px] p-3 bg-[#f8f8f8] text-[#222] dark:bg-[#0f172a] dark:text-[#e2e8f0] font-sans">
+    <div className="min-w-[360px] w-full max-w-[480px] p-3 bg-[#f8f8f8] text-[#222] dark:bg-[#0f172a] dark:text-[#e2e8f0] font-sans">
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}

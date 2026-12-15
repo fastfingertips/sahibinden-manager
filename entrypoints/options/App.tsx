@@ -37,28 +37,28 @@ export default function App() {
     <div className="min-h-screen bg-[#f4f6f8] text-[#222] dark:bg-[#0f172a] dark:text-[#e2e8f0] flex flex-col">
       {/* Üst Başlık Çubuğu */}
       <header className="bg-[#ffda00] border-b border-black/10 shadow-xs">
-        <div className="max-w-5xl mx-auto px-5 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <div className="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
+          <div className="flex items-center gap-3 min-w-0">
             <div className="flex flex-col">
-              <h1 className="text-[#222] font-bold text-[17px] tracking-tight uppercase leading-none">
+              <h1 className="text-[#222] font-bold text-[15px] sm:text-[17px] tracking-tight uppercase leading-none">
                 Sahibinden Manager
               </h1>
-              <span className="text-[11px] text-[#222]/75 font-bold uppercase tracking-wider mt-1">
+              <span className="text-[10.5px] sm:text-[11px] text-[#222]/75 font-bold uppercase tracking-wider mt-1">
                 Web Yönetim Paneli · {visual.isExtensionEnabled ? 'Aktif' : 'Pasif'}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <label
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-sm bg-black/10 hover:bg-black/15 cursor-pointer transition-colors"
+              className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-sm bg-black/10 hover:bg-black/15 cursor-pointer transition-colors"
               title={
                 visual.isExtensionEnabled
                   ? 'Eklentiyi geçici olarak devre dışı bırak'
                   : 'Eklentiyi yeniden etkinleştir'
               }
             >
-              <span className="text-[12px] font-bold text-[#222] leading-none">
+              <span className="text-[11.5px] sm:text-[12px] font-bold text-[#222] leading-none">
                 {visual.isExtensionEnabled ? 'Eklenti Açık' : 'Eklenti Kapalı'}
               </span>
               <div className="sh-switch scale-90">
@@ -74,7 +74,7 @@ export default function App() {
               href="https://www.sahibinden.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-sm bg-[#222] text-[#ffda00] text-[12px] font-semibold hover:bg-[#111] transition-colors"
+              className="px-2.5 sm:px-3 py-1.5 rounded-sm bg-[#222] text-[#ffda00] text-[11.5px] sm:text-[12px] font-semibold hover:bg-[#111] transition-colors whitespace-nowrap"
             >
               Sahibinden.com&apos;a Git
             </a>
@@ -83,19 +83,19 @@ export default function App() {
       </header>
 
       {!visual.isExtensionEnabled && (
-        <div className="max-w-5xl w-full mx-auto px-5 pt-4">
-          <div className="px-3.5 py-2.5 bg-[#fef2f2] border border-[#fecaca] rounded-sm text-[12.5px] text-[#991b1b] dark:bg-[#450a0a]/40 dark:border-[#991b1b] dark:text-[#fca5a5] leading-snug">
+        <div className="max-w-5xl w-full mx-auto px-3 sm:px-5 pt-3 sm:pt-4">
+          <div className="px-3.5 py-2.5 bg-[#fef2f2] border border-[#fecaca] rounded-sm text-[12px] sm:text-[12.5px] text-[#991b1b] dark:bg-[#450a0a]/40 dark:border-[#991b1b] dark:text-[#fca5a5] leading-snug">
             <span className="font-bold">Eklenti Devre Dışı:</span> Sahibinden.com sayfalarında
-            hiçbir özellik çalıştırılmıyor. Yeniden etkinleştirmek için sağ üstteki anahtarı açın.
+            hiçbir özellik çalıştırılmıyor. Yeniden etkinleştirmek için üstteki anahtarı açın.
           </div>
         </div>
       )}
 
       {/* Ana İçerik */}
-      <div className="max-w-5xl w-full mx-auto px-5 py-6 flex-1 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-5 items-start">
+      <div className="max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 flex-1 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4 sm:gap-5 items-start">
         {/* Sol Gezinti ve Özet */}
-        <aside className="space-y-4 md:sticky md:top-5">
-          <nav className="p-2 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs space-y-1">
+        <aside className="space-y-3 md:space-y-4 md:sticky md:top-5 min-w-0">
+          <nav className="p-1.5 md:p-2 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs flex md:flex-col gap-1 overflow-x-auto md:overflow-visible">
             {NAV_ITEMS.map((item) => {
               const count = getCount(item.id);
               const isActive = activeTab === item.id;
@@ -104,7 +104,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`w-full px-3 py-2 rounded-xs text-left text-[13px] font-semibold flex items-center justify-between transition-colors cursor-pointer ${
+                  className={`shrink-0 whitespace-nowrap md:w-full px-2.5 md:px-3 py-1.5 md:py-2 rounded-xs text-left text-[12px] md:text-[13px] font-semibold flex items-center justify-between gap-1.5 transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-[#eff6ff] text-[#1d4ed8] dark:bg-[#1e3a5f]/70 dark:text-[#93c5fd]'
                       : 'text-[#555] hover:bg-[#f8fafc] dark:text-[#cbd5e1] dark:hover:bg-[#334155]/60'
@@ -112,7 +112,7 @@ export default function App() {
                 >
                   <span>{item.label}</span>
                   {typeof count === 'number' && count > 0 && (
-                    <span className="text-[11px] px-1.5 py-0.2 rounded-xs bg-[#f1f5f9] text-[#334155] dark:bg-[#0f172a] dark:text-[#cbd5e1] font-bold">
+                    <span className="text-[10.5px] md:text-[11px] px-1.5 py-0.2 rounded-xs bg-[#f1f5f9] text-[#334155] dark:bg-[#0f172a] dark:text-[#cbd5e1] font-bold">
                       {count}
                     </span>
                   )}
@@ -122,11 +122,11 @@ export default function App() {
           </nav>
 
           {/* Hızlı İstatistikler */}
-          <div className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs space-y-2">
+          <div className="p-3 sm:p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs space-y-2">
             <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider">
               Özet İstatistikler
             </h2>
-            <div className="grid grid-cols-2 gap-2 text-[12px]">
+            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 gap-2 text-[12px]">
               <div className="p-2 rounded-xs bg-[#f8fafc] dark:bg-[#0f172a]/60">
                 <div className="text-[11px] text-[#666] dark:text-[#94a3b8]">İncelenen</div>
                 <div className="text-[15px] font-bold text-[#222] dark:text-[#f1f5f9]">
