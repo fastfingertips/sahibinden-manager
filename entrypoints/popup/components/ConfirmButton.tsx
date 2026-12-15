@@ -26,7 +26,7 @@ export const ConfirmButton = ({
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 text-[11px]">
+    <span className="inline-flex flex-wrap items-center gap-1.5 text-[11px]">
       <span className="text-[#b91c1c] dark:text-[#fca5a5] font-medium">{confirmLabel}</span>
       <button
         type="button"

@@ -1,5 +1,5 @@
 export const Footer = () => (
-  <footer className="mt-3 pt-2.5 border-t border-[#dbdbdb] dark:border-[#334155] flex items-center justify-between text-[11px]">
+  <footer className="mt-3 pt-2.5 border-t border-[#dbdbdb] dark:border-[#334155] flex flex-wrap items-center justify-between gap-2 text-[11px]">
     <div className="flex items-center space-x-3">
       <a
         href="https://github.com/fastfingertips/sahibinden-manager"

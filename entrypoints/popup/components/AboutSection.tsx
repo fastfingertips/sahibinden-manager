@@ -1,6 +1,6 @@
 export const AboutSection = () => (
   <section className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs text-[12px]">
-    <div className="grid grid-cols-2 gap-4 mb-3">
+    <div className="grid grid-cols-1 min-[340px]:grid-cols-2 gap-4 mb-3">
       {/* Sol Sütun: Geliştirici ve Bağlantılar */}
       <div className="space-y-2.5">
         <div>

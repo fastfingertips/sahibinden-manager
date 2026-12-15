@@ -126,7 +126,7 @@ export default function App() {
             <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider">
               Özet İstatistikler
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 gap-2 text-[12px]">
+            <div className="grid grid-cols-1 min-[280px]:grid-cols-2 sm:grid-cols-4 md:grid-cols-2 gap-2 text-[12px]">
               <div className="p-2 rounded-xs bg-[#f8fafc] dark:bg-[#0f172a]/60">
                 <div className="text-[11px] text-[#666] dark:text-[#94a3b8]">İncelenen</div>
                 <div className="text-[15px] font-bold text-[#222] dark:text-[#f1f5f9]">

@@ -184,7 +184,7 @@ export const SettingsSection = ({
               />
             )}
             {viewedCount > 0 && onClearHistory && (
-              <div className="mt-1.5 ml-2 px-2.5 py-1.5 border border-[#e2e8f0] dark:border-[#334155] flex items-center justify-between text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f8fafc] dark:bg-[#0f172a]/50 rounded-xs">
+              <div className="mt-1.5 ml-2 px-2.5 py-1.5 border border-[#e2e8f0] dark:border-[#334155] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f8fafc] dark:bg-[#0f172a]/50 rounded-xs">
                 <span>
                   İncelenen İlan Kaydı:{' '}
                   <strong className="text-[#222] dark:text-[#f1f5f9]">{viewedCount}</strong>
@@ -356,7 +356,7 @@ export const SettingsSection = ({
             borderTop
           >
             {(isHideRefurbishedEnabled || ignoredRefurbishedCount > 0) && (
-              <div className="mt-1.5 ml-2 px-2.5 py-1.5 border border-[#e2e8f0] dark:border-[#334155] flex items-center justify-between text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f8fafc] dark:bg-[#0f172a]/50 rounded-xs">
+              <div className="mt-1.5 ml-2 px-2.5 py-1.5 border border-[#e2e8f0] dark:border-[#334155] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f8fafc] dark:bg-[#0f172a]/50 rounded-xs">
                 <div className="flex flex-col space-y-0.5">
                   {isHideRefurbishedEnabled && (
                     <span>
@@ -400,7 +400,7 @@ export const SettingsSection = ({
             borderTop
           >
             {isHideAdsEnabled && (
-              <div className="mt-1.5 ml-2 px-2.5 py-1.5 border border-[#e2e8f0] dark:border-[#334155] flex items-center justify-between text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f8fafc] dark:bg-[#0f172a]/50 rounded-xs">
+              <div className="mt-1.5 ml-2 px-2.5 py-1.5 border border-[#e2e8f0] dark:border-[#334155] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#666] dark:text-[#94a3b8] bg-[#f8fafc] dark:bg-[#0f172a]/50 rounded-xs">
                 <span>
                   Filtrelenen Reklam / Tanıtım:{' '}
                   <strong className="text-[#222] dark:text-[#f1f5f9]">{filteredAdsCount}</strong>
@@ -414,7 +414,7 @@ export const SettingsSection = ({
         </div>
 
         {(isHideAdsEnabled || isHideRefurbishedEnabled) && (
-          <div className="mt-2.5 pt-2.5 border-t border-[#f0f0f0] dark:border-[#334155] flex items-center justify-between text-[11.5px]">
+          <div className="mt-2.5 pt-2.5 border-t border-[#f0f0f0] dark:border-[#334155] flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
             <span className="text-[#666] dark:text-[#94a3b8]">
               Toplam Filtrelenen Öğe:{' '}
               <strong className="text-[#222] dark:text-[#f1f5f9]">
