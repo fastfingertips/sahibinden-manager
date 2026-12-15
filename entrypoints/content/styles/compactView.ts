@@ -64,6 +64,45 @@ export const compactViewStyles = `
   }
 
   /* ========================================================
+     STANDART MOD: Liste Görseli Üzerine Gelindiğinde Büyütme
+     ======================================================== */
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) #searchResultsTable td.searchResultsLargeThumbnailValue,
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) #searchResultsTable td.searchResultsLargeThumbnail,
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) table.searchResultsTable td.searchResultsLargeThumbnailValue,
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) table.searchResultsTable td.searchResultsLargeThumbnail {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) #searchResultsTable td.searchResultsLargeThumbnailValue:hover,
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) #searchResultsTable td.searchResultsLargeThumbnail:hover,
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) table.searchResultsTable td.searchResultsLargeThumbnailValue:hover,
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) table.searchResultsTable td.searchResultsLargeThumbnail:hover {
+    z-index: 20 !important;
+  }
+
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) #searchResultsTable td.searchResultsLargeThumbnailValue img,
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) #searchResultsTable td.searchResultsLargeThumbnail img,
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) table.searchResultsTable td.searchResultsLargeThumbnailValue img,
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) table.searchResultsTable td.searchResultsLargeThumbnail img {
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+  }
+
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) #searchResultsTable td.searchResultsLargeThumbnailValue:hover img,
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) #searchResultsTable td.searchResultsLargeThumbnail:hover img,
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) table.searchResultsTable td.searchResultsLargeThumbnailValue:hover img,
+  html:not(.sm-compact-mini):not(.sm-compact-hidden) table.searchResultsTable td.searchResultsLargeThumbnail:hover img {
+    position: relative !important;
+    transform: scale(2.4) !important;
+    transform-origin: left center !important;
+    z-index: 99999 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 3px !important;
+    pointer-events: none !important;
+  }
+
+  /* ========================================================
      MOD 1: Mini Resim Modu (.sm-compact-mini)
      ======================================================== */
   html.sm-compact-mini #searchResultsTable tr.searchResultsItem,
