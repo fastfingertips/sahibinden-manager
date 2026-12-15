@@ -1,5 +1,3 @@
-import { SM_APP_ICON_SVG } from './styles/keywordExclude';
-
 import { isClassicSearchView } from './utils';
 
 // WXT tarafından sağlanan global 'storage' kullanılıyor
@@ -143,16 +141,7 @@ export const handleKeywordExcludeSidebar = (): void => {
   section.className = `search-filter-section filterByKeyword ${SECTION_CLASS} clearfix`;
   section.innerHTML = `
     <dl class="">
-      <dt class="collapseTitle">
-        ${SM_APP_ICON_SVG}Kelime hariç tut
-        <span class="sm-exclude-info" tabindex="0" role="button" aria-label="Kelime hariç tutma bilgisi">
-          i
-          <span class="sm-exclude-tooltip">
-            <strong>Kelime Hariç Tutma Nasıl Çalışır?</strong><br />
-            Başlığında veya satır metninde yazdığınız kelimeleri (virgül ya da Enter ile ayırarak) içeren ilanlar bu sayfadaki sonuçlardan anlık gizlenir. Etiketlere tıklayarak tek tek kaldırabilir, tercihlerinizi sonraki aramalarda da otomatik koruyabilirsiniz.
-          </span>
-        </span>
-      </dt>
+      <dt class="collapseTitle">Kelime hariç tut</dt>
       <dd class="collapseContent">
         <ul class="facetedSearchList">
           <li>
@@ -183,7 +172,6 @@ export const handleKeywordExcludeSidebar = (): void => {
   titleEl?.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
-    if ((e.target as HTMLElement | null)?.closest('.sm-exclude-info')) return;
     section.classList.toggle('is-collapsed');
     titleEl.classList.toggle('collapseClosed');
   });

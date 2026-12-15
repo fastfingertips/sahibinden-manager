@@ -1,5 +1,4 @@
 import { isClassicSearchView } from './utils';
-import { SM_APP_ICON_SVG } from './styles/keywordExclude';
 
 // WXT tarafından sağlanan global 'storage' kullanılıyor
 
@@ -209,16 +208,7 @@ export const handleCategoryExcludeSidebar = (): void => {
   section.className = `search-filter-section filterByKeyword ${SECTION_CLASS} clearfix`;
   section.innerHTML = `
     <dl class="">
-      <dt class="collapseTitle">
-        ${SM_APP_ICON_SVG}Kategori hariç tut
-        <span class="sm-exclude-info" tabindex="0" role="button" aria-label="Kategori hariç tutma bilgisi">
-          i
-          <span class="sm-exclude-tooltip">
-            <strong>Kategori Hariç Tutma Nasıl Çalışır?</strong><br />
-            Alt kategori listesinden seçtiğiniz veya adını yazdığınız kategorilere ait ilanlar sonuçlardan anlık olarak gizlenir. Eklediğiniz etiketlere tıklayarak kategoriyi tekrar açabilirsiniz. Tercihiniz kaydedilir ve sonraki aramalarınızda da uygulanır.
-          </span>
-        </span>
-      </dt>
+      <dt class="collapseTitle">Kategori hariç tut</dt>
       <dd class="collapseContent">
         <ul class="facetedSearchList">
           <li>
@@ -260,7 +250,6 @@ export const handleCategoryExcludeSidebar = (): void => {
   titleEl?.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
-    if ((e.target as HTMLElement | null)?.closest('.sm-exclude-info')) return;
     section.classList.toggle('is-collapsed');
     titleEl.classList.toggle('collapseClosed');
   });
