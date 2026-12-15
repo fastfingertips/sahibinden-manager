@@ -111,11 +111,13 @@ const parseEliminated = (
   return items.sort((a, b) => b.updatedAt - a.updatedAt);
 };
 
+type CompactMode = 'normal' | 'mini' | 'hidden' | 'text';
+const parseCompactMode = (v: unknown): CompactMode =>
+  v === 'mini' || v === 'hidden' || v === 'text' ? v : 'normal';
+
 export const useStats = () => {
   const [isFullGridEnabled, setIsFullGridEnabled] = useState(true);
-  const [compactViewMode, setCompactViewMode] = useState<'normal' | 'mini' | 'hidden' | 'text'>(
-    'normal',
-  );
+  const [compactViewMode, setCompactViewMode] = useState<CompactMode>('normal');
   const [isDownloaderEnabled, setIsDownloaderEnabled] = useState(true);
   const [isVisitedHighlightEnabled, setIsVisitedHighlightEnabled] = useState(true);
   const [isVisitedLastBadgeEnabled, setIsVisitedLastBadgeEnabled] = useState(true);
@@ -145,9 +147,7 @@ export const useStats = () => {
   useEffect(() => {
     const fetchSettings = async () => {
       const fullGrid = await storage.getItem<boolean>('local:isFullGridEnabled');
-      const compactMode = await storage.getItem<'normal' | 'mini' | 'hidden' | 'text'>(
-        'local:compactViewMode',
-      );
+      const compactMode = await storage.getItem<CompactMode>('local:compactViewMode');
       const downloader = await storage.getItem<boolean>('local:sm-downloader-enabled');
       const visited = await storage.getItem<boolean>('local:isVisitedHighlightEnabled');
       const visitedLast = await storage.getItem<boolean>('local:isVisitedLastBadgeEnabled');
@@ -187,11 +187,7 @@ export const useStats = () => {
       const yepyCount = await storage.getItem<number>('local:filtered-yepy-count');
 
       setIsFullGridEnabled(fullGrid !== false);
-      setCompactViewMode(
-        compactMode === 'mini' || compactMode === 'hidden' || compactMode === 'text'
-          ? compactMode
-          : 'normal',
-      );
+      setCompactViewMode(parseCompactMode(compactMode));
       setIsDownloaderEnabled(downloader !== false);
       setIsVisitedHighlightEnabled(visited !== false);
       setIsVisitedLastBadgeEnabled(visitedLast !== false);
@@ -225,14 +221,9 @@ export const useStats = () => {
     const unwatchGrid = storage.watch<boolean>('local:isFullGridEnabled', (newVal) => {
       setIsFullGridEnabled(newVal !== false);
     });
-    const unwatchCompactMode = storage.watch<'normal' | 'mini' | 'hidden' | 'text'>(
-      'local:compactViewMode',
-      (newVal) => {
-        setCompactViewMode(
-          newVal === 'mini' || newVal === 'hidden' || newVal === 'text' ? newVal : 'normal',
-        );
-      },
-    );
+    const unwatchCompactMode = storage.watch<CompactMode>('local:compactViewMode', (newVal) => {
+      setCompactViewMode(parseCompactMode(newVal));
+    });
     const unwatchDownloader = storage.watch<boolean>('local:sm-downloader-enabled', (newVal) => {
       setIsDownloaderEnabled(newVal !== false);
     });
@@ -393,7 +384,7 @@ export const useStats = () => {
     await storage.setItem('local:isFullGridEnabled', newVal);
   };
 
-  const changeCompactViewMode = async (mode: 'normal' | 'mini' | 'hidden' | 'text') => {
+  const changeCompactViewMode = async (mode: CompactMode) => {
     setCompactViewMode(mode);
     await storage.setItem('local:compactViewMode', mode);
   };
