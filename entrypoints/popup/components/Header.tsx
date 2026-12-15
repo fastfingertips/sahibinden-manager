@@ -38,10 +38,10 @@ export const Header = ({
               : 'Eklentiyi yeniden etkinleştir'
           }
         >
-          <span className="text-[11px] font-bold text-[#222]">
+          <span className="text-[11px] font-bold text-[#222] leading-none">
             {isExtensionEnabled ? 'Açık' : 'Kapalı'}
           </span>
-          <div className="sh-switch scale-75 origin-right">
+          <div className="sh-switch scale-75">
             <input type="checkbox" checked={isExtensionEnabled} onChange={onToggleExtension} />
             <div className="slider"></div>
           </div>

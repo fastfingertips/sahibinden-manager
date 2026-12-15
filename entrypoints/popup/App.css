@@ -69,7 +69,7 @@ body {
   background-color: var(--sh-switch-bg);
   border-radius: 9999px;
   position: relative;
-  transition: all 0.15s ease-in-out;
+  transition: background-color 0.18s ease;
 }
 
 .sh-switch .slider::after {
@@ -82,7 +82,18 @@ body {
   height: 13px;
   width: 13px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  transition: all 0.15s ease-in-out;
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    width 0.12s ease;
+}
+
+.sh-switch:active .slider::after {
+  width: 15px;
+}
+
+.sh-switch input:focus-visible + .slider {
+  outline: 2px solid var(--sh-blue);
+  outline-offset: 2px;
 }
 
 .sh-switch input:checked + .slider {
@@ -91,4 +102,37 @@ body {
 
 .sh-switch input:checked + .slider::after {
   transform: translateX(13px);
+}
+
+.sh-switch:active input:checked + .slider::after {
+  transform: translateX(11px);
+}
+
+@keyframes smFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sm-tab-panel {
+  animation: smFadeSlideIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sm-sub-reveal {
+  animation: smFadeSlideIn 0.15s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-switch .slider,
+  .sh-switch .slider::after,
+  .sm-tab-panel,
+  .sm-sub-reveal {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -3,7 +3,7 @@ import { resetSettingsToDefaults } from '@/utils/defaultSettings';
 import { AppearanceSettingsGroup } from './AppearanceSettingsGroup';
 import { ConfirmButton } from './ConfirmButton';
 import { DataSyncSection } from './DataSyncSection';
-import { SettingItem, SettingSubItem } from './SettingItems';
+import { RecommendedTag, SettingItem, SettingSubItem } from './SettingItems';
 
 interface SettingsSectionProps {
   isFullGridEnabled: boolean;
@@ -154,6 +154,7 @@ export const SettingsSection = ({
             description="Daha önce incelediğiniz ilanları liste satırında mavi vurgu çizgisi ve rozetle öne çıkarır."
             checked={isVisitedHighlightEnabled}
             onChange={onToggleVisitedHighlight}
+            recommended="on"
           >
             {isVisitedHighlightEnabled && onToggleVisitedLastBadge && (
               <SettingSubItem
@@ -161,6 +162,7 @@ export const SettingsSection = ({
                 description="İlanın en son ne zaman incelendiğini gösteren rozeti görüntüler (örn: 5 dk önce bakıldı)."
                 checked={isVisitedLastBadgeEnabled}
                 onChange={onToggleVisitedLastBadge}
+                recommended="on"
               />
             )}
             {isVisitedHighlightEnabled && onToggleVisitedFirstBadge && (
@@ -169,6 +171,7 @@ export const SettingsSection = ({
                 description="İlanın ilk kez ne zaman incelendiğini gösteren rozeti görüntüler (örn: İlk: 3 gün önce)."
                 checked={isVisitedFirstBadgeEnabled}
                 onChange={onToggleVisitedFirstBadge}
+                recommended="off"
               />
             )}
             {isVisitedHighlightEnabled && onToggleVisitedCommentBadge && (
@@ -177,6 +180,7 @@ export const SettingsSection = ({
                 description="İlanda daha önce soru veya yorum paylaşıldıysa yeşil rozetle öne çıkarır (örn: Soru Soruldu)."
                 checked={isVisitedCommentBadgeEnabled}
                 onChange={onToggleVisitedCommentBadge}
+                recommended="on"
               />
             )}
             {viewedCount > 0 && onClearHistory && (
@@ -195,13 +199,15 @@ export const SettingsSection = ({
             description="Arama listesinde henüz incelemediğiniz ilanları arka planda yeni sekmelerde açar."
             checked={isUnvisitedOpenerEnabled}
             onChange={onToggleUnvisitedOpener}
+            recommended="on"
             borderTop
           >
             {isUnvisitedOpenerEnabled && (
-              <div className="mt-1.5 ml-2 px-2.5 py-1.5 border border-[#e2e8f0] dark:border-[#334155] flex flex-col space-y-2 bg-[#f8fafc] dark:bg-[#0f172a]/50 rounded-xs">
+              <div className="sm-sub-reveal mt-1.5 ml-2 px-2.5 py-1.5 border border-[#e2e8f0] dark:border-[#334155] flex flex-col space-y-2 bg-[#f8fafc] dark:bg-[#0f172a]/50 rounded-xs">
                 <div className="flex items-center justify-between gap-1 flex-wrap">
-                  <span className="text-[11.5px] font-medium text-[#333] dark:text-[#e2e8f0]">
-                    Açılacak İlan Adedi:
+                  <span className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#333] dark:text-[#e2e8f0]">
+                    <span>Açılacak İlan Adedi:</span>
+                    <RecommendedTag text="Önerilen: 5" />
                   </span>
                   <div className="flex items-center gap-1">
                     {[3, 5, 10, 20, 0].map((cnt) => (
@@ -226,11 +232,12 @@ export const SettingsSection = ({
                   </div>
                 </div>
                 {onToggleUnvisitedOpenerShortcut && (
-                  <label className="flex items-center justify-between group cursor-pointer pt-1.5 border-t border-[#edf2f7] dark:border-[#334155]">
-                    <span className="text-[11.5px] text-[#444] dark:text-[#cbd5e1] group-hover:text-[#417abb] dark:group-hover:text-[#60a5fa] transition-colors">
-                      Klavye Kısayolu (U tuşu)
+                  <label className="flex items-center justify-between gap-2 group cursor-pointer pt-1.5 border-t border-[#edf2f7] dark:border-[#334155]">
+                    <span className="flex items-center gap-1.5 text-[11.5px] text-[#444] dark:text-[#cbd5e1] group-hover:text-[#417abb] dark:group-hover:text-[#60a5fa] transition-colors">
+                      <span>Klavye Kısayolu (U tuşu)</span>
+                      <RecommendedTag text="Önerilen: Açık" />
                     </span>
-                    <div className="sh-switch scale-90 origin-right">
+                    <div className="sh-switch scale-90 shrink-0">
                       <input
                         type="checkbox"
                         checked={isUnvisitedOpenerShortcutEnabled}
@@ -241,11 +248,12 @@ export const SettingsSection = ({
                   </label>
                 )}
                 {onToggleUnvisitedOpenerButton && (
-                  <label className="flex items-center justify-between group cursor-pointer">
-                    <span className="text-[11.5px] text-[#444] dark:text-[#cbd5e1] group-hover:text-[#417abb] dark:group-hover:text-[#60a5fa] transition-colors">
-                      Liste Üzerinde Hızlı Aç Butonu
+                  <label className="flex items-center justify-between gap-2 group cursor-pointer">
+                    <span className="flex items-center gap-1.5 text-[11.5px] text-[#444] dark:text-[#cbd5e1] group-hover:text-[#417abb] dark:group-hover:text-[#60a5fa] transition-colors">
+                      <span>Liste Üzerinde Hızlı Aç Butonu</span>
+                      <RecommendedTag text="Önerilen: Açık" />
                     </span>
-                    <div className="sh-switch scale-90 origin-right">
+                    <div className="sh-switch scale-90 shrink-0">
                       <input
                         type="checkbox"
                         checked={isUnvisitedOpenerButtonEnabled}
@@ -264,6 +272,7 @@ export const SettingsSection = ({
             description="İlan detayında kişisel notlar alabilmenizi ve listelerde 'Not Var' rozetiyle görebilmenizi sağlar."
             checked={isNotesEnabled}
             onChange={onToggleNotes}
+            recommended="on"
             borderTop
           />
 
@@ -272,6 +281,7 @@ export const SettingsSection = ({
             description="Elediğiniz ilanları listede üzeri çizili ve soluk gösterir, 'Elendi' rozetiyle nedenini sunar."
             checked={isEliminatedHighlightEnabled}
             onChange={onToggleEliminatedHighlight}
+            recommended="on"
             borderTop
           />
 
@@ -280,6 +290,7 @@ export const SettingsSection = ({
             description="Favori ilan fiyat tarihçesi sayfasında oransal değişim yüzdeleri ve istatistik özeti sunar."
             checked={isPriceHistoryEnabled}
             onChange={onTogglePriceHistory}
+            recommended="on"
             borderTop
           />
 
@@ -288,6 +299,7 @@ export const SettingsSection = ({
             description="İlan detayındaki soru-cevap bölümünde gizli kalan tüm yanıtları otomatik olarak görünür yapar."
             checked={isAutoExpandQnAEnabled}
             onChange={onToggleAutoExpandQnA}
+            recommended="on"
             borderTop
           />
 
@@ -296,6 +308,7 @@ export const SettingsSection = ({
             description="Arama sonuçlarında yukarı / aşağı ok tuşlarıyla ilanlar arasında gezinebilmeyi ve Enter ile ilana gidebilmeyi sağlar."
             checked={isKeyboardNavEnabled}
             onChange={onToggleKeyboardNav}
+            recommended="on"
             borderTop
           >
             {isKeyboardNavEnabled && (
@@ -304,6 +317,7 @@ export const SettingsSection = ({
                 description="Enter tuşuna basıldığında seçili ilanı mevcut sayfa yerine yeni sekmede açar."
                 checked={isKeyboardNewTabEnabled}
                 onChange={onToggleKeyboardNewTab}
+                recommended="off"
               />
             )}
           </SettingItem>
@@ -321,6 +335,7 @@ export const SettingsSection = ({
             description="Elediğiniz ilanları arama sonuç listesinden tamamen kaldırır."
             checked={isHideEliminatedEnabled}
             onChange={onToggleHideEliminated}
+            recommended="off"
           />
 
           <SettingItem
@@ -328,6 +343,7 @@ export const SettingsSection = ({
             description="Daha önce incelediğiniz ilanları sonuç listesinden kaldırarak yeni ilanlara odaklanmanızı sağlar."
             checked={isHideVisitedEnabled}
             onChange={onToggleHideVisited}
+            recommended="off"
             borderTop
           />
 
@@ -336,6 +352,7 @@ export const SettingsSection = ({
             description="Arama listelerinde ve tablolarda yer alan sponsorlu yenilenmiş telefon (Yepy) satır ve bloklarını gizler."
             checked={isHideRefurbishedEnabled}
             onChange={onToggleHideRefurbished}
+            recommended="off"
             borderTop
           >
             {(isHideRefurbishedEnabled || ignoredRefurbishedCount > 0) && (
@@ -379,6 +396,7 @@ export const SettingsSection = ({
             description="Arama tablosundaki sponsorlu reklam satırlarını, doping tanıtım kutularını ve afiş alanlarını kaldırır."
             checked={isHideAdsEnabled}
             onChange={onToggleHideAds}
+            recommended="on"
             borderTop
           >
             {isHideAdsEnabled && (

@@ -58,10 +58,10 @@ export default function App() {
                   : 'Eklentiyi yeniden etkinleştir'
               }
             >
-              <span className="text-[12px] font-bold text-[#222]">
+              <span className="text-[12px] font-bold text-[#222] leading-none">
                 {visual.isExtensionEnabled ? 'Eklenti Açık' : 'Eklenti Kapalı'}
               </span>
-              <div className="sh-switch scale-90 origin-right">
+              <div className="sh-switch scale-90">
                 <input
                   type="checkbox"
                   checked={visual.isExtensionEnabled}
@@ -94,7 +94,7 @@ export default function App() {
       {/* Ana İçerik */}
       <div className="max-w-5xl w-full mx-auto px-5 py-6 flex-1 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-5 items-start">
         {/* Sol Gezinti ve Özet */}
-        <aside className="space-y-4">
+        <aside className="space-y-4 md:sticky md:top-5">
           <nav className="p-2 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs space-y-1">
             {NAV_ITEMS.map((item) => {
               const count = getCount(item.id);
@@ -158,7 +158,7 @@ export default function App() {
         </aside>
 
         {/* Sağ Ana Panel */}
-        <main className="min-w-0">
+        <main key={activeTab} className="min-w-0 sm-tab-panel">
           {activeTab === 'settings' && (
             <SettingsSection
               isFullGridEnabled={stats.isFullGridEnabled}

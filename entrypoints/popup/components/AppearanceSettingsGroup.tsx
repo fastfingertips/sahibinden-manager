@@ -1,4 +1,4 @@
-import { SettingItem } from './SettingItems';
+import { RecommendedTag, SettingItem } from './SettingItems';
 
 interface AppearanceSettingsGroupProps {
   isFullGridEnabled: boolean;
@@ -35,6 +35,7 @@ export const AppearanceSettingsGroup = ({
         description="İlan sayfasındaki küçük resimleri sayfalama olmadan tek bir ızgara düzeninde listeler."
         checked={isFullGridEnabled}
         onChange={onToggleFullGrid}
+        recommended="on"
       />
 
       <SettingItem
@@ -42,15 +43,19 @@ export const AppearanceSettingsGroup = ({
         description="İlan ana görseli, küçük resimler ve Mega Slideshow üzerindeki indirme butonlarını aktif eder."
         checked={isDownloaderEnabled}
         onChange={onToggleDownloader}
+        recommended="on"
         borderTop
       />
 
       <div className="pt-2.5 border-t border-[#f0f0f0] dark:border-[#334155] flex flex-col space-y-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] font-medium text-[#222] dark:text-[#f1f5f9]">
-            Kompakt Liste Görünümü
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="flex items-center flex-wrap gap-1.5">
+            <span className="text-[13px] font-medium text-[#222] dark:text-[#f1f5f9]">
+              Kompakt Liste Görünümü
+            </span>
+            <RecommendedTag text="Önerilen: Standart" />
           </span>
-          <div className="inline-flex rounded-xs border border-[#cbd5e1] dark:border-[#475569] p-0.5 bg-[#f1f5f9] dark:bg-[#0f172a]">
+          <div className="inline-flex rounded-xs border border-[#cbd5e1] dark:border-[#475569] p-0.5 bg-[#f1f5f9] dark:bg-[#0f172a] shrink-0">
             <button
               type="button"
               onClick={() => onChangeCompactViewMode?.('normal')}
@@ -101,6 +106,7 @@ export const AppearanceSettingsGroup = ({
           description="Arama sonuçlarında 'Param Güvende' yazısını gizleyip yalnızca ikonunu gösterir; üzerine gelince genişler."
           checked={isCompactParamGuvendeEnabled}
           onChange={onToggleCompactParamGuvende}
+          recommended="on"
           borderTop
         />
       )}
@@ -111,6 +117,7 @@ export const AppearanceSettingsGroup = ({
           description="Sayfadaki ilanların fiyat sütununu ucuzdan (yeşil) pahalıya (kırmızı) göre renklendirir."
           checked={isPriceHeatmapEnabled}
           onChange={onTogglePriceHeatmap}
+          recommended="off"
           borderTop
         />
       )}

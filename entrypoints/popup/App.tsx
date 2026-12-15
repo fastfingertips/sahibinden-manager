@@ -111,7 +111,7 @@ function App() {
         </div>
       )}
 
-      <main className="mt-2.5">
+      <main key={activeTab} className="mt-2.5 sm-tab-panel">
         {activeTab === 'settings' && (
           <SettingsSection
             isFullGridEnabled={isFullGridEnabled}
