@@ -72,15 +72,24 @@ export const applyPriceHeatmap = (): void => {
   const currencyCounts = new Map<string, number>();
 
   rows.forEach((row) => {
+    const cell = row.querySelector<HTMLTableCellElement>('td.searchResultsPriceValue');
     if (
       row.classList.contains('nativeAd') ||
       row.classList.contains('classicNativeAd') ||
-      row.style.display === 'none'
+      row.classList.contains('sm-excluded-keyword-listing') ||
+      row.classList.contains('sm-excluded-category-listing') ||
+      row.classList.contains('sm-refurbished-ignored') ||
+      row.style.display === 'none' ||
+      row.hidden ||
+      row.offsetParent === null
     ) {
+      if (cell) {
+        cell.removeAttribute(HEATMAP_ATTR);
+        cell.style.removeProperty(HEATMAP_VAR);
+      }
       return;
     }
 
-    const cell = row.querySelector<HTMLTableCellElement>('td.searchResultsPriceValue');
     if (!cell) return;
 
     const priceEl = cell.querySelector<HTMLElement>('.classified-price-container span, span');
