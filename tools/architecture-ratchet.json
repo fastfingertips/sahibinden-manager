@@ -8,8 +8,8 @@
     "shared": 400
   },
   "maxFileLines": {
-    "entrypoints/content/ui/eliminated.ts": 606,
-    "entrypoints/popup/components/SettingsSection.tsx": 470,
-    "entrypoints/popup/hooks/useStats.ts": 625
+    "entrypoints/content/ui/eliminated.ts": 521,
+    "entrypoints/popup/components/SettingsSection.tsx": 468,
+    "entrypoints/popup/hooks/useStats.ts": 622
   }
 }

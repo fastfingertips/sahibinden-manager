@@ -73,6 +73,7 @@ export const Header = ({
 
     <nav className="flex border-b border-[#dbdbdb] dark:border-[#334155] -mx-3 bg-white dark:bg-[#1e293b] shadow-xs">
       <button
+        type="button"
         onClick={() => onTabChange('settings')}
         className={`flex-1 py-2.5 text-[12px] font-semibold tracking-normal transition-all relative cursor-pointer ${
           activeTab === 'settings'
@@ -87,6 +88,7 @@ export const Header = ({
       </button>
 
       <button
+        type="button"
         onClick={() => onTabChange('notes')}
         className={`flex-1 py-2.5 text-[12px] font-semibold tracking-normal transition-all relative flex items-center justify-center gap-1.5 cursor-pointer ${
           activeTab === 'notes'
@@ -106,6 +108,7 @@ export const Header = ({
       </button>
 
       <button
+        type="button"
         onClick={() => onTabChange('eliminated')}
         className={`flex-1 py-2.5 text-[12px] font-semibold tracking-normal transition-all relative flex items-center justify-center gap-1.5 cursor-pointer ${
           activeTab === 'eliminated'
@@ -125,6 +128,7 @@ export const Header = ({
       </button>
 
       <button
+        type="button"
         onClick={() => onTabChange('history')}
         className={`flex-1 py-2.5 text-[12px] font-semibold tracking-normal transition-all relative flex items-center justify-center gap-1.5 cursor-pointer ${
           activeTab === 'history'
@@ -144,6 +148,7 @@ export const Header = ({
       </button>
 
       <button
+        type="button"
         onClick={() => onTabChange('about')}
         className={`flex-1 py-2.5 text-[12px] font-semibold tracking-normal transition-all relative cursor-pointer ${
           activeTab === 'about'
