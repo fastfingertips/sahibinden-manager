@@ -23,6 +23,7 @@
 - **Klavye ile İlan Gezinimi:** Arama listesinde `Yukarı / Aşağı` ok tuşlarıyla ilanlar arasında gezinme ve `Enter` (mevcut veya yeni sekmede) ile açma.
 - **Ziyaret Edilmemiş İlanları Toplu Açma:** Sayfadaki incelenmemiş ilanları (3, 5, 10, 20 veya tümü) butonla ya da `U` tuşuyla arka plan sekmelerinde açma.
 - **Arama Sonuçlarını CSV Dışa Aktarma:** Mevcut sayfadaki görünür ilanları tablo sütunları, linkler, notlar ve eleme nedenleriyle Excel uyumlu `.csv` olarak indirme.
+- **Tüm Sayfaları Tek Tabloda Yükleme:** Çok sayfalı aramalarda araç çubuğundaki `Tümünü Yükle` butonuyla sonraki sayfaları sırayla mevcut listeye ekleme (Sahibinden sayfa sınırı dahilinde).
 
 ### İlan Takibi, Notlar & Eleme
 

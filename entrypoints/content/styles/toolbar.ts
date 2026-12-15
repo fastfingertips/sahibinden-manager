@@ -22,7 +22,8 @@ export const toolbarStyles = `
   .sm-toolbar-actions-group .sm-unvisited-opener-btn,
   .sm-toolbar-actions-group .sm-listing-filter-btn,
   .sm-toolbar-actions-group .sm-compact-toggle-btn,
-  .sm-toolbar-actions-group .sm-csv-export-btn {
+  .sm-toolbar-actions-group .sm-csv-export-btn,
+  .sm-toolbar-actions-group .sm-load-all-btn {
     font-family: SHBGroteskLegacy, Roboto, sans-serif, inherit !important;
     font-size: 11px !important;
     font-weight: 600 !important;
@@ -48,7 +49,8 @@ export const toolbarStyles = `
   .sm-toolbar-actions-group .sm-unvisited-opener-btn:hover,
   .sm-toolbar-actions-group .sm-listing-filter-btn:hover,
   .sm-toolbar-actions-group .sm-compact-toggle-btn:hover,
-  .sm-toolbar-actions-group .sm-csv-export-btn:hover {
+  .sm-toolbar-actions-group .sm-csv-export-btn:hover,
+  .sm-toolbar-actions-group .sm-load-all-btn:hover {
     background: #f5f5f5 !important;
     border-color: #c2c2c2 !important;
     color: #111111 !important;
@@ -58,7 +60,8 @@ export const toolbarStyles = `
   .sm-toolbar-actions-group .sm-unvisited-opener-btn:active,
   .sm-toolbar-actions-group .sm-listing-filter-btn:active,
   .sm-toolbar-actions-group .sm-compact-toggle-btn:active,
-  .sm-toolbar-actions-group .sm-csv-export-btn:active {
+  .sm-toolbar-actions-group .sm-csv-export-btn:active,
+  .sm-toolbar-actions-group .sm-load-all-btn:active {
     transform: scale(0.98) !important;
   }
 `;
