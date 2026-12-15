@@ -5,12 +5,8 @@ export const ensureTrackingColumnStructure = (table: Element): void => {
     th.className = 'sm-tracking-header';
     th.textContent = 'Takip';
 
-    const anchor =
-      headerRow.querySelector(':scope > td.searchResultsLastColumn') ||
-      headerRow.querySelector(':scope > td.searchResultsLocationHeader') ||
-      headerRow.querySelector(':scope > td.searchResultsIgnoredColumn');
-    if (anchor) {
-      headerRow.insertBefore(th, anchor);
+    if (headerRow.firstElementChild) {
+      headerRow.insertBefore(th, headerRow.firstElementChild);
     } else {
       headerRow.appendChild(th);
     }
@@ -72,11 +68,8 @@ export const getOrCreateTrackingCell = (row: HTMLTableRowElement): HTMLTableCell
   const cell = document.createElement('td');
   cell.className = 'sm-tracking-cell';
 
-  const anchor =
-    row.querySelector(':scope > td.searchResultsLocationValue') ||
-    row.querySelector(':scope > td.ignore-me');
-  if (anchor) {
-    row.insertBefore(cell, anchor);
+  if (row.firstElementChild) {
+    row.insertBefore(cell, row.firstElementChild);
   } else {
     row.appendChild(cell);
   }
