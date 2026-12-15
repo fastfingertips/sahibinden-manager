@@ -253,6 +253,11 @@ export const initVisitedTracking = async () => {
 
     const adId = extractClassifiedId();
     if (adId) {
+      // Eşzamanlı açılan sekmelerin birbirinin kaydını ezmemesi için yazmadan hemen önce güncel depoyu oku
+      const latestRecords =
+        (await storage.getItem<StoredViewedListings>('local:viewed-listings')) || {};
+      cachedRecords = latestRecords;
+
       const existing = cachedRecords[adId];
       const now = Date.now();
       const commentCreatedAt = cachedComments[adId]?.createdAt;
@@ -278,6 +283,13 @@ export const initVisitedTracking = async () => {
     if (isHighlightEnabled) {
       highlightVisitedListings(cachedRecords);
     }
+
+    document.addEventListener('visibilitychange', async () => {
+      if (document.visibilityState !== 'visible' || !isHighlightEnabled) return;
+      const latest = (await storage.getItem<StoredViewedListings>('local:viewed-listings')) || {};
+      cachedRecords = latest;
+      highlightVisitedListings(cachedRecords);
+    });
 
     storage.watch<StoredViewedListings>('local:viewed-listings', (newVal) => {
       cachedRecords = newVal || {};
