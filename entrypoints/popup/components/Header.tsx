@@ -1,5 +1,21 @@
 export type TabType = 'settings' | 'notes' | 'eliminated' | 'history' | 'about';
 
+interface SidePanelBrowserApi {
+  sidePanel?: {
+    open: (options: { windowId: number }) => Promise<void>;
+  };
+}
+
+const openSidePanel = async () => {
+  const sidePanelApi = (browser as unknown as SidePanelBrowserApi).sidePanel;
+  if (!sidePanelApi?.open) return;
+  const currentWindow = await browser.windows.getCurrent();
+  if (typeof currentWindow.id === 'number') {
+    await sidePanelApi.open({ windowId: currentWindow.id });
+    window.close();
+  }
+};
+
 interface HeaderProps {
   activeTab: TabType;
   onTabChange: (tab: TabType) => void;
@@ -46,6 +62,16 @@ export const Header = ({
             <div className="slider"></div>
           </div>
         </label>
+        {typeof (browser as unknown as SidePanelBrowserApi).sidePanel?.open === 'function' && (
+          <button
+            type="button"
+            onClick={() => void openSidePanel()}
+            title="Tarayıcı yan panelinde aç"
+            className="px-2 py-1 rounded-xs bg-black/10 hover:bg-black/20 text-[#222] text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+          >
+            <span>Yan Panel</span>
+          </button>
+        )}
         <button
           type="button"
           onClick={() => browser.runtime.openOptionsPage()}
