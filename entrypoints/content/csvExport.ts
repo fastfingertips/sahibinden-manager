@@ -15,20 +15,23 @@ interface EliminatedEntry {
 const getExportableColumns = (
   table: HTMLTableElement,
 ): Array<{ index: number; header: string }> => {
-  const headerCells = Array.from(table.querySelectorAll<HTMLTableCellElement>('thead tr th'));
+  const headerCells = Array.from(
+    table.querySelectorAll<HTMLTableCellElement>('thead tr > td, thead tr > th'),
+  ).filter((cell) => !cell.classList.contains('sm-tracking-header'));
   const columns: Array<{ index: number; header: string }> = [];
 
-  headerCells.forEach((th, index) => {
+  headerCells.forEach((cell, index) => {
     if (
-      th.classList.contains('sm-tracking-header') ||
-      th.classList.contains('searchResultsFirstColumn') ||
-      th.style.display === 'none'
+      cell.classList.contains('searchResultsFirstColumn') ||
+      cell.classList.contains('searchResultsIgnoredColumn') ||
+      cell.classList.contains('sm-col-hidden') ||
+      cell.style.display === 'none'
     ) {
       return;
     }
 
     // Sütun gizleme toggle butonunun metnini değil, yalnızca başlık metnini al
-    const clone = th.cloneNode(true) as HTMLElement;
+    const clone = cell.cloneNode(true) as HTMLElement;
     clone.querySelectorAll('.sm-col-edge-toggle').forEach((el) => el.remove());
     const text = normalizeCsvText(clone.textContent || '');
     if (!text) return;
@@ -85,7 +88,8 @@ export const exportVisibleListingsCsv = async (): Promise<number> => {
   const csvRows = rows.map((row) => {
     const adId = row.dataset.id || '';
     const cells = Array.from(row.children).filter(
-      (el): el is HTMLTableCellElement => el.tagName === 'TD',
+      (el): el is HTMLTableCellElement =>
+        el.tagName === 'TD' && !el.classList.contains('sm-tracking-cell'),
     );
     const linkEl = row.querySelector<HTMLAnchorElement>('a.classifiedTitle');
     const url = linkEl?.href || (adId ? `https://www.sahibinden.com/ilan/${adId}/detay` : '');
