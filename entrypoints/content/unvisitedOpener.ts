@@ -3,9 +3,10 @@ import { getOrCreateToolbarContainer } from './ui/toolbar';
 import { isClassicSearchView, isEditableElement } from './utils';
 
 let isUnvisitedOpenerEnabled = true;
-let unvisitedOpenerCount = 5; // 0 = Tümü / Maksimum
+let unvisitedOpenerCount = 5; // 0 = Tümü / Maksimum (tek seferde en fazla MAX_SAFE_OPEN_TABS)
 let isUnvisitedOpenerShortcutEnabled = true;
 let isUnvisitedOpenerButtonEnabled = true;
+const MAX_SAFE_OPEN_TABS = 25;
 
 export const showToast = (message: string, type: 'success' | 'info' = 'info') => {
   let container = document.querySelector<HTMLDivElement>('.sm-toast-container');
@@ -87,7 +88,8 @@ export const getUnvisitedListingUrls = (
     }
   }
 
-  const toOpen = maxCount > 0 ? urls.slice(0, maxCount) : urls;
+  const effectiveMax = maxCount > 0 ? Math.min(maxCount, MAX_SAFE_OPEN_TABS) : MAX_SAFE_OPEN_TABS;
+  const toOpen = urls.slice(0, effectiveMax);
   return { urls: toOpen, totalCount: urls.length };
 };
 
@@ -106,9 +108,12 @@ export const openUnvisitedListings = async () => {
       type: 'OPEN_TABS',
       urls,
     });
+    const remaining = totalCount - urls.length;
     const infoText =
-      unvisitedOpenerCount > 0 && totalCount > urls.length
-        ? `${urls.length} ilan açıldı (kalan: ${totalCount - urls.length})`
+      remaining > 0
+        ? unvisitedOpenerCount === 0
+          ? `${urls.length} ilan açıldı (güvenlik sınırı: ${MAX_SAFE_OPEN_TABS}, kalan: ${remaining})`
+          : `${urls.length} ilan açıldı (kalan: ${remaining})`
         : `${urls.length} ilan yeni sekmede açıldı.`;
     showToast(infoText, 'success');
   } catch (err) {
