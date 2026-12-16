@@ -1,6 +1,6 @@
 # Privacy Policy / Gizlilik Politikası
 
-_Last Updated / Son Güncelleme: 2026-11-25_
+_Last Updated / Son Güncelleme: 2026-12-16_
 
 ---
 
@@ -20,13 +20,15 @@ _Last Updated / Son Güncelleme: 2026-11-25_
 
 Sahibinden Manager only requests the minimum necessary permissions required for its documented features:
 
-| Permission                   | Purpose / Justification                                                                                                                                          |
-| :--------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `storage`                    | Stores your custom listing notes, eliminated listing records, visit history timestamps, and interface preferences locally on your computer.                      |
-| `downloads`                  | Allows saving high-resolution listing images and photo archives directly to your computer when you explicitly click a download button.                           |
-| `tabs`                       | Enables the "Open Unvisited Listings" feature to open unvisited search results in new background tabs upon clicking the toolbar button or pressing the shortcut. |
-| `activeTab`                  | Allows the extension popup to determine whether you are currently viewing a sahibinden.com page to show relevant listing actions.                                |
-| `https://*.sahibinden.com/*` | Restricts content script execution strictly to sahibinden.com domains to display badges, compact list modes, and toolbar controls.                               |
+| Permission                   | Purpose / Justification                                                                                                                     |
+| :--------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| `storage`                    | Stores your custom listing notes, eliminated listing records, visit history timestamps, and interface preferences locally on your computer. |
+| `downloads`                  | Allows saving high-resolution listing images and photo archives directly to your computer when you explicitly click a download button.      |
+| `activeTab`                  | Allows the extension popup to determine whether you are currently viewing a sahibinden.com page to show relevant listing actions.           |
+| `contextMenus`               | Adds a right-click shortcut on sahibinden.com pages to open the Sahibinden Manager panel.                                                   |
+| `sidePanel`                  | Enables opening Sahibinden Manager in Chrome's Side Panel alongside listings.                                                               |
+| `tabGroups`                  | Groups batch-opened unvisited listing tabs into a single "Sahibinden" tab group in Chrome.                                                  |
+| `https://*.sahibinden.com/*` | Restricts content script execution strictly to sahibinden.com domains to display badges, compact list modes, and toolbar controls.          |
 
 ### 4. Data Control and Deletion
 
@@ -60,13 +62,15 @@ If you have any questions or feedback regarding this privacy policy, please open
 
 Eklenti yalnızca özelliklerinin gerektirdiği minimum izinleri talep eder:
 
-| İzin                         | Kullanım Gerekçesi                                                                                                                      |
-| :--------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| `storage`                    | İlan notlarınızı, elenen ilan listenizi, ziyaret kayıtlarınızı ve görünüm tercihlerinizi yerel diskinizde saklar.                       |
-| `downloads`                  | İlan detayında indirme butonlarına tıkladığınızda fotoğrafları bilgisayarınızın indirme klasörüne kaydeder.                             |
-| `tabs`                       | "Ziyaret Edilmemişleri Aç" butonuna tıkladığınızda veya kısayol kullandığınızda bakmadığınız ilanları yeni arka plan sekmelerinde açar. |
-| `activeTab`                  | Eklenti popup penceresinin mevcut sekmenin sahibinden.com olup olmadığını algılamasını sağlar.                                          |
-| `https://*.sahibinden.com/*` | Eklentinin yalnızca sahibinden.com alan adı üzerinde çalışmasını sınırlandırır.                                                         |
+| İzin                         | Kullanım Gerekçesi                                                                                                |
+| :--------------------------- | :---------------------------------------------------------------------------------------------------------------- |
+| `storage`                    | İlan notlarınızı, elenen ilan listenizi, ziyaret kayıtlarınızı ve görünüm tercihlerinizi yerel diskinizde saklar. |
+| `downloads`                  | İlan detayında indirme butonlarına tıkladığınızda fotoğrafları bilgisayarınızın indirme klasörüne kaydeder.       |
+| `activeTab`                  | Eklenti popup penceresinin mevcut sekmenin sahibinden.com olup olmadığını algılamasını sağlar.                    |
+| `contextMenus`               | sahibinden.com sayfalarında sağ tık menüsüne paneli açma kısayolu ekler.                                          |
+| `sidePanel`                  | Chrome'da eklentinin Yan Panel (Side Panel) içinde açılabilmesini sağlar.                                         |
+| `tabGroups`                  | Toplu açılan ziyaret edilmemiş ilan sekmelerini tek bir "Sahibinden" sekme grubunda toplar.                       |
+| `https://*.sahibinden.com/*` | Eklentinin yalnızca sahibinden.com alan adı üzerinde çalışmasını sınırlandırır.                                   |
 
 ### 4. Verilerinizi Yönetme ve Silme
 
