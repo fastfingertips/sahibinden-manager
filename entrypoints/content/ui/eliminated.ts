@@ -76,15 +76,17 @@ export const highlightEliminatedListings = () => {
       row.classList.remove('sm-eliminated-listing');
     }
 
-    // Satıra tek tıkla hızlı ele butonu ekle / güncelle
-    if (titleLink && titleLink.parentElement) {
+    // Satıra tek tıkla hızlı ele butonu ekle / güncelle (görsel gizli modlarda da kalması için başlık hücresine ekle)
+    const eliminateTarget =
+      row.querySelector<HTMLElement>('td.searchResultsTitleValue') ?? titleLink?.parentElement;
+    if (eliminateTarget) {
       let btn = row.querySelector<HTMLButtonElement>('.sm-row-eliminate-btn');
       if (!btn) {
         btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'sm-row-eliminate-btn';
-        titleLink.parentElement.appendChild(btn);
       }
+      if (btn.parentElement !== eliminateTarget) eliminateTarget.appendChild(btn);
 
       btn.classList.toggle('is-eliminated', isEliminated);
       btn.title = isEliminated
