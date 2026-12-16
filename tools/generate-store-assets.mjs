@@ -1,8 +1,9 @@
 #!/usr/bin/env node
+import { Buffer } from 'node:buffer';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, URL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -206,6 +207,7 @@ function renderPromoSmallHtml() {
     <span class="chip">Kompakt &amp; Metin Tablosu</span>
     <span class="chip">Not &amp; Eleme</span>
     <span class="chip">CSV Dışa Aktarım</span>
+    <span class="chip" style="background: rgba(250, 204, 21, 0.16); border-color: rgba(250, 204, 21, 0.45); color: #fde047; font-weight: 600;">+20 Özellik</span>
   </div>
 </body>
 </html>`;
@@ -352,6 +354,55 @@ function renderPopupDualHtml() {
 </html>`;
 }
 
+function renderExportExactHtml() {
+  const marqueeB64 = fs.existsSync(path.join(ROOT, 'assets', 'store', 'promo-marquee-1400x560.png'))
+    ? `data:image/png;base64,${fs.readFileSync(path.join(ROOT, 'assets', 'store', 'promo-marquee-1400x560.png')).toString('base64')}`
+    : '';
+  const shot4B64 = fs.existsSync(path.join(ROOT, 'assets', 'store', 'screenshot-4-1280x800.png'))
+    ? `data:image/png;base64,${fs.readFileSync(path.join(ROOT, 'assets', 'store', 'screenshot-4-1280x800.png')).toString('base64')}`
+    : '';
+
+  return `<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8" /></head>
+<body>
+<pre id="status">Exporting...</pre>
+<script>
+(async () => {
+  const resizeAndSave = (src, w, h, name) => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = async () => {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, w, h);
+      const res = await fetch('/save-png?name=' + encodeURIComponent(name), {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: c.toDataURL('image/png'),
+      });
+      resolve(await res.text());
+    };
+    img.onerror = reject;
+    img.src = src;
+  });
+  const results = [];
+  if (${JSON.stringify(Boolean(marqueeB64))}) {
+    results.push(await resizeAndSave(${JSON.stringify(marqueeB64)}, 1400, 560, 'promo-marquee-1400x560.png'));
+  }
+  if (${JSON.stringify(Boolean(shot4B64))}) {
+    results.push(await resizeAndSave(${JSON.stringify(shot4B64)}, 1280, 800, 'screenshot-4-1280x800.png'));
+  }
+  document.getElementById('status').textContent = 'DONE:\\n' + results.join('\\n');
+})();
+</script>
+</body>
+</html>`;
+}
+
 const server = http.createServer((req, res) => {
   const cleanUrl = (req.url || '/').split('?')[0];
   if (cleanUrl === '/promo-small.html') {
@@ -367,6 +418,34 @@ const server = http.createServer((req, res) => {
   if (cleanUrl === '/screenshot-3-clean.html') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(renderCleanDetailHtml());
+    return;
+  }
+  if (cleanUrl === '/export-exact.html') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(renderExportExactHtml());
+    return;
+  }
+  if (cleanUrl === '/save-png' && req.method === 'POST') {
+    const reqUrl = new URL(req.url || '/', `http://127.0.0.1:${PORT}`);
+    const name = path.basename(reqUrl.searchParams.get('name') || '');
+    if (!/^[a-z0-9._-]+\.png$/i.test(name)) {
+      res.writeHead(400);
+      res.end('Invalid filename');
+      return;
+    }
+    const chunks = [];
+    req.on('data', (c) => chunks.push(c));
+    req.on('end', () => {
+      const dataUrl = Buffer.concat(chunks).toString('utf8');
+      const b64 = dataUrl.replace(/^data:image\/png;base64,/, '');
+      const outPath = path.join(ROOT, 'assets', 'store', name);
+      const buf = Buffer.from(b64, 'base64');
+      fs.writeFileSync(outPath, buf);
+      const w = buf.readUInt32BE(16);
+      const h = buf.readUInt32BE(20);
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end(`${name}: ${w}x${h}`);
+    });
     return;
   }
   if (cleanUrl === '/showcase-panel.html') {
