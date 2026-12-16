@@ -63,23 +63,26 @@ import { columnToggleStyles } from './content/styles/columnToggle';
 
 export default defineContentScript({
   matches: ['*://*.sahibinden.com/*'],
-  async main() {
+  async main(ctx) {
     const isExtensionEnabled = await storage.getItem<boolean>('local:isExtensionEnabled');
+    if (ctx.isInvalid) return;
     if (isExtensionEnabled === false) {
       console.log('Sahibinden Manager: Pasif (Ana anahtar kapalı)');
-      storage.watch<boolean>('local:isExtensionEnabled', (newVal) => {
+      const unwatch = storage.watch<boolean>('local:isExtensionEnabled', (newVal) => {
         if (newVal !== false) {
           window.location.reload();
         }
       });
+      ctx.onInvalidated(unwatch);
       return;
     }
 
-    storage.watch<boolean>('local:isExtensionEnabled', (newVal) => {
+    const unwatchEnabled = storage.watch<boolean>('local:isExtensionEnabled', (newVal) => {
       if (newVal === false) {
         window.location.reload();
       }
     });
+    ctx.onInvalidated(unwatchEnabled);
 
     console.log('Sahibinden Manager: Aktif');
 
@@ -138,7 +141,7 @@ export default defineContentScript({
 
     const getActiveAdId = () => extractClassifiedId() || 'ilan';
 
-    let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+    let debounceTimer: number | null = null;
 
     const runSafe = (fn: () => void) => {
       try {
@@ -149,6 +152,7 @@ export default defineContentScript({
     };
 
     const runTasks = () => {
+      if (ctx.isInvalid) return;
       const activeAdId = getActiveAdId();
       runSafe(() => handleMegaPhotoLightbox(activeAdId));
       runSafe(() => handleMainPageThumbnails(activeAdId));
@@ -208,17 +212,25 @@ export default defineContentScript({
     };
 
     const observer = new MutationObserver((mutations) => {
+      if (ctx.isInvalid) return;
       // Sadece eklentinin kendi oluşturduğu UI öğelerindeki mutasyonları yok say
       const isInternal = mutations.every((m) => isOurOwnElement(m.target));
       if (isInternal) return;
 
-      if (debounceTimer) clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => {
+      if (debounceTimer !== null) window.clearTimeout(debounceTimer);
+      debounceTimer = ctx.setTimeout(() => {
         runTasks();
       }, 75);
     });
 
     observer.observe(document.body, { childList: true, subtree: true });
+    ctx.onInvalidated(() => {
+      observer.disconnect();
+      if (debounceTimer !== null) {
+        window.clearTimeout(debounceTimer);
+        debounceTimer = null;
+      }
+    });
 
     // Sayfa içi SPA / AJAX / PJAX gezinmelerini (sayfalama, filtreleme, sıralama) yakala
     const wrapHistoryMethod = (type: 'pushState' | 'replaceState') => {
@@ -235,22 +247,22 @@ export default defineContentScript({
 
     const handleNavigationChange = () => {
       runTasks();
-      setTimeout(runTasks, 250);
-      setTimeout(runTasks, 800);
+      ctx.setTimeout(runTasks, 250);
+      ctx.setTimeout(runTasks, 800);
     };
 
-    window.addEventListener('popstate', handleNavigationChange);
-    window.addEventListener('sm:locationchange', handleNavigationChange);
-    window.addEventListener('pageshow', handleNavigationChange);
+    ctx.addEventListener(window, 'popstate', handleNavigationChange);
+    ctx.addEventListener(window, 'sm:locationchange', handleNavigationChange);
+    ctx.addEventListener(window, 'pageshow', handleNavigationChange);
 
-    document.addEventListener('visibilitychange', () => {
+    ctx.addEventListener(document, 'visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         runTasks();
       }
     });
 
     // Sayfa yüklenme gecikmelerini ve dinamik listeleri kaçırmamak için periyodik kontrol
-    setInterval(() => {
+    ctx.setInterval(() => {
       if (document.visibilityState === 'visible') {
         runTasks();
       }
