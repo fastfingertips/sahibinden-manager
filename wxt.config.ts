@@ -42,7 +42,17 @@ export default defineConfig({
               },
             },
           }
-        : {}),
+        : {
+            browser_specific_settings: {
+              gecko: {
+                id: 'sahibinden-manager@fastfingertips.github.io',
+                strict_min_version: '109.0',
+                data_collection_permissions: {
+                  required: ['none'],
+                },
+              },
+            },
+          }),
       permissions,
       host_permissions: ['https://*.sahibinden.com/*'],
       homepage_url: 'https://github.com/fastfingertips/sahibinden-manager',
