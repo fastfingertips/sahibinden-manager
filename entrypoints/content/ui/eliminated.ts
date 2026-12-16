@@ -110,8 +110,8 @@ export const highlightEliminatedListings = () => {
           await storage.setItem('local:eliminated-listings', cachedEliminated);
           showToast(`İlan #${id} elemesi kaldırıldı.`, 'info');
         } else {
-          const adTitle = titleLink.title || titleLink.textContent?.trim() || `İlan #${id}`;
-          const adUrl = titleLink.href || `https://www.sahibinden.com/ilan/${id}/detay`;
+          const adTitle = titleLink?.title || titleLink?.textContent?.trim() || `İlan #${id}`;
+          const adUrl = titleLink?.href || `https://www.sahibinden.com/ilan/${id}/detay`;
           const now = Date.now();
           cachedEliminated[id!] = {
             adId: id!,
