@@ -185,11 +185,18 @@ export const handleUnvisitedOpenerButton = () => {
   const countBadge = btn.querySelector<HTMLElement>('.sm-opener-badge');
 
   if (countBadge) {
-    const willOpen = unvisitedOpenerCount > 0 ? Math.min(unvisitedOpenerCount, total) : total;
-    countBadge.textContent = String(willOpen);
+    const effectiveLimit =
+      unvisitedOpenerCount > 0
+        ? Math.min(unvisitedOpenerCount, MAX_SAFE_OPEN_TABS)
+        : MAX_SAFE_OPEN_TABS;
+    const willOpen = Math.min(effectiveLimit, total);
+    countBadge.textContent = `${willOpen} / ${total}`;
     countBadge.classList.toggle('sm-badge-empty', total === 0);
 
-    const limitLabel = unvisitedOpenerCount > 0 ? `${unvisitedOpenerCount} adet` : 'Tümü';
+    const limitLabel =
+      unvisitedOpenerCount > 0
+        ? `${unvisitedOpenerCount} adet`
+        : `Tümü (max ${MAX_SAFE_OPEN_TABS})`;
     btn.title =
       total > 0
         ? `Bu sayfadaki ${total} ziyaret edilmemiş ilandan ${willOpen} tanesini (${limitLabel}) yeni sekmede açar (Kısayol: U)`
