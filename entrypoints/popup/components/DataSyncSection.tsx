@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ConfirmButton } from './ConfirmButton';
 import {
   exportAllStorageBackup,
@@ -6,6 +6,14 @@ import {
   parseBackupJson,
   type SahibindenManagerBackup,
 } from '@/utils/backup';
+
+const LOCAL_QUOTA_BYTES = 10 * 1024 * 1024;
+
+const formatBytes = (bytes: number): string => {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+};
 
 interface DataSyncSectionProps {
   compact?: boolean;
@@ -16,9 +24,42 @@ export const DataSyncSection = ({ compact = false }: DataSyncSectionProps) => {
   const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
   const [includeSettings, setIncludeSettings] = useState(true);
   const [isBusy, setIsBusy] = useState(false);
+  const [usedBytes, setUsedBytes] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(
     null,
   );
+
+  const readBytesInUse = async (): Promise<number | null> => {
+    try {
+      const localArea = browser.storage.local as unknown as {
+        getBytesInUse?: (keys: null) => Promise<number>;
+      };
+      if (typeof localArea.getBytesInUse === 'function') {
+        return await localArea.getBytesInUse(null);
+      }
+    } catch {
+      // Tarayıcı getBytesInUse desteklemiyorsa sessizce atla
+    }
+    return null;
+  };
+
+  useEffect(() => {
+    let active = true;
+    const localArea = browser.storage.local as unknown as {
+      getBytesInUse?: (keys: null) => Promise<number>;
+    };
+    if (typeof localArea.getBytesInUse === 'function') {
+      localArea
+        .getBytesInUse(null)
+        .then((bytes) => {
+          if (active) setUsedBytes(bytes);
+        })
+        .catch(() => undefined);
+    }
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleExport = async () => {
     setIsBusy(true);
@@ -76,6 +117,8 @@ export const DataSyncSection = ({ compact = false }: DataSyncSectionProps) => {
       });
 
       const totalFiltered = summary.filteredAdsCount + summary.filteredRefurbishedCount;
+      const bytes = await readBytesInUse();
+      if (bytes !== null) setUsedBytes(bytes);
       const modeDetail =
         importMode === 'merge'
           ? 'Mevcut verileriniz korundu; çakışan kayıtlarda en güncel not/eleme, en eski ilk ziyaret ve en yüksek sayaç esas alındı.'
@@ -186,6 +229,26 @@ export const DataSyncSection = ({ compact = false }: DataSyncSectionProps) => {
           ? 'Birleştirme modu mevcut verilerinizi silmez; iki taraftaki ziyaret, not, eleme, kelime ve kategori kayıtlarını birleştirir.'
           : 'Dikkat: Üzerine Yaz modu mevcut tüm verilerinizi siler ve yalnızca seçilen dosyalardaki kayıtları yükler.'}
       </p>
+
+      {usedBytes !== null && (
+        <div className="pt-2 border-t border-[#f0f0f0] dark:border-[#334155] space-y-1">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-[#666] dark:text-[#94a3b8]">
+            <span>Kullanılan Yerel Depolama</span>
+            <span className="font-mono text-[#334155] dark:text-[#cbd5e1]">
+              {formatBytes(usedBytes)} / 10 MB (%
+              {((usedBytes / LOCAL_QUOTA_BYTES) * 100).toFixed(1)})
+            </span>
+          </div>
+          <div className="h-1.5 w-full rounded-full bg-[#e2e8f0] dark:bg-[#0f172a] overflow-hidden">
+            <div
+              className="h-full bg-[#417abb] dark:bg-[#3b82f6] transition-all"
+              style={{
+                width: `${Math.min(100, Math.max(1, (usedBytes / LOCAL_QUOTA_BYTES) * 100))}%`,
+              }}
+            />
+          </div>
+        </div>
+      )}
 
       {feedback && (
         <div
