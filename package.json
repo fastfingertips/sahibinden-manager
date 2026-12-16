@@ -2,7 +2,7 @@
   "name": "sahibinden-manager",
   "description": "Sahibinden.com için arayüz ve veri yönetim araçları.",
   "private": true,
-  "version": "1.1.91",
+  "version": "1.1.95",
   "type": "module",
   "scripts": {
     "dev": "wxt",
@@ -25,6 +25,7 @@
     "architecture:ratchet:update": "node tools/architecture-audit.mjs --update-ratchet",
     "security:check": "node tools/security-audit.mjs",
     "a11y:check": "node tools/a11y-audit.mjs",
+    "store:assets": "node tools/generate-store-assets.mjs",
     "version:info": "node tools/auto-version.mjs --info",
     "prepush": "npm run architecture:check && npm run security:check && npm run a11y:check && npm run compile && npm test",
     "verify:push": "npm run format:check && npm run lint:strict && npm run compile && npm test && npm run architecture:check && npm run security:check && npm run a11y:check && npm run jscpd && npm run build && npm run build:firefox",
