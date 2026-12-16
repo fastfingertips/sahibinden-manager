@@ -1,13 +1,18 @@
 import { buildOmniboxSuggestions, resolveOmniboxUrl } from '../utils/omniboxSearch';
 import {
+  extractAdIdFromSelection,
+  extractAdIdFromUrl,
   filterAllowedSahibindenUrls,
   isAllowedDownloadUrl,
+  isTrustedMessageSender,
   sanitizeDownloadFilename,
 } from '../utils/backgroundValidation';
 import type { TimestampedBackupRecord, ViewedBackupValue } from '../utils/backupMerge';
 
 const IS_DEV_QA = import.meta.env.DEV || import.meta.env.VITE_SM_QA === 'true';
 const MENU_OPEN_PANEL_ID = 'sm-open-panel';
+const MENU_ELIMINATE_LINK_ID = 'sm-eliminate-link';
+const MENU_OPEN_SELECTED_ID = 'sm-open-selected-id';
 
 interface SidePanelBgApi {
   sidePanel?: {
@@ -48,15 +53,62 @@ export default defineBackground(() => {
       contexts: ['page', 'link'],
       documentUrlPatterns: ['https://*.sahibinden.com/*'],
     });
+    browser.contextMenus?.create({
+      id: MENU_ELIMINATE_LINK_ID,
+      title: 'Sahibinden Manager: İlanı Ele',
+      contexts: ['link'],
+      documentUrlPatterns: ['https://*.sahibinden.com/*'],
+      targetUrlPatterns: ['https://*.sahibinden.com/ilan/*'],
+    });
+    browser.contextMenus?.create({
+      id: MENU_OPEN_SELECTED_ID,
+      title: 'Sahibinden Manager: Seçili İlan No ile Aç',
+      contexts: ['selection'],
+      documentUrlPatterns: ['https://*.sahibinden.com/*'],
+    });
   });
 
   browser.contextMenus?.onClicked.addListener((info, tab) => {
-    if (info.menuItemId !== MENU_OPEN_PANEL_ID) return;
-    const sidePanelApi = (browser as unknown as SidePanelBgApi).sidePanel;
-    if (sidePanelApi?.open && typeof tab?.windowId === 'number') {
-      void sidePanelApi.open({ windowId: tab.windowId });
-    } else {
-      void browser.runtime.openOptionsPage();
+    if (info.menuItemId === MENU_OPEN_PANEL_ID) {
+      const sidePanelApi = (browser as unknown as SidePanelBgApi).sidePanel;
+      if (sidePanelApi?.open && typeof tab?.windowId === 'number') {
+        void sidePanelApi.open({ windowId: tab.windowId });
+      } else {
+        void browser.runtime.openOptionsPage();
+      }
+      return;
+    }
+
+    if (info.menuItemId === MENU_ELIMINATE_LINK_ID) {
+      const adId = extractAdIdFromUrl(info.linkUrl);
+      if (!adId) return;
+      void (async () => {
+        const existing =
+          (await storage.getItem<Record<string, TimestampedBackupRecord>>(
+            'local:eliminated-listings',
+          )) ?? {};
+        if (!existing[adId]) {
+          const now = Date.now();
+          existing[adId] = {
+            adId,
+            reason: '',
+            createdAt: now,
+            updatedAt: now,
+            url: info.linkUrl,
+          };
+          await storage.setItem('local:eliminated-listings', existing);
+        }
+      })();
+      return;
+    }
+
+    if (info.menuItemId === MENU_OPEN_SELECTED_ID) {
+      const adId = extractAdIdFromSelection(info.selectionText);
+      if (!adId) return;
+      void browser.tabs.create({
+        url: `https://www.sahibinden.com/ilan/${adId}`,
+        active: true,
+      });
     }
   });
 
@@ -106,7 +158,8 @@ export default defineBackground(() => {
     });
   }
 
-  browser.runtime.onMessage.addListener((message: unknown) => {
+  browser.runtime.onMessage.addListener((message: unknown, sender) => {
+    if (!isTrustedMessageSender(sender, browser.runtime.id)) return;
     if (!message || typeof message !== 'object') return;
     const msg = message as Record<string, unknown>;
 

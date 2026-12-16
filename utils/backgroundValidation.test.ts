@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  extractAdIdFromSelection,
+  extractAdIdFromUrl,
   filterAllowedSahibindenUrls,
   isAllowedDownloadUrl,
+  isTrustedMessageSender,
   sanitizeDownloadFilename,
 } from './backgroundValidation';
 
@@ -32,5 +35,59 @@ describe('backgroundValidation', () => {
         123,
       ]),
     ).toEqual(['https://www.sahibinden.com/ilan/123', 'https://sahibinden.com/kategori']);
+  });
+
+  it('validates trusted runtime message senders', () => {
+    expect(
+      isTrustedMessageSender({ id: 'ext-1', origin: 'https://www.sahibinden.com' }, 'ext-1'),
+    ).toBe(true);
+    expect(
+      isTrustedMessageSender(
+        { id: 'ext-1', url: 'chrome-extension://ext-1/options.html' },
+        'ext-1',
+      ),
+    ).toBe(true);
+    expect(
+      isTrustedMessageSender({ id: 'other', origin: 'https://www.sahibinden.com' }, 'ext-1'),
+    ).toBe(false);
+    expect(isTrustedMessageSender({ id: 'ext-1', origin: 'https://evil.com' }, 'ext-1')).toBe(
+      false,
+    );
+  });
+
+  it('extracts listing IDs from sahibinden URLs and text selections', () => {
+    expect(
+      extractAdIdFromUrl('https://www.sahibinden.com/ilan/vasita-otomobil-1234567890/detay'),
+    ).toBe('1234567890');
+    expect(extractAdIdFromUrl('https://evil.com/ilan/1234567890/detay')).toBeNull();
+    expect(extractAdIdFromSelection(' #1234567890 ')).toBe('1234567890');
+    expect(extractAdIdFromSelection('not an id')).toBeNull();
+  });
+
+  it('validates trusted runtime message senders', () => {
+    expect(
+      isTrustedMessageSender({ id: 'ext-1', origin: 'https://www.sahibinden.com' }, 'ext-1'),
+    ).toBe(true);
+    expect(
+      isTrustedMessageSender(
+        { id: 'ext-1', url: 'chrome-extension://ext-1/options.html' },
+        'ext-1',
+      ),
+    ).toBe(true);
+    expect(
+      isTrustedMessageSender({ id: 'other', origin: 'https://www.sahibinden.com' }, 'ext-1'),
+    ).toBe(false);
+    expect(isTrustedMessageSender({ id: 'ext-1', origin: 'https://evil.com' }, 'ext-1')).toBe(
+      false,
+    );
+  });
+
+  it('extracts listing IDs from sahibinden URLs and text selections', () => {
+    expect(
+      extractAdIdFromUrl('https://www.sahibinden.com/ilan/vasita-otomobil-1234567890/detay'),
+    ).toBe('1234567890');
+    expect(extractAdIdFromUrl('https://evil.com/ilan/1234567890/detay')).toBeNull();
+    expect(extractAdIdFromSelection(' #1234567890 ')).toBe('1234567890');
+    expect(extractAdIdFromSelection('not an id')).toBeNull();
   });
 });

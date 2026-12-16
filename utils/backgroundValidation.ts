@@ -56,3 +56,54 @@ export const filterAllowedSahibindenUrls = (rawUrls: unknown): string[] => {
   }
   return valid;
 };
+
+export interface SenderInfoLike {
+  id?: string;
+  url?: string;
+  origin?: string;
+}
+
+export const isTrustedMessageSender = (
+  sender: SenderInfoLike | undefined,
+  extensionId: string | undefined,
+): boolean => {
+  if (!sender || !extensionId || sender.id !== extensionId) return false;
+  const candidate = sender.origin || sender.url || '';
+  if (!candidate) return true;
+  if (candidate.startsWith('chrome-extension://') || candidate.startsWith('moz-extension://')) {
+    return true;
+  }
+  try {
+    const parsed = new URL(candidate);
+    return (
+      parsed.protocol === 'https:' && hasAllowedHostSuffix(parsed.hostname, ['sahibinden.com'])
+    );
+  } catch {
+    return false;
+  }
+};
+
+export const extractAdIdFromUrl = (rawUrl: unknown): string | null => {
+  if (typeof rawUrl !== 'string') return null;
+  try {
+    const parsed = new URL(rawUrl);
+    if (
+      parsed.protocol !== 'https:' ||
+      !hasAllowedHostSuffix(parsed.hostname, ['sahibinden.com'])
+    ) {
+      return null;
+    }
+    const match =
+      parsed.pathname.match(/\/ilan\/(?:[^/]*-)?(\d{6,14})(?:\/|$)/i) ||
+      parsed.pathname.match(/(\d{7,14})(?:\/detay|\/|$)/i);
+    return match ? match[1] : null;
+  } catch {
+    return null;
+  }
+};
+
+export const extractAdIdFromSelection = (rawSelection: unknown): string | null => {
+  if (typeof rawSelection !== 'string') return null;
+  const match = rawSelection.trim().match(/^\s*#?(\d{6,14})\s*$/);
+  return match ? match[1] : null;
+};
