@@ -7,8 +7,30 @@ interface SidePanelBgApi {
   };
 }
 
+const syncActionBadge = (enabled: boolean | null | undefined) => {
+  const actionApi = (
+    browser as unknown as {
+      action?: {
+        setBadgeText: (details: { text: string }) => Promise<void>;
+        setBadgeBackgroundColor: (details: { color: string }) => Promise<void>;
+      };
+    }
+  ).action;
+  if (!actionApi) return;
+
+  if (enabled === false) {
+    void actionApi.setBadgeBackgroundColor({ color: '#dc2626' });
+    void actionApi.setBadgeText({ text: 'OFF' });
+  } else {
+    void actionApi.setBadgeText({ text: '' });
+  }
+};
+
 export default defineBackground(() => {
   console.log('Sahibinden Manager Background: Aktif');
+
+  void storage.getItem<boolean>('local:isExtensionEnabled').then(syncActionBadge);
+  storage.watch<boolean>('local:isExtensionEnabled', syncActionBadge);
 
   browser.runtime.onInstalled.addListener(() => {
     browser.contextMenus?.removeAll?.().catch(() => undefined);
