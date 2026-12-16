@@ -147,7 +147,7 @@ jobs:
             --chrome-extension-id "$CHROME_EXTENSION_ID" \
             --chrome-service-account-client-email "$CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL" \
             --chrome-service-account-private-key "$CHROME_SERVICE_ACCOUNT_PRIVATE_KEY" \
-            --chrome-cancel-pending \
+            --chrome-cancel-pending=true \
             --chrome-zip "$CHROME_ZIP"
 
       - name: Submit to Firefox Add-ons
