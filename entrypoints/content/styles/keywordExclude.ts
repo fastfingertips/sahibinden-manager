@@ -6,12 +6,22 @@ export const keywordExcludeStyles = `
     display: none;
   }
 
-  .search-left .filterByKeyword li .sm-exclude-add-btn {
-    display: none;
+  .search-left .sm-exclude-keyword-section .sm-exclude-input,
+  .search-left .sm-exclude-category-section .sm-exclude-input {
+    width: 128px !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    vertical-align: middle !important;
   }
 
-  .search-left .filterByKeyword li:focus-within .sm-exclude-add-btn {
-    display: inline-block;
+  .search-left .filterByKeyword li .sm-exclude-add-btn {
+    display: inline-block !important;
+    vertical-align: middle !important;
+    width: auto !important;
+    height: 28px !important;
+    line-height: 26px !important;
+    margin: 0 0 0 4px !important;
+    padding: 0 7px !important;
   }
 
   .search-left .sm-exclude-select {
