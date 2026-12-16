@@ -9,15 +9,20 @@ export default defineConfig({
   }),
   manifest: ({ browser: targetBrowser }) => {
     const isChrome = targetBrowser !== 'firefox';
-    const permissions = ['storage', 'downloads', 'activeTab', 'tabs', 'contextMenus'];
+    const permissions = ['storage', 'downloads', 'activeTab', 'contextMenus'];
     if (isChrome) {
       permissions.push('sidePanel', 'tabGroups');
     }
 
     return {
       name: 'Sahibinden Manager',
+      short_name: 'SM Manager',
       description:
         'Sahibinden.com için kompakt liste, ziyaret takibi, ilan eleme, not defteri ve gelişmiş filtreleme araçları.',
+      options_ui: {
+        page: 'options.html',
+        open_in_tab: true,
+      },
       action: {
         default_title: 'Sahibinden Manager',
         default_icon: {
