@@ -23,6 +23,9 @@ export default defineConfig({
         page: 'options.html',
         open_in_tab: true,
       },
+      omnibox: {
+        keyword: 'sm',
+      },
       action: {
         default_title: 'Sahibinden Manager',
         default_icon: {

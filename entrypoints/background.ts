@@ -1,3 +1,6 @@
+import { buildOmniboxSuggestions, resolveOmniboxUrl } from '../utils/omniboxSearch';
+import type { TimestampedBackupRecord, ViewedBackupValue } from '../utils/backupMerge';
+
 const IS_DEV_QA = import.meta.env.DEV || import.meta.env.VITE_SM_QA === 'true';
 const MENU_OPEN_PANEL_ID = 'sm-open-panel';
 
@@ -63,6 +66,40 @@ export default defineBackground(() => {
       }
     });
   });
+
+  if (browser.omnibox) {
+    browser.omnibox.setDefaultSuggestion({
+      description: 'Sahibinden Manager: Kayıtlı not, elenen veya ziyaret edilen ilanlarda ara',
+    });
+
+    browser.omnibox.onInputChanged.addListener((text, suggest) => {
+      void (async () => {
+        const [listingNotes, eliminatedListings, viewedListings] = await Promise.all([
+          storage.getItem<Record<string, TimestampedBackupRecord>>('local:listing-notes'),
+          storage.getItem<Record<string, TimestampedBackupRecord>>('local:eliminated-listings'),
+          storage.getItem<Record<string, ViewedBackupValue>>('local:viewed-listings'),
+        ]);
+        suggest(
+          buildOmniboxSuggestions(text, {
+            listingNotes,
+            eliminatedListings,
+            viewedListings,
+          }),
+        );
+      })();
+    });
+
+    browser.omnibox.onInputEntered.addListener((text, disposition) => {
+      const url = resolveOmniboxUrl(text);
+      if (disposition === 'newForegroundTab') {
+        void browser.tabs.create({ url, active: true });
+      } else if (disposition === 'newBackgroundTab') {
+        void browser.tabs.create({ url, active: false });
+      } else {
+        void browser.tabs.update({ url });
+      }
+    });
+  }
 
   browser.runtime.onMessage.addListener((message) => {
     if (IS_DEV_QA && message.type === 'SM_DEV_RELOAD') {
