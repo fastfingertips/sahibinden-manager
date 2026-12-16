@@ -413,4 +413,22 @@ export const compactViewStyles = `
     width: 18px !important;
     height: 18px !important;
   }
+
+  /* Kompakt modlarda "Premium Galeri" vb. mutlak konumlu rozetlerin başlıkla çakışmasını önle */
+  html.sm-compact-mini #searchResultsTable td.searchResultsTitleValue .search-result-badge,
+  html.sm-compact-mini table.searchResultsTable td.searchResultsTitleValue .search-result-badge,
+  html.sm-compact-hidden #searchResultsTable td.searchResultsTitleValue .search-result-badge,
+  html.sm-compact-hidden table.searchResultsTable td.searchResultsTitleValue .search-result-badge,
+  html.sm-compact-text #searchResultsTable td.searchResultsTitleValue .search-result-badge,
+  html.sm-compact-text table.searchResultsTable td.searchResultsTitleValue .search-result-badge {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    vertical-align: middle !important;
+    margin: 0 0 0 6px !important;
+  }
 `;
