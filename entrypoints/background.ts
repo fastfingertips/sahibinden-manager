@@ -1,4 +1,9 @@
 import { buildOmniboxSuggestions, resolveOmniboxUrl } from '../utils/omniboxSearch';
+import {
+  filterAllowedSahibindenUrls,
+  isAllowedDownloadUrl,
+  sanitizeDownloadFilename,
+} from '../utils/backgroundValidation';
 import type { TimestampedBackupRecord, ViewedBackupValue } from '../utils/backupMerge';
 
 const IS_DEV_QA = import.meta.env.DEV || import.meta.env.VITE_SM_QA === 'true';
@@ -101,21 +106,22 @@ export default defineBackground(() => {
     });
   }
 
-  browser.runtime.onMessage.addListener((message) => {
-    if (IS_DEV_QA && message.type === 'SM_DEV_RELOAD') {
+  browser.runtime.onMessage.addListener((message: unknown) => {
+    if (!message || typeof message !== 'object') return;
+    const msg = message as Record<string, unknown>;
+
+    if (IS_DEV_QA && msg.type === 'SM_DEV_RELOAD') {
       browser.runtime.reload();
       return;
     }
-    if (message.type === 'DOWNLOAD_IMAGE' && message.url) {
+    if (msg.type === 'DOWNLOAD_IMAGE' && isAllowedDownloadUrl(msg.url)) {
       browser.downloads.download({
-        url: message.url,
-        filename: message.filename || `sahibinden_${Date.now()}.jpg`,
+        url: msg.url,
+        filename: sanitizeDownloadFilename(msg.filename),
         saveAs: false,
       });
-    } else if (message.type === 'OPEN_TABS' && Array.isArray(message.urls)) {
-      const validUrls: string[] = message.urls.filter(
-        (url: unknown): url is string => typeof url === 'string' && url.startsWith('http'),
-      );
+    } else if (msg.type === 'OPEN_TABS') {
+      const validUrls = filterAllowedSahibindenUrls(msg.urls);
       if (validUrls.length === 0) return;
 
       void (async () => {
