@@ -153,15 +153,10 @@ export const updateDetailEliminatedBanner = (adId: string) => {
 
   banner.innerHTML = `
     <div class="sm-detail-eliminated-banner-left">
-      <svg class="sm-detail-eliminated-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-      </svg>
+      <svg class="sm-detail-eliminated-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
       <div>
         <div class="sm-detail-eliminated-banner-title">Bu İlanı Elediniz</div>
-        <div class="sm-detail-eliminated-banner-reason">
-          ${hasReason ? '' : '<span style="font-style:italic; opacity:0.8;">Neden belirtilmedi (isteğe bağlı ekleyebilirsiniz)</span>'}
-        </div>
+        <div class="sm-detail-eliminated-banner-reason">${hasReason ? '' : '<span style="font-style:italic; opacity:0.8;">Neden belirtilmedi (isteğe bağlı ekleyebilirsiniz)</span>'}</div>
       </div>
       <span class="sm-detail-eliminated-banner-date">(${timeAgo} · ${createdDate})</span>
     </div>
@@ -174,21 +169,15 @@ export const updateDetailEliminatedBanner = (adId: string) => {
   const reasonEl = banner.querySelector<HTMLDivElement>('.sm-detail-eliminated-banner-reason');
   if (reasonEl) {
     reasonEl.title = reasonText;
-    if (hasReason) {
-      reasonEl.textContent = `Neden: "${reasonText}"`;
-    }
+    if (hasReason) reasonEl.textContent = `Neden: "${reasonText}"`;
   }
-
   const editBtn = banner.querySelector<HTMLButtonElement>('.sm-detail-eliminated-edit-btn');
   const unBtn = banner.querySelector<HTMLButtonElement>('.sm-detail-eliminated-un-btn');
 
   if (editBtn) {
     editBtn.onclick = (e) => {
       e.stopPropagation();
-      const actionLink = document.querySelector<HTMLAnchorElement>(
-        '.sm-classified-eliminated-link',
-      );
-      actionLink?.click();
+      document.querySelector<HTMLAnchorElement>('.sm-classified-eliminated-link')?.click();
     };
   }
 
