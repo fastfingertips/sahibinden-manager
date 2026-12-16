@@ -142,13 +142,13 @@ jobs:
           fi
           CHROME_ZIP=$(ls .output/*-chrome.zip | head -n 1)
           npx wxt submit \
-            --chrome-api-version v2 \
-            --chrome-publisher-id "$CHROME_PUBLISHER_ID" \
-            --chrome-extension-id "$CHROME_EXTENSION_ID" \
-            --chrome-service-account-client-email "$CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL" \
-            --chrome-service-account-private-key "$CHROME_SERVICE_ACCOUNT_PRIVATE_KEY" \
+            --chrome-api-version=v2 \
+            --chrome-publisher-id="$CHROME_PUBLISHER_ID" \
+            --chrome-extension-id="$CHROME_EXTENSION_ID" \
+            --chrome-service-account-client-email="$CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL" \
+            --chrome-service-account-private-key="$CHROME_SERVICE_ACCOUNT_PRIVATE_KEY" \
             --chrome-cancel-pending=true \
-            --chrome-zip "$CHROME_ZIP"
+            --chrome-zip="$CHROME_ZIP"
 
       - name: Submit to Firefox Add-ons
         env:
