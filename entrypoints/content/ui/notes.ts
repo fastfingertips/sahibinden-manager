@@ -93,7 +93,7 @@ export const setupDetailNotes = (adId: string, title: string, url: string) => {
         <textarea 
           class="sm-note-dropdown-textarea" 
           placeholder="Bu ilana özel notlarınızı buraya yazabilirsiniz (örn. son teklif, satıcı görüşmesi, randevu)..."
-        >${currentNote}</textarea>
+        ></textarea>
       </div>
       <div class="sm-note-dropdown-footer">
         <span class="sm-note-dropdown-status" ${statusTooltip ? `title="${statusTooltip}"` : ''}>${statusText}</span>
@@ -107,6 +107,7 @@ export const setupDetailNotes = (adId: string, title: string, url: string) => {
     li.appendChild(dropdown);
 
     const textarea = dropdown.querySelector<HTMLTextAreaElement>('.sm-note-dropdown-textarea')!;
+    textarea.value = currentNote;
     const closeBtn = dropdown.querySelector<HTMLButtonElement>('.sm-note-dropdown-close')!;
     const saveBtn = dropdown.querySelector<HTMLButtonElement>('.sm-note-btn-save')!;
     const deleteBtn = dropdown.querySelector<HTMLButtonElement>('.sm-note-btn-delete');

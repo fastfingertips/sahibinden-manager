@@ -159,8 +159,8 @@ export const updateDetailEliminatedBanner = (adId: string) => {
       </svg>
       <div>
         <div class="sm-detail-eliminated-banner-title">Bu İlanı Elediniz</div>
-        <div class="sm-detail-eliminated-banner-reason" title="${reasonText}">
-          ${hasReason ? `Neden: "${reasonText}"` : '<span style="font-style:italic; opacity:0.8;">Neden belirtilmedi (isteğe bağlı ekleyebilirsiniz)</span>'}
+        <div class="sm-detail-eliminated-banner-reason">
+          ${hasReason ? '' : '<span style="font-style:italic; opacity:0.8;">Neden belirtilmedi (isteğe bağlı ekleyebilirsiniz)</span>'}
         </div>
       </div>
       <span class="sm-detail-eliminated-banner-date">(${timeAgo} · ${createdDate})</span>
@@ -170,6 +170,14 @@ export const updateDetailEliminatedBanner = (adId: string) => {
       <button type="button" class="sm-detail-eliminated-btn sm-detail-eliminated-un-btn">Elemeyi Kaldır</button>
     </div>
   `;
+
+  const reasonEl = banner.querySelector<HTMLDivElement>('.sm-detail-eliminated-banner-reason');
+  if (reasonEl) {
+    reasonEl.title = reasonText;
+    if (hasReason) {
+      reasonEl.textContent = `Neden: "${reasonText}"`;
+    }
+  }
 
   const editBtn = banner.querySelector<HTMLButtonElement>('.sm-detail-eliminated-edit-btn');
   const unBtn = banner.querySelector<HTMLButtonElement>('.sm-detail-eliminated-un-btn');
@@ -283,7 +291,7 @@ export const setupDetailEliminated = (adId: string, title: string, url: string) 
         <textarea 
           class="sm-eliminated-dropdown-textarea" 
           placeholder="Eleme nedenini yazın (örn. sol podye işlemli, tramer yüksek, satıcı güven vermedi)..."
-        >${currentReason}</textarea>
+        ></textarea>
       </div>
       <div class="sm-eliminated-dropdown-footer">
         <span class="sm-eliminated-dropdown-status" ${statusTooltip ? `title="${statusTooltip}"` : ''}>${statusText}</span>
@@ -299,6 +307,7 @@ export const setupDetailEliminated = (adId: string, title: string, url: string) 
     const textarea = dropdown.querySelector<HTMLTextAreaElement>(
       '.sm-eliminated-dropdown-textarea',
     )!;
+    textarea.value = currentReason;
     const closeBtn = dropdown.querySelector<HTMLButtonElement>('.sm-eliminated-dropdown-close')!;
     const saveBtn = dropdown.querySelector<HTMLButtonElement>('.sm-eliminated-btn-save')!;
     const deleteBtn = dropdown.querySelector<HTMLButtonElement>('.sm-eliminated-btn-delete');
