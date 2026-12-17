@@ -34,9 +34,10 @@
 - **Fiyat Sütunu Isı Haritası:** Arama listesindeki ilan fiyatlarını ucuzdan (yeşil) pahalıya (kırmızı) göre arka plan rengiyle işaretleme.
 - **Param Güvende Etiketi Daraltma:** Arama sonuçlarındaki "Param Güvende" etiketini yalnızca ikon olarak gösterme ve üzerine gelince genişletme.
 - **Klavye ile İlan Gezinimi:** Arama listesinde `Yukarı / Aşağı` ok tuşlarıyla ilanlar arasında gezinme ve `Enter` (mevcut veya yeni sekmede) ile açma.
-- **Ziyaret Edilmemiş İlanları Toplu Açma:** Sayfadaki incelenmemiş ilanları (3, 5, 10, 20 veya tümü) butonla ya da `U` tuşuyla arka plan sekmelerinde açma.
+- **Ziyaret Edilmemiş İlanları Toplu Açma:** Sayfadaki incelenmemiş ilanları (3, 5, 10, 20 veya tümü) butonla ya da `U` tuşuyla arka plan sekmelerinde açma, buton üzerinde `seçili / sayfadaki ziyaret edilmemiş` sayısını görme ve Chrome'da açılan sekmeleri tek bir `Sahibinden` sekme grubunda toplama.
 - **Arama Sonuçlarını CSV Dışa Aktarma:** Mevcut sayfadaki görünür ilanları tablo sütunları, linkler, notlar ve eleme nedenleriyle Excel uyumlu `.csv` olarak indirme.
 - **Tüm Sayfaları Tek Tabloda Yükleme:** Çok sayfalı aramalarda araç çubuğundaki `Tümünü Yükle` butonuyla sonraki sayfaları sırayla mevcut listeye ekleme (Sahibinden sayfa sınırı dahilinde).
+- **Sayfa Yüklenmeden Stil Uygulama:** Gizleme ve kompakt görünüm sınıflarını `document_start` aşamasında uygulayarak sayfa açılışındaki görsel sıçramayı önleme.
 
 ### İlan Takibi, Notlar & Eleme
 
@@ -62,9 +63,10 @@
 
 ### Yönetim, Yedekleme & Gizlilik
 
-- **Ana Eklenti Anahtarı:** Üst çubuktaki anahtarla eklentiyi geçici olarak devre dışı bırakma ve yeniden etkinleştirme.
-- **Popup ve Tam Sayfa Web Paneli:** Popup penceresi, tarayıcı sekmesinde açılan tam sayfa yönetim paneli (`Tam Sayfa`) ve sistem temasına (`Açık`/`Koyu`) otomatik uyum.
-- **Yedekleme ve Tarayıcılar Arası Birleştirme:** Ziyaret geçmişi, notlar, elenen ilanlar, yorumlar, hariç tutulan kelime/kategoriler, gizli sütunlar, sayaçlar ve ayarları `.json` olarak dışa aktarma; birden fazla yedek dosyasını birleştirme veya üzerine yazma.
+- **Ana Eklenti Anahtarı:** Üst çubuktaki anahtarla eklentiyi geçici olarak devre dışı bırakma, araç çubuğu simgesinde `OFF` rozetini görme ve yeniden etkinleştirme.
+- **Popup, Yan Panel ve Tam Sayfa Web Paneli:** Popup penceresi, Chrome Yan Paneli (`Alt+Shift+S`), tarayıcı sekmesinde açılan tam sayfa yönetim paneli (`Tam Sayfa`) ve sistem temasına (`Açık`/`Koyu`) otomatik uyum.
+- **Adres Çubuğu ve Sağ Tık Kısayolları:** Tarayıcı adres çubuğuna `sm <sorgu>` yazarak kayıtlı notlar, elenenler ve ziyaret geçmişi içinde arama yapma; Sahibinden ilan bağlantılarına sağ tıklayarak paneli açma, ilanı eleme veya seçili ilan numarasını yeni sekmede açma.
+- **Yedekleme ve Tarayıcılar Arası Birleştirme:** Ziyaret geçmişi, notlar, elenen ilanlar, yorumlar, hariç tutulan kelime/kategoriler, gizli sütunlar, sayaçlar ve ayarları `.json` olarak dışa aktarma; birden fazla yedek dosyasını birleştirme veya üzerine yazma ve yerel depolama (`chrome.storage.local`) kullanım miktarını izleme.
 - **Kritik İşlemlerde Onay:** Geçmiş temizleme, sayaç sıfırlama ve üzerine yazma işlemlerinde onay adımı.
 
 ---
