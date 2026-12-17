@@ -1,14 +1,27 @@
-# Sahibinden Manager
+<div align="center">
 
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/clmhdfffongojikfoeficbgkddkhobkc?style=flat-square&label=Chrome%20Web%20Store&color=16a34a)](https://chromewebstore.google.com/detail/sahibinden-manager/clmhdfffongojikfoeficbgkddkhobkc)
-[![GitHub Release](https://img.shields.io/github/v/release/fastfingertips/sahibinden-manager?style=flat-square&color=2563eb)](https://github.com/fastfingertips/sahibinden-manager/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/fastfingertips/sahibinden-manager/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/fastfingertips/sahibinden-manager/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-ffda00.svg?style=flat-square)](https://github.com/fastfingertips/sahibinden-manager/blob/main/LICENSE)
-[![Privacy: Local](https://img.shields.io/badge/Storage-Local-16a34a?style=flat-square)](https://github.com/fastfingertips/sahibinden-manager/blob/main/PRIVACY.md)
+<img src="public/icon/128.png" alt="Sahibinden Manager" width="96" height="96" />
 
-**Sahibinden Manager**, sahibinden.com arama sonuçları ve ilan detay sayfaları için Chrome ve Firefox tarayıcı eklentisidir. Tüm veriler tarayıcının yerel depolamasında (`chrome.storage.local`) tutulur.
+<h1>Sahibinden Manager</h1>
 
-> **[Chrome Web Store'dan Yükle](https://chromewebstore.google.com/detail/sahibinden-manager/clmhdfffongojikfoeficbgkddkhobkc)**
+<p>
+  <strong>Sahibinden Manager</strong>, sahibinden.com arama sonuçları ve ilan detay sayfaları için Chrome ve Firefox tarayıcı eklentisidir.<br />
+  Tüm veriler tarayıcının yerel depolamasında (<code>chrome.storage.local</code>) tutulur.
+</p>
+
+<p>
+  <a href="https://chromewebstore.google.com/detail/sahibinden-manager/clmhdfffongojikfoeficbgkddkhobkc"><img src="https://img.shields.io/chrome-web-store/v/clmhdfffongojikfoeficbgkddkhobkc?style=flat-square&label=Chrome%20Web%20Store&color=16a34a" alt="Chrome Web Store" /></a>
+  <a href="https://github.com/fastfingertips/sahibinden-manager/releases"><img src="https://img.shields.io/github/v/release/fastfingertips/sahibinden-manager?style=flat-square&color=2563eb" alt="GitHub Release" /></a>
+  <a href="https://github.com/fastfingertips/sahibinden-manager/actions"><img src="https://img.shields.io/github/actions/workflow/status/fastfingertips/sahibinden-manager/ci.yml?branch=main&style=flat-square&label=CI" alt="CI" /></a>
+  <a href="https://github.com/fastfingertips/sahibinden-manager/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-ffda00.svg?style=flat-square" alt="License: MIT" /></a>
+  <a href="https://github.com/fastfingertips/sahibinden-manager/blob/main/PRIVACY.md"><img src="https://img.shields.io/badge/Storage-Local-16a34a?style=flat-square" alt="Privacy: Local" /></a>
+</p>
+
+<p>
+  <a href="https://chromewebstore.google.com/detail/sahibinden-manager/clmhdfffongojikfoeficbgkddkhobkc"><strong>Chrome Web Store'dan Yükle</strong></a>
+</p>
+
+</div>
 
 ---
 
