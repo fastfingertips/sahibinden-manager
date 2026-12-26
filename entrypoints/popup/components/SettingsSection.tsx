@@ -16,6 +16,8 @@ interface SettingsSectionProps {
   onTogglePriceHeatmap?: () => void;
   isMarketStatsEnabled?: boolean;
   onToggleMarketStats?: () => void;
+  isRealEstateCalcEnabled?: boolean;
+  onToggleRealEstateCalc?: () => void;
   isDownloaderEnabled: boolean;
   onToggleDownloader: () => void;
   isVisitedHighlightEnabled: boolean;
@@ -79,6 +81,8 @@ export const SettingsSection = ({
   onTogglePriceHeatmap,
   isMarketStatsEnabled = true,
   onToggleMarketStats,
+  isRealEstateCalcEnabled = true,
+  onToggleRealEstateCalc,
   isDownloaderEnabled,
   onToggleDownloader,
   isVisitedHighlightEnabled,
@@ -146,6 +150,8 @@ export const SettingsSection = ({
         onTogglePriceHeatmap={onTogglePriceHeatmap}
         isMarketStatsEnabled={isMarketStatsEnabled}
         onToggleMarketStats={onToggleMarketStats}
+        isRealEstateCalcEnabled={isRealEstateCalcEnabled}
+        onToggleRealEstateCalc={onToggleRealEstateCalc}
       />
 
       {/* Grup 2: Arama ve İlan Takibi */}

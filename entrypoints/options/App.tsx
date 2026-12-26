@@ -171,6 +171,8 @@ export default function App() {
               onTogglePriceHeatmap={visual.togglePriceHeatmap}
               isMarketStatsEnabled={visual.isMarketStatsEnabled}
               onToggleMarketStats={visual.toggleMarketStats}
+              isRealEstateCalcEnabled={visual.isRealEstateCalcEnabled}
+              onToggleRealEstateCalc={visual.toggleRealEstateCalc}
               isDownloaderEnabled={stats.isDownloaderEnabled}
               onToggleDownloader={stats.toggleDownloader}
               isVisitedHighlightEnabled={stats.isVisitedHighlightEnabled}

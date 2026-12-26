@@ -13,6 +13,8 @@ interface AppearanceSettingsGroupProps {
   onTogglePriceHeatmap?: () => void;
   isMarketStatsEnabled?: boolean;
   onToggleMarketStats?: () => void;
+  isRealEstateCalcEnabled?: boolean;
+  onToggleRealEstateCalc?: () => void;
 }
 
 export const AppearanceSettingsGroup = ({
@@ -28,6 +30,8 @@ export const AppearanceSettingsGroup = ({
   onTogglePriceHeatmap,
   isMarketStatsEnabled = true,
   onToggleMarketStats,
+  isRealEstateCalcEnabled = true,
+  onToggleRealEstateCalc,
 }: AppearanceSettingsGroupProps) => (
   <div className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs">
     <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider mb-2.5">
@@ -145,6 +149,17 @@ export const AppearanceSettingsGroup = ({
           description="Arama sonuçlarının üstünde medyan, %10–90 ortalama, kelepir eşiği ve en ucuza git butonu gösterir."
           checked={isMarketStatsEnabled}
           onChange={onToggleMarketStats}
+          recommended="on"
+          borderTop
+        />
+      )}
+
+      {onToggleRealEstateCalc && (
+        <SettingItem
+          label="Emlak TL/m² & Kredi Hesaplayıcı"
+          description="Emlak listelerinde birim fiyat (TL/m²) rozeti, ilan detayında taksit ve kira amortismanı gösterir."
+          checked={isRealEstateCalcEnabled}
+          onChange={onToggleRealEstateCalc}
           recommended="on"
           borderTop
         />

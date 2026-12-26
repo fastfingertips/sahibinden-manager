@@ -5,6 +5,7 @@ const EXTENSION_ENABLED_KEY = 'local:isExtensionEnabled';
 const COMPACT_PARAM_GUVENDE_KEY = 'local:isCompactParamGuvendeEnabled';
 const PRICE_HEATMAP_KEY = 'local:isPriceHeatmapEnabled';
 const MARKET_STATS_KEY = 'local:isMarketStatsEnabled';
+const REAL_ESTATE_CALC_KEY = 'local:isRealEstateCalcEnabled';
 const LOCAL_PRICE_TRACKING_KEY = 'local:isLocalPriceTrackingEnabled';
 const LOCAL_PRICE_HISTORY_KEY = 'local:price-history';
 
@@ -13,6 +14,7 @@ export const useVisualSettings = () => {
   const [isCompactParamGuvendeEnabled, setIsCompactParamGuvendeEnabled] = useState(true);
   const [isPriceHeatmapEnabled, setIsPriceHeatmapEnabled] = useState(false);
   const [isMarketStatsEnabled, setIsMarketStatsEnabled] = useState(true);
+  const [isRealEstateCalcEnabled, setIsRealEstateCalcEnabled] = useState(true);
   const [isLocalPriceTrackingEnabled, setIsLocalPriceTrackingEnabled] = useState(true);
   const [localPriceHistoryCount, setLocalPriceHistoryCount] = useState(0);
 
@@ -28,6 +30,9 @@ export const useVisualSettings = () => {
     });
     storage.getItem<boolean>(MARKET_STATS_KEY).then((val) => {
       setIsMarketStatsEnabled(val !== false);
+    });
+    storage.getItem<boolean>(REAL_ESTATE_CALC_KEY).then((val) => {
+      setIsRealEstateCalcEnabled(val !== false);
     });
     storage.getItem<boolean>(LOCAL_PRICE_TRACKING_KEY).then((val) => {
       setIsLocalPriceTrackingEnabled(val !== false);
@@ -48,6 +53,9 @@ export const useVisualSettings = () => {
     const unwatchMarketStats = storage.watch<boolean>(MARKET_STATS_KEY, (newVal) => {
       setIsMarketStatsEnabled(newVal !== false);
     });
+    const unwatchRealEstateCalc = storage.watch<boolean>(REAL_ESTATE_CALC_KEY, (newVal) => {
+      setIsRealEstateCalcEnabled(newVal !== false);
+    });
     const unwatchLocalPriceTracking = storage.watch<boolean>(LOCAL_PRICE_TRACKING_KEY, (newVal) => {
       setIsLocalPriceTrackingEnabled(newVal !== false);
     });
@@ -63,6 +71,7 @@ export const useVisualSettings = () => {
       unwatchParamGuvende();
       unwatchPriceHeatmap();
       unwatchMarketStats();
+      unwatchRealEstateCalc();
       unwatchLocalPriceTracking();
       unwatchPriceHistory();
     };
@@ -92,6 +101,12 @@ export const useVisualSettings = () => {
     await storage.setItem(MARKET_STATS_KEY, next);
   };
 
+  const toggleRealEstateCalc = async () => {
+    const next = !isRealEstateCalcEnabled;
+    setIsRealEstateCalcEnabled(next);
+    await storage.setItem(REAL_ESTATE_CALC_KEY, next);
+  };
+
   const toggleLocalPriceTracking = async () => {
     const next = !isLocalPriceTrackingEnabled;
     setIsLocalPriceTrackingEnabled(next);
@@ -108,12 +123,14 @@ export const useVisualSettings = () => {
     isCompactParamGuvendeEnabled,
     isPriceHeatmapEnabled,
     isMarketStatsEnabled,
+    isRealEstateCalcEnabled,
     isLocalPriceTrackingEnabled,
     localPriceHistoryCount,
     toggleExtension,
     toggleCompactParamGuvende,
     togglePriceHeatmap,
     toggleMarketStats,
+    toggleRealEstateCalc,
     toggleLocalPriceTracking,
     clearLocalPriceHistory,
   };

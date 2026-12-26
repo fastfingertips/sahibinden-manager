@@ -49,6 +49,7 @@ export const BACKUP_SETTING_KEYS = [
   'local:isCompactParamGuvendeEnabled',
   'local:isPriceHeatmapEnabled',
   'local:isMarketStatsEnabled',
+  'local:isRealEstateCalcEnabled',
 ] as const;
 
 export const parseBackupJson = (rawText: string): SahibindenManagerBackup => {

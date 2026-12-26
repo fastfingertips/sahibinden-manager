@@ -39,6 +39,7 @@ import {
 import { initParamGuvende, applyParamGuvendeMode } from './content/paramGuvende';
 import { initPriceHeatmap, applyPriceHeatmap } from './content/priceHeatmap';
 import { initMarketStatsBar, applyMarketStatsBar } from './content/marketStatsBar';
+import { initRealEstateMetrics, applyRealEstateMetrics } from './content/realEstateMetrics';
 import { initLocalPriceTracking, applyLocalPriceTracking } from './content/localPriceTracker';
 import { initColumnToggle, applyColumnToggles } from './content/columnToggle';
 import { handleCsvExportButton } from './content/csvExport';
@@ -62,6 +63,7 @@ import { toolbarStyles } from './content/styles/toolbar';
 import { paramGuvendeStyles } from './content/styles/paramGuvende';
 import { priceHeatmapStyles } from './content/styles/priceHeatmap';
 import { marketStatsStyles } from './content/styles/marketStats';
+import { realEstateStyles } from './content/styles/realEstate';
 import { localPriceTrackerStyles } from './content/styles/localPriceTracker';
 import { columnToggleStyles } from './content/styles/columnToggle';
 
@@ -113,6 +115,7 @@ export default defineContentScript({
         ${paramGuvendeStyles}
         ${priceHeatmapStyles}
         ${marketStatsStyles}
+        ${realEstateStyles}
         ${localPriceTrackerStyles}
         ${columnToggleStyles}
       `;
@@ -135,6 +138,7 @@ export default defineContentScript({
     initParamGuvende();
     initPriceHeatmap();
     initMarketStatsBar();
+    initRealEstateMetrics();
     initLocalPriceTracking();
     initColumnToggle();
     if (import.meta.env.DEV || import.meta.env.VITE_SM_QA === 'true') {
@@ -187,6 +191,7 @@ export default defineContentScript({
       runSafe(() => applyParamGuvendeMode());
       runSafe(() => applyPriceHeatmap());
       runSafe(() => applyMarketStatsBar());
+      runSafe(() => applyRealEstateMetrics());
       runSafe(() => applyLocalPriceTracking());
       runSafe(() => applyColumnToggles());
       runSafe(() => trackFilteredAds());
@@ -216,7 +221,7 @@ export default defineContentScript({
       // Sadece eklentinin oluşturup DOM'a eklediği özel arayüz widget'ları
       return Boolean(
         el.closest(
-          '.sm-visited-badges, .sm-visited-badge, .sm-local-price-badge, .sm-market-stats-bar, .sm-market-diff-badge, .sm-tracking-cell, .sm-tracking-header, .sm-detail-visited-banner, .sm-detail-eliminated-banner, .sm-eliminated-dropdown, .sm-row-eliminate-btn, .sm-toolbar-actions-group, .sm-unvisited-opener-btn, .sm-unvisited-opener-container, .sm-listing-filter-btn, .sm-compact-toggle-btn, .sm-csv-export-btn, .sm-load-all-li, .sm-load-all-btn, .sm-col-edge-toggle, .sm-columns-btn-wrap, .sm-exclude-keyword-section, .sm-exclude-category-section, .sm-filter-modal-backdrop, .sm-filter-modal-dialog, .sm-toast-container, .sm-copy-btn, .sm-note-dialog, .sm-notes-modal, .sm-lightbox, .sm-page-thumb-dl, .sm-main-photo-dl',
+          '.sm-visited-badges, .sm-visited-badge, .sm-local-price-badge, .sm-market-stats-bar, .sm-market-diff-badge, .sm-unit-price-badge, .sm-re-calc-card, .sm-tracking-cell, .sm-tracking-header, .sm-detail-visited-banner, .sm-detail-eliminated-banner, .sm-eliminated-dropdown, .sm-row-eliminate-btn, .sm-toolbar-actions-group, .sm-unvisited-opener-btn, .sm-unvisited-opener-container, .sm-listing-filter-btn, .sm-compact-toggle-btn, .sm-csv-export-btn, .sm-load-all-li, .sm-load-all-btn, .sm-col-edge-toggle, .sm-columns-btn-wrap, .sm-exclude-keyword-section, .sm-exclude-category-section, .sm-filter-modal-backdrop, .sm-filter-modal-dialog, .sm-toast-container, .sm-copy-btn, .sm-note-dialog, .sm-notes-modal, .sm-lightbox, .sm-page-thumb-dl, .sm-main-photo-dl',
         ),
       );
     };
