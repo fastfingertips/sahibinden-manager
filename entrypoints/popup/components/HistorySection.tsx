@@ -36,7 +36,7 @@ export const HistorySection = ({
         </div>
       ) : (
         <div
-          className={`${fullHeight ? 'max-h-[68vh]' : 'max-h-[280px]'} overflow-y-auto space-y-2.5 pr-1 divide-y divide-[#f4f4f4] dark:divide-[#334155]`}
+          className={`${fullHeight ? 'max-h-[68vh] overflow-y-auto pr-1 ' : ''}space-y-2.5 divide-y divide-[#f4f4f4] dark:divide-[#334155]`}
         >
           {history.map((item) => {
             const firstAgo = formatTimeAgo(item.firstVisitedAt);
