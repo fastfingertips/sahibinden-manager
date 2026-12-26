@@ -191,6 +191,8 @@ export default function App() {
               onToggleNotes={stats.toggleNotes}
               isPriceHistoryEnabled={stats.isPriceHistoryEnabled}
               onTogglePriceHistory={stats.togglePriceHistory}
+              isLocalPriceTrackingEnabled={visual.isLocalPriceTrackingEnabled}
+              onToggleLocalPriceTracking={visual.toggleLocalPriceTracking}
               isHideEliminatedEnabled={stats.isHideEliminatedEnabled}
               onToggleHideEliminated={stats.toggleHideEliminated}
               isHideVisitedEnabled={stats.isHideVisitedEnabled}

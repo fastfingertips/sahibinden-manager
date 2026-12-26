@@ -3,11 +3,13 @@ import { useEffect, useState } from 'react';
 const EXTENSION_ENABLED_KEY = 'local:isExtensionEnabled';
 const COMPACT_PARAM_GUVENDE_KEY = 'local:isCompactParamGuvendeEnabled';
 const PRICE_HEATMAP_KEY = 'local:isPriceHeatmapEnabled';
+const LOCAL_PRICE_TRACKING_KEY = 'local:isLocalPriceTrackingEnabled';
 
 export const useVisualSettings = () => {
   const [isExtensionEnabled, setIsExtensionEnabled] = useState(true);
   const [isCompactParamGuvendeEnabled, setIsCompactParamGuvendeEnabled] = useState(true);
   const [isPriceHeatmapEnabled, setIsPriceHeatmapEnabled] = useState(false);
+  const [isLocalPriceTrackingEnabled, setIsLocalPriceTrackingEnabled] = useState(true);
 
   useEffect(() => {
     storage.getItem<boolean>(EXTENSION_ENABLED_KEY).then((val) => {
@@ -19,6 +21,9 @@ export const useVisualSettings = () => {
     storage.getItem<boolean>(PRICE_HEATMAP_KEY).then((val) => {
       setIsPriceHeatmapEnabled(val === true);
     });
+    storage.getItem<boolean>(LOCAL_PRICE_TRACKING_KEY).then((val) => {
+      setIsLocalPriceTrackingEnabled(val !== false);
+    });
 
     const unwatchExtension = storage.watch<boolean>(EXTENSION_ENABLED_KEY, (newVal) => {
       setIsExtensionEnabled(newVal !== false);
@@ -29,11 +34,15 @@ export const useVisualSettings = () => {
     const unwatchPriceHeatmap = storage.watch<boolean>(PRICE_HEATMAP_KEY, (newVal) => {
       setIsPriceHeatmapEnabled(newVal === true);
     });
+    const unwatchLocalPriceTracking = storage.watch<boolean>(LOCAL_PRICE_TRACKING_KEY, (newVal) => {
+      setIsLocalPriceTrackingEnabled(newVal !== false);
+    });
 
     return () => {
       unwatchExtension();
       unwatchParamGuvende();
       unwatchPriceHeatmap();
+      unwatchLocalPriceTracking();
     };
   }, []);
 
@@ -55,12 +64,20 @@ export const useVisualSettings = () => {
     await storage.setItem(PRICE_HEATMAP_KEY, next);
   };
 
+  const toggleLocalPriceTracking = async () => {
+    const next = !isLocalPriceTrackingEnabled;
+    setIsLocalPriceTrackingEnabled(next);
+    await storage.setItem(LOCAL_PRICE_TRACKING_KEY, next);
+  };
+
   return {
     isExtensionEnabled,
     isCompactParamGuvendeEnabled,
     isPriceHeatmapEnabled,
+    isLocalPriceTrackingEnabled,
     toggleExtension,
     toggleCompactParamGuvende,
     togglePriceHeatmap,
+    toggleLocalPriceTracking,
   };
 };

@@ -37,6 +37,7 @@ export const BACKUP_SETTING_KEYS = [
   'local:isUnvisitedOpenerButtonEnabled',
   'local:isNotesEnabled',
   'local:isPriceHistoryEnabled',
+  'local:isLocalPriceTrackingEnabled',
   'local:isHideEliminatedEnabled',
   'local:isHideVisitedEnabled',
   'local:isHideRefurbishedEnabled',

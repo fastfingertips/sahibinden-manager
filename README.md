@@ -45,6 +45,7 @@
 - **İlan Not Defteri:** İlan detay sayfalarında kişisel not ekleme/düzenleme, arama listesinde not rozeti görme ve panelden tüm notları yönetme.
 - **İlan Eleme:** Arama listesi satırında veya ilan detayında ilan eleme, eleme nedeni ekleme, listede üzeri çizili/soluk gösterme ve arama ile elenen ilanları yönetme.
 - **Fiyat Geçmişi Analizi:** Favori ilan fiyat tarihçesi sayfasında oransal değişim yüzdeleri ve özet istatistik gösterimi.
+- **Yerel Fiyat Değişimi Takibi:** Gezindiğiniz ilanların fiyatlarını yalnızca tarayıcıda (`chrome.storage.local`, en fazla `4.000` kayıt sınırı ile) saklayarak düşüş/artış yüzdelerini ve sık fiyat değişimlerini rozetle gösterme.
 
 ### Filtreleme & Hariç Tutma
 

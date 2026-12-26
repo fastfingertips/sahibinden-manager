@@ -21,6 +21,7 @@ export const DEFAULT_SETTINGS: Record<BackupSettingKey, boolean | number | strin
   'local:isUnvisitedOpenerButtonEnabled': true,
   'local:isNotesEnabled': true,
   'local:isPriceHistoryEnabled': true,
+  'local:isLocalPriceTrackingEnabled': true,
   'local:isHideEliminatedEnabled': false,
   'local:isHideVisitedEnabled': false,
   'local:isHideRefurbishedEnabled': false,
