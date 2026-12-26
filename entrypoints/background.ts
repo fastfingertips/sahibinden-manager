@@ -20,30 +20,104 @@ interface SidePanelBgApi {
   };
 }
 
-const syncActionBadge = (enabled: boolean | null | undefined) => {
-  const actionApi = (
-    browser as unknown as {
-      action?: {
-        setBadgeText: (details: { text: string }) => Promise<void>;
-        setBadgeBackgroundColor: (details: { color: string }) => Promise<void>;
-      };
-    }
-  ).action;
+interface ActionIconApi {
+  setIcon?: (details: { path: Record<number, string> }) => Promise<void>;
+  setTitle?: (details: { title: string }) => Promise<void>;
+  setBadgeText?: (details: { text: string }) => Promise<void>;
+  setBadgeBackgroundColor?: (details: { color: string }) => Promise<void>;
+}
+
+const ACTIVE_ICONS: Record<number, string> = {
+  16: 'icon/16.png',
+  32: 'icon/32.png',
+  48: 'icon/48.png',
+  96: 'icon/96.png',
+  128: 'icon/128.png',
+};
+
+const INACTIVE_ICONS: Record<number, string> = {
+  16: 'icon/16-inactive.png',
+  32: 'icon/32-inactive.png',
+  48: 'icon/48-inactive.png',
+  96: 'icon/96-inactive.png',
+  128: 'icon/128-inactive.png',
+};
+
+const isSahibindenPageUrl = (url?: string): boolean =>
+  Boolean(url && /^https:\/\/([^/]+\.)?sahibinden\.com(\/|$)/i.test(url));
+
+const getActionApi = (): ActionIconApi | undefined => {
+  const b = browser as unknown as {
+    action?: ActionIconApi;
+    browserAction?: ActionIconApi;
+  };
+  return b.action ?? b.browserAction;
+};
+
+const isCurrentTabSahibinden = async (): Promise<boolean> => {
+  try {
+    const [activeTab] = await browser.tabs.query({ active: true, currentWindow: true });
+    return isSahibindenPageUrl(activeTab?.url);
+  } catch {
+    return false;
+  }
+};
+
+let currentEnabledState = true;
+
+const syncActionAppearance = async (enabledOverride?: boolean | null) => {
+  if (typeof enabledOverride === 'boolean') {
+    currentEnabledState = enabledOverride;
+  } else if (enabledOverride === null) {
+    currentEnabledState = true;
+  }
+
+  const actionApi = getActionApi();
   if (!actionApi) return;
 
-  if (enabled === false) {
-    void actionApi.setBadgeBackgroundColor({ color: '#dc2626' });
-    void actionApi.setBadgeText({ text: 'OFF' });
+  const isSahibindenActive = await isCurrentTabSahibinden();
+
+  const isActive = currentEnabledState && isSahibindenActive;
+  void actionApi.setIcon?.({ path: isActive ? ACTIVE_ICONS : INACTIVE_ICONS });
+
+  if (!currentEnabledState) {
+    void actionApi.setTitle?.({ title: 'Sahibinden Manager (Devre Dışı)' });
+    void actionApi.setBadgeBackgroundColor?.({ color: '#dc2626' });
+    void actionApi.setBadgeText?.({ text: 'OFF' });
+  } else if (!isSahibindenActive) {
+    void actionApi.setTitle?.({ title: 'Sahibinden Manager (Kapsam Dışı)' });
+    void actionApi.setBadgeText?.({ text: '' });
   } else {
-    void actionApi.setBadgeText({ text: '' });
+    void actionApi.setTitle?.({ title: 'Sahibinden Manager (Aktif)' });
+    void actionApi.setBadgeText?.({ text: '' });
   }
 };
 
 export default defineBackground(() => {
   console.log('Sahibinden Manager Background: Aktif');
 
-  void storage.getItem<boolean>('local:isExtensionEnabled').then(syncActionBadge);
-  storage.watch<boolean>('local:isExtensionEnabled', syncActionBadge);
+  void storage.getItem<boolean>('local:isExtensionEnabled').then((val) => {
+    void syncActionAppearance(val !== false);
+  });
+  storage.watch<boolean>('local:isExtensionEnabled', (newVal) => {
+    void syncActionAppearance(newVal !== false);
+  });
+
+  browser.tabs?.onActivated.addListener(() => {
+    void syncActionAppearance();
+  });
+
+  browser.tabs?.onUpdated.addListener((_tabId, changeInfo, tab) => {
+    if (tab.active && (changeInfo.url !== undefined || changeInfo.status === 'complete')) {
+      void syncActionAppearance();
+    }
+  });
+
+  browser.windows?.onFocusChanged.addListener((windowId) => {
+    if (windowId !== browser.windows.WINDOW_ID_NONE) {
+      void syncActionAppearance();
+    }
+  });
 
   browser.runtime.onInstalled.addListener(() => {
     browser.contextMenus?.removeAll?.().catch(() => undefined);
