@@ -13,6 +13,7 @@ import { Footer } from './components/Footer';
 
 function App() {
   const [activeTab, setActiveTab] = useState<TabType>('settings');
+  const [isScopeWarningDismissed, setIsScopeWarningDismissed] = useState(false);
   const {
     isFullGridEnabled,
     compactViewMode,
@@ -90,7 +91,7 @@ function App() {
   } = useVisualSettings();
 
   return (
-    <div className="w-[460px] h-[580px] flex flex-col overflow-hidden bg-[#f8f8f8] text-[#222] dark:bg-[#0f172a] dark:text-[#e2e8f0] font-sans">
+    <div className="relative w-[460px] h-[580px] flex flex-col overflow-hidden bg-[#f8f8f8] text-[#222] dark:bg-[#0f172a] dark:text-[#e2e8f0] font-sans">
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -101,21 +102,69 @@ function App() {
         historyCount={viewedCount}
       />
 
-      {(!isExtensionEnabled || isSahibinden === false) && (
-        <div className="flex-shrink-0 px-3 pt-2.5 space-y-2">
-          {!isExtensionEnabled && (
-            <div className="px-2.5 py-2 bg-[#fef2f2] border border-[#fecaca] rounded-sm text-[11.5px] text-[#991b1b] dark:bg-[#450a0a]/40 dark:border-[#991b1b] dark:text-[#fca5a5] leading-snug">
-              <span className="font-bold">Eklenti Devre Dışı:</span> Sahibinden.com sayfalarında
-              özellikler şu an çalıştırılmıyor. Yeniden açmak için üstteki anahtarı kullanın.
-            </div>
-          )}
+      {!isExtensionEnabled && (
+        <div className="flex-shrink-0 px-3 pt-2.5">
+          <div className="px-2.5 py-2 bg-[#fef2f2] border border-[#fecaca] rounded-sm text-[11.5px] text-[#991b1b] dark:bg-[#450a0a]/40 dark:border-[#991b1b] dark:text-[#fca5a5] leading-snug">
+            <span className="font-bold">Eklenti Devre Dışı:</span> Sahibinden.com sayfalarında
+            özellikler şu an çalıştırılmıyor. Yeniden açmak için üstteki anahtarı kullanın.
+          </div>
+        </div>
+      )}
 
-          {isSahibinden === false && (
-            <div className="px-2.5 py-2 bg-[#f4f7fa] border border-[#ccd8e5] rounded-sm text-[11.5px] text-[#335577] dark:bg-[#1e293b] dark:border-[#334155] dark:text-[#93c5fd] leading-snug">
-              <span className="font-bold">Kapsam Dışı:</span> Bu eklenti yalnızca sahibinden.com
-              alan adı üzerinde etkindir.
+      {isSahibinden === false && !isScopeWarningDismissed && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="sm-scope-warning-title"
+          className="absolute inset-0 z-20 flex items-center justify-center p-6 bg-[#f8f8f8]/95 dark:bg-[#0f172a]/95 backdrop-blur-[2px]"
+        >
+          <div className="w-full max-w-[340px] p-5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-md text-center space-y-3">
+            <div className="mx-auto w-10 h-10 rounded-full bg-[#f0f4f8] text-[#417abb] dark:bg-[#1e3a5f]/60 dark:text-[#60a5fa] flex items-center justify-center">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
             </div>
-          )}
+            <div className="space-y-1">
+              <h2
+                id="sm-scope-warning-title"
+                className="text-[14px] font-bold text-[#222] dark:text-[#f1f5f9]"
+              >
+                Kapsam Dışı Sayfa
+              </h2>
+              <p className="text-[12px] text-[#555] dark:text-[#cbd5e1] leading-relaxed">
+                Bu eklenti yalnızca <strong>sahibinden.com</strong> alan adı üzerinde etkindir.
+                Diğer sitelerde eklenti özellikleri çalıştırılmaz.
+              </p>
+            </div>
+            <div className="pt-1 flex items-center justify-center gap-2">
+              <a
+                href="https://www.sahibinden.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-xs bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#334155] dark:bg-[#334155] dark:hover:bg-[#475569] dark:text-[#e2e8f0] text-[12px] font-semibold transition-colors"
+              >
+                Sahibinden.com&apos;a Git
+              </a>
+              <button
+                type="button"
+                onClick={() => setIsScopeWarningDismissed(true)}
+                className="px-4 py-1.5 rounded-xs bg-[#417abb] hover:bg-[#366196] text-white text-[12px] font-semibold transition-colors cursor-pointer"
+              >
+                Tamam
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
