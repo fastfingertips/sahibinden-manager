@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 export const RecommendedTag = ({ text }: { text: string }) => (
-  <span className="inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 leading-none rounded-xs bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] dark:bg-[#064e3b]/40 dark:text-[#6ee7b7] dark:border-[#047857]/60 whitespace-nowrap shrink-0">
+  <span className="inline-flex items-center text-[10px] font-medium px-1.5 py-[2px] leading-none rounded-xs bg-[#f1f5f9] text-[#64748b] dark:bg-[#334155]/60 dark:text-[#94a3b8] whitespace-nowrap shrink-0">
     {text}
   </span>
 );

@@ -81,10 +81,12 @@ function App() {
     isCompactParamGuvendeEnabled,
     isPriceHeatmapEnabled,
     isLocalPriceTrackingEnabled,
+    localPriceHistoryCount,
     toggleExtension,
     toggleCompactParamGuvende,
     togglePriceHeatmap,
     toggleLocalPriceTracking,
+    clearLocalPriceHistory,
   } = useVisualSettings();
 
   return (
@@ -155,6 +157,8 @@ function App() {
             onTogglePriceHistory={togglePriceHistory}
             isLocalPriceTrackingEnabled={isLocalPriceTrackingEnabled}
             onToggleLocalPriceTracking={toggleLocalPriceTracking}
+            localPriceHistoryCount={localPriceHistoryCount}
+            onClearLocalPriceHistory={clearLocalPriceHistory}
             isHideEliminatedEnabled={isHideEliminatedEnabled}
             onToggleHideEliminated={toggleHideEliminated}
             isHideVisitedEnabled={isHideVisitedEnabled}

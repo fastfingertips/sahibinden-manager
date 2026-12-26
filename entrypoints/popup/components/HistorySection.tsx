@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { HistoryItem } from '../hooks/useStats';
 import { formatDate, formatTimeAgo } from '@/utils/date';
 import { ConfirmButton } from './ConfirmButton';
@@ -15,9 +16,17 @@ export const HistorySection = ({
   onRemoveItem,
   fullHeight = false,
 }: HistorySectionProps) => {
+  const [searchQuery, setSearchQuery] = useState('');
+
   const handleOpenLink = (url: string) => {
     browser.tabs.create({ url });
   };
+
+  const filtered = history.filter((item) => {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase().trim();
+    return item.title.toLowerCase().includes(q) || item.id.includes(q);
+  });
 
   return (
     <section className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs min-h-full flex flex-col">
@@ -28,6 +37,18 @@ export const HistorySection = ({
         {history.length > 0 && <ConfirmButton label="Tümünü Temizle" onConfirm={onClearHistory} />}
       </div>
 
+      {history.length > 3 && (
+        <div className="mb-2.5">
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Geçmişte ara (başlık veya ilan no)..."
+            className="w-full px-2.5 py-1.5 text-[12px] bg-[#fdfdfd] border border-[#d1d5db] dark:bg-[#0f172a] dark:border-[#475569] dark:text-[#f1f5f9] rounded-xs outline-none focus:border-[#417abb]"
+          />
+        </div>
+      )}
+
       {history.length === 0 ? (
         <div className="flex-1 flex items-center justify-center py-6 text-center text-[12px] text-[#777] dark:text-[#94a3b8] leading-relaxed">
           <div>
@@ -36,11 +57,15 @@ export const HistorySection = ({
             Ziyaret ettiğiniz ilanlar otomatik olarak burada listelenecektir.
           </div>
         </div>
+      ) : filtered.length === 0 ? (
+        <div className="flex-1 flex items-center justify-center py-4 text-center text-[12px] text-[#777] dark:text-[#94a3b8]">
+          Aramanızla eşleşen ziyaret kaydı bulunamadı.
+        </div>
       ) : (
         <div
           className={`${fullHeight ? 'max-h-[68vh] overflow-y-auto pr-1 ' : ''}space-y-2.5 divide-y divide-[#f4f4f4] dark:divide-[#334155]`}
         >
-          {history.map((item) => {
+          {filtered.map((item) => {
             const firstAgo = formatTimeAgo(item.firstVisitedAt);
             const lastAgo = formatTimeAgo(item.lastVisitedAt);
             const showBothTimes =

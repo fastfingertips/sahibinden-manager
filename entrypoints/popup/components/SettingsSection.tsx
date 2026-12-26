@@ -41,6 +41,8 @@ interface SettingsSectionProps {
   onTogglePriceHistory: () => void;
   isLocalPriceTrackingEnabled?: boolean;
   onToggleLocalPriceTracking?: () => void;
+  localPriceHistoryCount?: number;
+  onClearLocalPriceHistory?: () => void;
   isHideEliminatedEnabled?: boolean;
   onToggleHideEliminated?: () => void;
   isHideVisitedEnabled?: boolean;
@@ -100,6 +102,8 @@ export const SettingsSection = ({
   onTogglePriceHistory,
   isLocalPriceTrackingEnabled = true,
   onToggleLocalPriceTracking,
+  localPriceHistoryCount = 0,
+  onClearLocalPriceHistory,
   isHideEliminatedEnabled = false,
   onToggleHideEliminated,
   isHideVisitedEnabled = false,
@@ -307,7 +311,19 @@ export const SettingsSection = ({
               onChange={onToggleLocalPriceTracking}
               recommended="on"
               borderTop
-            />
+            >
+              <div className="mt-1.5 flex items-center justify-between text-[11px] bg-[#f8fafc] dark:bg-[#0f172a]/50 px-2.5 py-1.5 rounded-xs border border-[#eee] dark:border-[#334155]">
+                <span className="text-[#555] dark:text-[#cbd5e1]">
+                  Takip Edilen Fiyat:{' '}
+                  <strong className="text-[#222] dark:text-[#f1f5f9]">
+                    {localPriceHistoryCount}
+                  </strong>
+                </span>
+                {localPriceHistoryCount > 0 && onClearLocalPriceHistory && (
+                  <ConfirmButton label="Temizle" onConfirm={onClearLocalPriceHistory} />
+                )}
+              </div>
+            </SettingItem>
           )}
 
           <SettingItem

@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
+import type { LocalPriceStore } from '@/utils/localPriceHistory';
 
 const EXTENSION_ENABLED_KEY = 'local:isExtensionEnabled';
 const COMPACT_PARAM_GUVENDE_KEY = 'local:isCompactParamGuvendeEnabled';
 const PRICE_HEATMAP_KEY = 'local:isPriceHeatmapEnabled';
 const LOCAL_PRICE_TRACKING_KEY = 'local:isLocalPriceTrackingEnabled';
+const LOCAL_PRICE_HISTORY_KEY = 'local:price-history';
 
 export const useVisualSettings = () => {
   const [isExtensionEnabled, setIsExtensionEnabled] = useState(true);
   const [isCompactParamGuvendeEnabled, setIsCompactParamGuvendeEnabled] = useState(true);
   const [isPriceHeatmapEnabled, setIsPriceHeatmapEnabled] = useState(false);
   const [isLocalPriceTrackingEnabled, setIsLocalPriceTrackingEnabled] = useState(true);
+  const [localPriceHistoryCount, setLocalPriceHistoryCount] = useState(0);
 
   useEffect(() => {
     storage.getItem<boolean>(EXTENSION_ENABLED_KEY).then((val) => {
@@ -24,6 +27,9 @@ export const useVisualSettings = () => {
     storage.getItem<boolean>(LOCAL_PRICE_TRACKING_KEY).then((val) => {
       setIsLocalPriceTrackingEnabled(val !== false);
     });
+    storage.getItem<LocalPriceStore>(LOCAL_PRICE_HISTORY_KEY).then((store) => {
+      setLocalPriceHistoryCount(store ? Object.keys(store).length : 0);
+    });
 
     const unwatchExtension = storage.watch<boolean>(EXTENSION_ENABLED_KEY, (newVal) => {
       setIsExtensionEnabled(newVal !== false);
@@ -37,12 +43,19 @@ export const useVisualSettings = () => {
     const unwatchLocalPriceTracking = storage.watch<boolean>(LOCAL_PRICE_TRACKING_KEY, (newVal) => {
       setIsLocalPriceTrackingEnabled(newVal !== false);
     });
+    const unwatchPriceHistory = storage.watch<LocalPriceStore>(
+      LOCAL_PRICE_HISTORY_KEY,
+      (newStore) => {
+        setLocalPriceHistoryCount(newStore ? Object.keys(newStore).length : 0);
+      },
+    );
 
     return () => {
       unwatchExtension();
       unwatchParamGuvende();
       unwatchPriceHeatmap();
       unwatchLocalPriceTracking();
+      unwatchPriceHistory();
     };
   }, []);
 
@@ -70,14 +83,21 @@ export const useVisualSettings = () => {
     await storage.setItem(LOCAL_PRICE_TRACKING_KEY, next);
   };
 
+  const clearLocalPriceHistory = async () => {
+    setLocalPriceHistoryCount(0);
+    await storage.removeItem(LOCAL_PRICE_HISTORY_KEY);
+  };
+
   return {
     isExtensionEnabled,
     isCompactParamGuvendeEnabled,
     isPriceHeatmapEnabled,
     isLocalPriceTrackingEnabled,
+    localPriceHistoryCount,
     toggleExtension,
     toggleCompactParamGuvende,
     togglePriceHeatmap,
     toggleLocalPriceTracking,
+    clearLocalPriceHistory,
   };
 };

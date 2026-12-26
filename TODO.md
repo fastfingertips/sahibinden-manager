@@ -51,7 +51,7 @@ Bu belge **Sahibinden Manager** eklentisinin tamamlanan özelliklerini ve planla
 
 ### Fiyat ve Pazar Analizi
 
-- [ ] **Yerel Fiyat Değişim Hafızası (Zero-Network):** Ziyaret edilen ilanların fiyatını yerel bellekte tutarak sonraki ziyaretlerde fiyat artış/düşüş farkını gösterme.
+- [x] **Yerel Fiyat Değişim Hafızası (Zero-Network):** Ziyaret edilen ilanların fiyatını yerel bellekte tutarak sonraki ziyaretlerde fiyat artış/düşüş farkını gösterme.
 - [ ] **Çoklu Sayfa Medyan / Ortalama Fiyat ve `TL/m²` Özeti:** Sayfalar arası gezinmede kümülatif fiyat istatistikleri ve emlak ilanlarında `TL/m²` birim fiyatı hesaplama.
 - [ ] **Döviz Karşılığı Gösterimi (Opsiyonel):** İlan fiyatının yanında USD/EUR karşılığını varsayılan kapalı, isteğe bağlı bir ayar olarak sunma.
 
