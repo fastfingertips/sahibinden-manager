@@ -1,3 +1,4 @@
+import { AnalysisSettingsGroup } from './AnalysisSettingsGroup';
 import { AppearanceSettingsGroup } from './AppearanceSettingsGroup';
 import { ConfirmButton } from './ConfirmButton';
 import { DataSyncSection } from './DataSyncSection';
@@ -377,6 +378,8 @@ export const SettingsSection = ({
       />
 
       {/* Grup 4: Veri Yedekleme ve Birleştirme */}
+      <AnalysisSettingsGroup />
+
       <DataSyncSection compact />
 
       {/* Grup 5: Ayarları Sıfırla */}

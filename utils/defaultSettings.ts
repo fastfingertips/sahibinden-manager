@@ -34,6 +34,7 @@ export const DEFAULT_SETTINGS: Record<BackupSettingKey, boolean | number | strin
   'local:isPriceHeatmapEnabled': false,
   'local:isMarketStatsEnabled': true,
   'local:isRealEstateCalcEnabled': true,
+  'local:isConsistencyCheckEnabled': true,
 };
 
 export const resetSettingsToDefaults = async (): Promise<void> => {

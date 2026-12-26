@@ -6,6 +6,7 @@ const COMPACT_PARAM_GUVENDE_KEY = 'local:isCompactParamGuvendeEnabled';
 const PRICE_HEATMAP_KEY = 'local:isPriceHeatmapEnabled';
 const MARKET_STATS_KEY = 'local:isMarketStatsEnabled';
 const REAL_ESTATE_CALC_KEY = 'local:isRealEstateCalcEnabled';
+const CONSISTENCY_CHECK_KEY = 'local:isConsistencyCheckEnabled';
 const LOCAL_PRICE_TRACKING_KEY = 'local:isLocalPriceTrackingEnabled';
 const LOCAL_PRICE_HISTORY_KEY = 'local:price-history';
 
@@ -15,6 +16,7 @@ export const useVisualSettings = () => {
   const [isPriceHeatmapEnabled, setIsPriceHeatmapEnabled] = useState(false);
   const [isMarketStatsEnabled, setIsMarketStatsEnabled] = useState(true);
   const [isRealEstateCalcEnabled, setIsRealEstateCalcEnabled] = useState(true);
+  const [isConsistencyCheckEnabled, setIsConsistencyCheckEnabled] = useState(true);
   const [isLocalPriceTrackingEnabled, setIsLocalPriceTrackingEnabled] = useState(true);
   const [localPriceHistoryCount, setLocalPriceHistoryCount] = useState(0);
 
@@ -33,6 +35,9 @@ export const useVisualSettings = () => {
     });
     storage.getItem<boolean>(REAL_ESTATE_CALC_KEY).then((val) => {
       setIsRealEstateCalcEnabled(val !== false);
+    });
+    storage.getItem<boolean>(CONSISTENCY_CHECK_KEY).then((val) => {
+      setIsConsistencyCheckEnabled(val !== false);
     });
     storage.getItem<boolean>(LOCAL_PRICE_TRACKING_KEY).then((val) => {
       setIsLocalPriceTrackingEnabled(val !== false);
@@ -56,6 +61,9 @@ export const useVisualSettings = () => {
     const unwatchRealEstateCalc = storage.watch<boolean>(REAL_ESTATE_CALC_KEY, (newVal) => {
       setIsRealEstateCalcEnabled(newVal !== false);
     });
+    const unwatchConsistencyCheck = storage.watch<boolean>(CONSISTENCY_CHECK_KEY, (newVal) => {
+      setIsConsistencyCheckEnabled(newVal !== false);
+    });
     const unwatchLocalPriceTracking = storage.watch<boolean>(LOCAL_PRICE_TRACKING_KEY, (newVal) => {
       setIsLocalPriceTrackingEnabled(newVal !== false);
     });
@@ -72,6 +80,7 @@ export const useVisualSettings = () => {
       unwatchPriceHeatmap();
       unwatchMarketStats();
       unwatchRealEstateCalc();
+      unwatchConsistencyCheck();
       unwatchLocalPriceTracking();
       unwatchPriceHistory();
     };
@@ -107,6 +116,12 @@ export const useVisualSettings = () => {
     await storage.setItem(REAL_ESTATE_CALC_KEY, next);
   };
 
+  const toggleConsistencyCheck = async () => {
+    const next = !isConsistencyCheckEnabled;
+    setIsConsistencyCheckEnabled(next);
+    await storage.setItem(CONSISTENCY_CHECK_KEY, next);
+  };
+
   const toggleLocalPriceTracking = async () => {
     const next = !isLocalPriceTrackingEnabled;
     setIsLocalPriceTrackingEnabled(next);
@@ -124,6 +139,7 @@ export const useVisualSettings = () => {
     isPriceHeatmapEnabled,
     isMarketStatsEnabled,
     isRealEstateCalcEnabled,
+    isConsistencyCheckEnabled,
     isLocalPriceTrackingEnabled,
     localPriceHistoryCount,
     toggleExtension,
@@ -131,6 +147,7 @@ export const useVisualSettings = () => {
     togglePriceHeatmap,
     toggleMarketStats,
     toggleRealEstateCalc,
+    toggleConsistencyCheck,
     toggleLocalPriceTracking,
     clearLocalPriceHistory,
   };
