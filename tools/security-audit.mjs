@@ -12,7 +12,10 @@ import { join, relative } from 'node:path';
 
 const ROOT = process.cwd();
 const SCAN_DIRS = ['entrypoints', 'utils'];
-const ALLOWED_FETCH_FILES = new Set(['entrypoints/content/loadAllPages.ts']);
+const ALLOWED_FETCH_FILES = new Set([
+  'entrypoints/content/loadAllPages.ts',
+  'utils/releaseCheck.ts',
+]);
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir)) {
