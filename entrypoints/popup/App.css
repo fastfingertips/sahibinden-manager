@@ -123,6 +123,10 @@ body {
   animation: smFadeSlideIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.sm-popup-scroll {
+  scrollbar-gutter: stable;
+}
+
 .sm-sub-reveal {
   animation: smFadeSlideIn 0.15s ease-out;
 }
