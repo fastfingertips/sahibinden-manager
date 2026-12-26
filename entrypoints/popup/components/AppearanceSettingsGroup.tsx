@@ -11,6 +11,8 @@ interface AppearanceSettingsGroupProps {
   onToggleCompactParamGuvende?: () => void;
   isPriceHeatmapEnabled: boolean;
   onTogglePriceHeatmap?: () => void;
+  isMarketStatsEnabled?: boolean;
+  onToggleMarketStats?: () => void;
 }
 
 export const AppearanceSettingsGroup = ({
@@ -24,6 +26,8 @@ export const AppearanceSettingsGroup = ({
   onToggleCompactParamGuvende,
   isPriceHeatmapEnabled,
   onTogglePriceHeatmap,
+  isMarketStatsEnabled = true,
+  onToggleMarketStats,
 }: AppearanceSettingsGroupProps) => (
   <div className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs">
     <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider mb-2.5">
@@ -131,6 +135,17 @@ export const AppearanceSettingsGroup = ({
           checked={isPriceHeatmapEnabled}
           onChange={onTogglePriceHeatmap}
           recommended="off"
+          borderTop
+        />
+      )}
+
+      {onToggleMarketStats && (
+        <SettingItem
+          label="Piyasa Özeti Şeridi"
+          description="Arama sonuçlarının üstünde medyan, %10–90 ortalama, kelepir eşiği ve en ucuza git butonu gösterir."
+          checked={isMarketStatsEnabled}
+          onChange={onToggleMarketStats}
+          recommended="on"
           borderTop
         />
       )}

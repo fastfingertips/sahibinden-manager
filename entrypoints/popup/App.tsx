@@ -81,11 +81,13 @@ function App() {
     isExtensionEnabled,
     isCompactParamGuvendeEnabled,
     isPriceHeatmapEnabled,
+    isMarketStatsEnabled,
     isLocalPriceTrackingEnabled,
     localPriceHistoryCount,
     toggleExtension,
     toggleCompactParamGuvende,
     togglePriceHeatmap,
+    toggleMarketStats,
     toggleLocalPriceTracking,
     clearLocalPriceHistory,
   } = useVisualSettings();
@@ -182,6 +184,8 @@ function App() {
             onToggleCompactParamGuvende={toggleCompactParamGuvende}
             isPriceHeatmapEnabled={isPriceHeatmapEnabled}
             onTogglePriceHeatmap={togglePriceHeatmap}
+            isMarketStatsEnabled={isMarketStatsEnabled}
+            onToggleMarketStats={toggleMarketStats}
             isDownloaderEnabled={isDownloaderEnabled}
             onToggleDownloader={toggleDownloader}
             isVisitedHighlightEnabled={isVisitedHighlightEnabled}

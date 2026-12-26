@@ -169,6 +169,8 @@ export default function App() {
               onToggleCompactParamGuvende={visual.toggleCompactParamGuvende}
               isPriceHeatmapEnabled={visual.isPriceHeatmapEnabled}
               onTogglePriceHeatmap={visual.togglePriceHeatmap}
+              isMarketStatsEnabled={visual.isMarketStatsEnabled}
+              onToggleMarketStats={visual.toggleMarketStats}
               isDownloaderEnabled={stats.isDownloaderEnabled}
               onToggleDownloader={stats.toggleDownloader}
               isVisitedHighlightEnabled={stats.isVisitedHighlightEnabled}

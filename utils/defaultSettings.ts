@@ -32,6 +32,7 @@ export const DEFAULT_SETTINGS: Record<BackupSettingKey, boolean | number | strin
   'local:isEliminatedHighlightEnabled': true,
   'local:isCompactParamGuvendeEnabled': true,
   'local:isPriceHeatmapEnabled': false,
+  'local:isMarketStatsEnabled': true,
 };
 
 export const resetSettingsToDefaults = async (): Promise<void> => {
