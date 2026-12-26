@@ -33,7 +33,7 @@ export const EliminatedSection = ({
   });
 
   return (
-    <section className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs">
+    <section className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs min-h-full flex flex-col">
       <div className="flex items-center justify-between border-b border-[#eee] dark:border-[#334155] pb-2 mb-2.5">
         <h2 className="text-[11px] font-bold text-[#b91c1c] dark:text-[#f87171] uppercase tracking-wider flex items-center gap-1.5">
           <svg
@@ -73,14 +73,16 @@ export const EliminatedSection = ({
       )}
 
       {eliminated.length === 0 ? (
-        <div className="py-6 text-center text-[12px] text-[#777] dark:text-[#94a3b8] leading-relaxed">
-          Henüz elenen bir ilan bulunmuyor.
-          <br />
-          İlan detay sayfalarındaki &quot;İlanı Ele&quot; seçeneğiyle elediğiniz ilanlar burada
-          listelenir.
+        <div className="flex-1 flex items-center justify-center py-6 text-center text-[12px] text-[#777] dark:text-[#94a3b8] leading-relaxed">
+          <div>
+            Henüz elenen bir ilan bulunmuyor.
+            <br />
+            İlan detay sayfalarındaki &quot;İlanı Ele&quot; seçeneğiyle elediğiniz ilanlar burada
+            listelenir.
+          </div>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="py-4 text-center text-[12px] text-[#777] dark:text-[#94a3b8]">
+        <div className="flex-1 flex items-center justify-center py-4 text-center text-[12px] text-[#777] dark:text-[#94a3b8]">
           Aramanızla eşleşen elenmiş ilan bulunamadı.
         </div>
       ) : (

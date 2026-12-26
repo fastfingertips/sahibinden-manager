@@ -1,5 +1,5 @@
 export const AboutSection = () => (
-  <section className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs text-[12px]">
+  <section className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs text-[12px] min-h-full flex flex-col">
     <div className="grid grid-cols-1 min-[340px]:grid-cols-2 gap-4 mb-3">
       {/* Sol Sütun: Geliştirici ve Bağlantılar */}
       <div className="space-y-2.5">
@@ -47,7 +47,7 @@ export const AboutSection = () => (
     </div>
 
     {/* Yasal Uyarı */}
-    <div className="pt-2.5 border-t border-[#eee] dark:border-[#334155]">
+    <div className="mt-auto pt-2.5 border-t border-[#eee] dark:border-[#334155]">
       <p className="text-[11px] text-[#777] dark:text-[#94a3b8] leading-snug">
         <strong>Yasal Uyarı:</strong> Bu proje bağımsız ve açık kaynaklı bir yazılımdır.
         Sahibinden.com ile resmi veya kurumsal bir bağlantısı bulunmamaktadır.

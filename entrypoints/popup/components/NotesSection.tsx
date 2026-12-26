@@ -20,7 +20,7 @@ export const NotesSection = ({
   };
 
   return (
-    <section className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs">
+    <section className="p-3.5 rounded-sm bg-white border border-[#dbdbdb] dark:bg-[#1e293b] dark:border-[#334155] shadow-xs min-h-full flex flex-col">
       <div className="flex items-center justify-between border-b border-[#eee] dark:border-[#334155] pb-2 mb-2.5">
         <h2 className="text-[11px] font-bold text-[#666] dark:text-[#94a3b8] uppercase tracking-wider">
           İlan Notları ({notes.length})
@@ -29,11 +29,13 @@ export const NotesSection = ({
       </div>
 
       {notes.length === 0 ? (
-        <div className="py-6 text-center text-[12px] text-[#777] dark:text-[#94a3b8] leading-relaxed">
-          Henüz ilana özel bir not almadınız.
-          <br />
-          İlan detay sayfalarındaki &quot;Not Al&quot; butonuyla eklediğiniz notlar burada
-          listelenir.
+        <div className="flex-1 flex items-center justify-center py-6 text-center text-[12px] text-[#777] dark:text-[#94a3b8] leading-relaxed">
+          <div>
+            Henüz ilana özel bir not almadınız.
+            <br />
+            İlan detay sayfalarındaki &quot;Not Al&quot; butonuyla eklediğiniz notlar burada
+            listelenir.
+          </div>
         </div>
       ) : (
         <div
