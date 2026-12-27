@@ -7,16 +7,18 @@ import { NotesSection } from '../popup/components/NotesSection';
 import { EliminatedSection } from '../popup/components/EliminatedSection';
 import { HistorySection } from '../popup/components/HistorySection';
 import { DataSyncSection } from '../popup/components/DataSyncSection';
+import { ComparisonSection } from '../popup/components/ComparisonSection';
 import { AboutSection } from '../popup/components/AboutSection';
 import { Footer } from '../popup/components/Footer';
 
-type OptionsTabType = TabType | 'backup';
+type OptionsTabType = TabType | 'compare' | 'backup';
 
 const NAV_ITEMS: Array<{ id: OptionsTabType; label: string }> = [
   { id: 'settings', label: 'Ayarlar' },
   { id: 'notes', label: 'İlan Notları' },
   { id: 'eliminated', label: 'Elenen İlanlar' },
   { id: 'history', label: 'Ziyaret Geçmişi' },
+  { id: 'compare', label: 'Karşılaştırma' },
   { id: 'backup', label: 'Yedekleme & Birleştirme' },
   { id: 'about', label: 'Hakkında' },
 ];
@@ -30,6 +32,7 @@ export default function App() {
     if (id === 'notes') return stats.notesCount;
     if (id === 'eliminated') return stats.eliminatedCount;
     if (id === 'history') return stats.viewedCount;
+    if (id === 'compare') return visual.compareItems.length;
     return undefined;
   };
 
@@ -250,6 +253,14 @@ export default function App() {
               onClearHistory={stats.clearHistory}
               onRemoveItem={stats.removeHistoryItem}
               fullHeight
+            />
+          )}
+
+          {activeTab === 'compare' && (
+            <ComparisonSection
+              items={visual.compareItems}
+              onRemoveItem={(id) => void visual.removeCompareItem(id)}
+              onClearAll={() => void visual.clearCompareItems()}
             />
           )}
 
