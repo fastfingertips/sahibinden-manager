@@ -78,7 +78,7 @@
 - **Popup, Yan Panel ve Tam Sayfa Web Paneli:** Sabit boyutlu popup penceresi, Chrome Yan Paneli (`Alt+Shift+S`), tarayıcı sekmesinde açılan tam sayfa yönetim paneli (`Tam Sayfa`), sistem temasına (`Açık`/`Koyu`) otomatik uyum ve GitHub Releases üzerinden önbellekli sürüm kontrolü.
 - **Adres Çubuğu ve Sağ Tık Kısayolları:** Tarayıcı adres çubuğuna `sm <sorgu>` yazarak kayıtlı notlar, elenenler ve ziyaret geçmişi içinde arama yapma; Sahibinden ilan bağlantılarına sağ tıklayarak paneli açma, ilanı eleme veya seçili ilan numarasını yeni sekmede açma.
 - **Yedekleme ve Tarayıcılar Arası Birleştirme:** Ziyaret geçmişi, notlar, elenen ilanlar, yorumlar, hariç tutulan kelime/kategoriler, gizli sütunlar, sayaçlar ve ayarları `.json` olarak dışa aktarma; birden fazla yedek dosyasını birleştirme veya üzerine yazma ve yerel depolama (`chrome.storage.local`) kullanım miktarını izleme.
-- **Kritik İşlemlerde Onay:** Geçmiş temizleme, sayaç sıfırlama ve üzerine yazma işlemlerinde onay adımı.
+- **Kritik İşlemlerde Onay & Varsayılana Dön:** Geçmiş temizleme, sayaç sıfırlama ve üzerine yazma işlemlerinde onay adımı; tek tıkla ayarları varsayılana döndürme (`Varsayılana Dön`) ve `Notlar` / `Elenenler` / `Geçmiş` sekmelerinde arama.
 
 ---
 
