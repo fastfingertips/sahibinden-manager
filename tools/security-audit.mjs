@@ -16,6 +16,7 @@ const ALLOWED_FETCH_FILES = new Set([
   'entrypoints/content/loadAllPages.ts',
   'utils/releaseCheck.ts',
   'utils/currencyConverter.ts',
+  'entrypoints/content/quickPreview.ts',
 ]);
 
 function walk(dir, out = []) {

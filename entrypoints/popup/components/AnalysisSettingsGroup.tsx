@@ -16,6 +16,8 @@ export const AnalysisSettingsGroup = () => {
     toggleSellerBlacklist,
     blockedSellersCount,
     clearBlockedSellers,
+    isQuickPreviewEnabled,
+    toggleQuickPreview,
   } = useVisualSettings();
 
   return (
@@ -84,6 +86,14 @@ export const AnalysisSettingsGroup = () => {
             )}
           </div>
         </SettingItem>
+        <SettingItem
+          label="Hızlı İlan Önizleme (Önizle Butonu)"
+          description="Arama satırlarına sekme açmadan detay, teknik özellik ve tutarlılık özeti gösteren isteğe bağlı önizleme butonu ekler."
+          checked={isQuickPreviewEnabled}
+          onChange={toggleQuickPreview}
+          recommended="on"
+          borderTop
+        />
       </div>
     </div>
   );

@@ -40,6 +40,7 @@ export const DEFAULT_SETTINGS: Record<BackupSettingKey, boolean | number | strin
   'local:isCurrencyOverlayEnabled': false,
   'local:currencyOverlayTarget': 'USD',
   'local:isSellerBlacklistEnabled': true,
+  'local:isQuickPreviewEnabled': true,
 };
 
 export const resetSettingsToDefaults = async (): Promise<void> => {

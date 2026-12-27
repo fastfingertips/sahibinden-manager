@@ -46,6 +46,14 @@
 - **İlan Eleme:** Arama listesi satırında veya ilan detayında ilan eleme, eleme nedeni ekleme, listede üzeri çizili/soluk gösterme ve arama ile elenen ilanları yönetme.
 - **Fiyat Geçmişi Analizi:** Favori ilan fiyat tarihçesi sayfasında oransal değişim yüzdeleri ve özet istatistik gösterimi.
 - **Yerel Fiyat Değişimi Takibi:** Gezindiğiniz ilanların fiyatlarını yalnızca tarayıcıda (`chrome.storage.local`, en fazla `4.000` kayıt sınırı ile) saklayarak düşüş/artış yüzdelerini ve sık fiyat değişimlerini rozetle gösterme.
+- **Piyasa Özeti Şeridi:** Arama sonuçlarının üstünde min, medyan, %10–90 kırpılmış ortalama, kelepir eşiği ve en ucuz ilana kaydırma butonu gösterimi.
+- **Emlak `TL/m²` ve Kredi Hesaplayıcı:** Emlak listelerinde `TL/m²` birim fiyat rozeti, ilan detayında peşinat/vade/faiz üzerinden aylık taksit ve kira amortismanı hesabı.
+- **Başlık ↔ Açıklama Tutarsızlık Uyarısı:** Başlıkta boyasız/hatasız/tramersiz yazarken açıklama veya ekspertiz şemasında boya, değişen ya da yapısal hasar geçen ilanlarda uyarı gösterimi.
+- **Konut Aralık & Konum Filtreleri:** Bina yaşı, oda sayısı, kat sayısı ve bulunduğu kat için `Min–Max` aralık seçimi ile sol menüden `İl/İlçe` hariç tutma.
+- **Opsiyonel Döviz Karşılığı:** İsteğe bağlı açılan önbellekli kur ile TL fiyatlarının yanında `USD` veya `EUR` karşılığı gösterimi.
+- **Satıcı / Galeri Kara Listesi:** İlan detayından engellenen satıcı veya galerilerin tüm ilanlarını arama listesinde gizleme.
+- **Yan Yana İlan Karşılaştırma:** İlan detayından sabitlenen en fazla `5` ilanı tam sayfa panelde "Sadece Farkları Göster" seçeneğiyle kıyaslama.
+- **Hızlı İlan Önizleme:** Arama satırlarındaki `Önizle` butonuyla sekme açmadan ilan özeti ve teknik detayları görüntüleme.
 
 ### Filtreleme & Hariç Tutma
 

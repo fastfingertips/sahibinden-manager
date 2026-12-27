@@ -56,6 +56,7 @@ export const BACKUP_SETTING_KEYS = [
   'local:isCurrencyOverlayEnabled',
   'local:currencyOverlayTarget',
   'local:isSellerBlacklistEnabled',
+  'local:isQuickPreviewEnabled',
 ] as const;
 
 export const parseBackupJson = (rawText: string): SahibindenManagerBackup => {

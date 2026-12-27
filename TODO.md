@@ -52,14 +52,14 @@ Bu belge **Sahibinden Manager** eklentisinin tamamlanan özelliklerini ve planla
 ### Fiyat ve Pazar Analizi
 
 - [x] **Yerel Fiyat Değişim Hafızası (Zero-Network):** Ziyaret edilen ilanların fiyatını yerel bellekte tutarak sonraki ziyaretlerde fiyat artış/düşüş farkını gösterme.
-- [ ] **Çoklu Sayfa Medyan / Ortalama Fiyat ve `TL/m²` Özeti:** Sayfalar arası gezinmede kümülatif fiyat istatistikleri ve emlak ilanlarında `TL/m²` birim fiyatı hesaplama.
-- [ ] **Döviz Karşılığı Gösterimi (Opsiyonel):** İlan fiyatının yanında USD/EUR karşılığını varsayılan kapalı, isteğe bağlı bir ayar olarak sunma.
+- [x] **Çoklu Sayfa Medyan / Ortalama Fiyat ve `TL/m²` Özeti:** Arama listelerinde min, medyan, %10–90 kırpılmış ortalama, kelepir eşiği ve emlak ilanlarında `TL/m²` birim fiyatı + kredi/amortisman hesabı.
+- [x] **Döviz Karşılığı Gösterimi (Opsiyonel):** İlan fiyatının yanında USD/EUR karşılığını varsayılan kapalı, isteğe bağlı bir ayar olarak sunma.
 
 ### Filtreleme ve Önizleme
 
-- [ ] **Satıcı / Mağaza Gizleme:** Belirli satıcı veya mağazaların ilanlarını arama sonuçlarından gizleme.
+- [x] **Satıcı / Mağaza Gizleme:** Belirli satıcı veya mağazaların ilanlarını arama sonuçlarından gizleme.
 - [ ] **Fiyat / KM Eşik Filtreleri:** Belirlenen alt/üst değerlere göre ilanları vurgulama veya gizleme.
-- [ ] **Sekme Açmadan Hızlı İlan Önizleme:** Tıklamayla (rate-limit güvenli) liste içinde ilan fotoğraflarını ve teknik detayları önizleme.
+- [x] **Sekme Açmadan Hızlı İlan Önizleme:** İsteğe bağlı `Önizle` butonuyla liste içinde ilan detaylarını ve teknik özellikleri önizleme.
 
 ### Ertelenen / İsteğe Bağlı
 

@@ -9,7 +9,6 @@
   },
   "maxFileLines": {
     "entrypoints/content/ui/eliminated.ts": 521,
-    "entrypoints/popup/components/SettingsSection.tsx": 408,
     "entrypoints/popup/hooks/useStats.ts": 622
   }
 }
