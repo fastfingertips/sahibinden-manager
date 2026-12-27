@@ -35,6 +35,8 @@ export const DEFAULT_SETTINGS: Record<BackupSettingKey, boolean | number | strin
   'local:isMarketStatsEnabled': true,
   'local:isRealEstateCalcEnabled': true,
   'local:isConsistencyCheckEnabled': true,
+  'local:isHousingRangeEnabled': true,
+  'local:excluded-locations': [],
 };
 
 export const resetSettingsToDefaults = async (): Promise<void> => {
