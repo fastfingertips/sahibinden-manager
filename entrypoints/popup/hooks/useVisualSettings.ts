@@ -8,6 +8,8 @@ const MARKET_STATS_KEY = 'local:isMarketStatsEnabled';
 const REAL_ESTATE_CALC_KEY = 'local:isRealEstateCalcEnabled';
 const CONSISTENCY_CHECK_KEY = 'local:isConsistencyCheckEnabled';
 const HOUSING_RANGE_KEY = 'local:isHousingRangeEnabled';
+const CURRENCY_OVERLAY_KEY = 'local:isCurrencyOverlayEnabled';
+const CURRENCY_TARGET_KEY = 'local:currencyOverlayTarget';
 const LOCAL_PRICE_TRACKING_KEY = 'local:isLocalPriceTrackingEnabled';
 const LOCAL_PRICE_HISTORY_KEY = 'local:price-history';
 
@@ -19,6 +21,8 @@ export const useVisualSettings = () => {
   const [isRealEstateCalcEnabled, setIsRealEstateCalcEnabled] = useState(true);
   const [isConsistencyCheckEnabled, setIsConsistencyCheckEnabled] = useState(true);
   const [isHousingRangeEnabled, setIsHousingRangeEnabled] = useState(true);
+  const [isCurrencyOverlayEnabled, setIsCurrencyOverlayEnabled] = useState(false);
+  const [currencyOverlayTarget, setCurrencyOverlayTarget] = useState<'USD' | 'EUR'>('USD');
   const [isLocalPriceTrackingEnabled, setIsLocalPriceTrackingEnabled] = useState(true);
   const [localPriceHistoryCount, setLocalPriceHistoryCount] = useState(0);
 
@@ -43,6 +47,12 @@ export const useVisualSettings = () => {
     });
     storage.getItem<boolean>(HOUSING_RANGE_KEY).then((val) => {
       setIsHousingRangeEnabled(val !== false);
+    });
+    storage.getItem<boolean>(CURRENCY_OVERLAY_KEY).then((val) => {
+      setIsCurrencyOverlayEnabled(val === true);
+    });
+    storage.getItem<'USD' | 'EUR'>(CURRENCY_TARGET_KEY).then((val) => {
+      setCurrencyOverlayTarget(val === 'EUR' ? 'EUR' : 'USD');
     });
     storage.getItem<boolean>(LOCAL_PRICE_TRACKING_KEY).then((val) => {
       setIsLocalPriceTrackingEnabled(val !== false);
@@ -72,6 +82,12 @@ export const useVisualSettings = () => {
     const unwatchHousingRange = storage.watch<boolean>(HOUSING_RANGE_KEY, (newVal) => {
       setIsHousingRangeEnabled(newVal !== false);
     });
+    const unwatchCurrencyOverlay = storage.watch<boolean>(CURRENCY_OVERLAY_KEY, (newVal) => {
+      setIsCurrencyOverlayEnabled(newVal === true);
+    });
+    const unwatchCurrencyTarget = storage.watch<'USD' | 'EUR'>(CURRENCY_TARGET_KEY, (newVal) => {
+      setCurrencyOverlayTarget(newVal === 'EUR' ? 'EUR' : 'USD');
+    });
     const unwatchLocalPriceTracking = storage.watch<boolean>(LOCAL_PRICE_TRACKING_KEY, (newVal) => {
       setIsLocalPriceTrackingEnabled(newVal !== false);
     });
@@ -90,6 +106,8 @@ export const useVisualSettings = () => {
       unwatchRealEstateCalc();
       unwatchConsistencyCheck();
       unwatchHousingRange();
+      unwatchCurrencyOverlay();
+      unwatchCurrencyTarget();
       unwatchLocalPriceTracking();
       unwatchPriceHistory();
     };
@@ -137,6 +155,17 @@ export const useVisualSettings = () => {
     await storage.setItem(HOUSING_RANGE_KEY, next);
   };
 
+  const toggleCurrencyOverlay = async () => {
+    const next = !isCurrencyOverlayEnabled;
+    setIsCurrencyOverlayEnabled(next);
+    await storage.setItem(CURRENCY_OVERLAY_KEY, next);
+  };
+
+  const changeCurrencyOverlayTarget = async (target: 'USD' | 'EUR') => {
+    setCurrencyOverlayTarget(target);
+    await storage.setItem(CURRENCY_TARGET_KEY, target);
+  };
+
   const toggleLocalPriceTracking = async () => {
     const next = !isLocalPriceTrackingEnabled;
     setIsLocalPriceTrackingEnabled(next);
@@ -156,6 +185,8 @@ export const useVisualSettings = () => {
     isRealEstateCalcEnabled,
     isConsistencyCheckEnabled,
     isHousingRangeEnabled,
+    isCurrencyOverlayEnabled,
+    currencyOverlayTarget,
     isLocalPriceTrackingEnabled,
     localPriceHistoryCount,
     toggleExtension,
@@ -165,6 +196,8 @@ export const useVisualSettings = () => {
     toggleRealEstateCalc,
     toggleConsistencyCheck,
     toggleHousingRange,
+    toggleCurrencyOverlay,
+    changeCurrencyOverlayTarget,
     toggleLocalPriceTracking,
     clearLocalPriceHistory,
   };

@@ -15,6 +15,7 @@ const SCAN_DIRS = ['entrypoints', 'utils'];
 const ALLOWED_FETCH_FILES = new Set([
   'entrypoints/content/loadAllPages.ts',
   'utils/releaseCheck.ts',
+  'utils/currencyConverter.ts',
 ]);
 
 function walk(dir, out = []) {

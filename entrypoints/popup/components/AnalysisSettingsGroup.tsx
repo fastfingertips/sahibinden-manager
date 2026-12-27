@@ -7,6 +7,10 @@ export const AnalysisSettingsGroup = () => {
     toggleConsistencyCheck,
     isHousingRangeEnabled,
     toggleHousingRange,
+    isCurrencyOverlayEnabled,
+    toggleCurrencyOverlay,
+    currencyOverlayTarget,
+    changeCurrencyOverlayTarget,
   } = useVisualSettings();
 
   return (
@@ -30,6 +34,33 @@ export const AnalysisSettingsGroup = () => {
           recommended="on"
           borderTop
         />
+        <SettingItem
+          label="Döviz Karşılığı Gösterimi (USD / EUR)"
+          description="TL fiyatlarının yanında önbellekli güncel kur üzerinden döviz karşılığını gösterir."
+          checked={isCurrencyOverlayEnabled}
+          onChange={toggleCurrencyOverlay}
+          recommended="off"
+          borderTop
+        >
+          {isCurrencyOverlayEnabled && (
+            <div className="sm-sub-reveal mt-1.5 ml-2 flex items-center gap-1.5">
+              {(['USD', 'EUR'] as const).map((cur) => (
+                <button
+                  key={cur}
+                  type="button"
+                  onClick={() => void changeCurrencyOverlayTarget(cur)}
+                  className={`px-2 py-0.5 rounded-xs text-[11px] font-semibold cursor-pointer transition-colors ${
+                    currencyOverlayTarget === cur
+                      ? 'bg-[#417abb] text-white'
+                      : 'bg-[#f1f5f9] text-[#475569] dark:bg-[#334155] dark:text-[#cbd5e1]'
+                  }`}
+                >
+                  {cur}
+                </button>
+              ))}
+            </div>
+          )}
+        </SettingItem>
       </div>
     </div>
   );

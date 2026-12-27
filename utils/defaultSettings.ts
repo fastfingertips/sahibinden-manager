@@ -37,6 +37,8 @@ export const DEFAULT_SETTINGS: Record<BackupSettingKey, boolean | number | strin
   'local:isConsistencyCheckEnabled': true,
   'local:isHousingRangeEnabled': true,
   'local:excluded-locations': [],
+  'local:isCurrencyOverlayEnabled': false,
+  'local:currencyOverlayTarget': 'USD',
 };
 
 export const resetSettingsToDefaults = async (): Promise<void> => {
