@@ -17,6 +17,8 @@ const BLOCKED_SELLERS_KEY = 'local:blocked-sellers';
 const QUICK_PREVIEW_KEY = 'local:isQuickPreviewEnabled';
 const OPEN_ON_INACTIVE_ICON_KEY = 'local:openSahibindenOnInactiveIconClick';
 const AUTO_PAGING_50_KEY = 'local:isAutoPaging50Enabled';
+const DARK_THEME_KEY = 'local:isDarkThemeEnabled';
+const MESSAGE_SHIELD_KEY = 'local:isMessageShieldEnabled';
 const LOCAL_PRICE_TRACKING_KEY = 'local:isLocalPriceTrackingEnabled';
 const LOCAL_PRICE_HISTORY_KEY = 'local:price-history';
 
@@ -35,6 +37,8 @@ export const useVisualSettings = () => {
   const [isQuickPreviewEnabled, setIsQuickPreviewEnabled] = useState(true);
   const [openSahibindenOnInactiveIconClick, setOpenSahibindenOnInactiveIconClick] = useState(false);
   const [isAutoPaging50Enabled, setIsAutoPaging50Enabled] = useState(false);
+  const [isDarkThemeEnabled, setIsDarkThemeEnabled] = useState(false);
+  const [isMessageShieldEnabled, setIsMessageShieldEnabled] = useState(true);
   const [compareItems, setCompareItems] = useState<CompareListingItem[]>([]);
   const [isLocalPriceTrackingEnabled, setIsLocalPriceTrackingEnabled] = useState(true);
   const [localPriceHistoryCount, setLocalPriceHistoryCount] = useState(0);
@@ -81,6 +85,12 @@ export const useVisualSettings = () => {
     });
     storage.getItem<boolean>(AUTO_PAGING_50_KEY).then((val) => {
       setIsAutoPaging50Enabled(val === true);
+    });
+    storage.getItem<boolean>(DARK_THEME_KEY).then((val) => {
+      setIsDarkThemeEnabled(val === true);
+    });
+    storage.getItem<boolean>(MESSAGE_SHIELD_KEY).then((val) => {
+      setIsMessageShieldEnabled(val !== false);
     });
     storage.getItem<CompareListingItem[]>(COMPARE_STORAGE_KEY).then((list) => {
       setCompareItems(Array.isArray(list) ? list : []);
@@ -143,6 +153,12 @@ export const useVisualSettings = () => {
     const unwatchAutoPaging50 = storage.watch<boolean>(AUTO_PAGING_50_KEY, (newVal) => {
       setIsAutoPaging50Enabled(newVal === true);
     });
+    const unwatchDarkTheme = storage.watch<boolean>(DARK_THEME_KEY, (newVal) => {
+      setIsDarkThemeEnabled(newVal === true);
+    });
+    const unwatchMessageShield = storage.watch<boolean>(MESSAGE_SHIELD_KEY, (newVal) => {
+      setIsMessageShieldEnabled(newVal !== false);
+    });
     const unwatchLocalPriceTracking = storage.watch<boolean>(LOCAL_PRICE_TRACKING_KEY, (newVal) => {
       setIsLocalPriceTrackingEnabled(newVal !== false);
     });
@@ -169,6 +185,8 @@ export const useVisualSettings = () => {
       unwatchQuickPreview();
       unwatchInactiveIcon();
       unwatchAutoPaging50();
+      unwatchDarkTheme();
+      unwatchMessageShield();
       unwatchLocalPriceTracking();
       unwatchPriceHistory();
     };
@@ -267,6 +285,18 @@ export const useVisualSettings = () => {
     await storage.setItem(AUTO_PAGING_50_KEY, next);
   };
 
+  const toggleDarkTheme = async () => {
+    const next = !isDarkThemeEnabled;
+    setIsDarkThemeEnabled(next);
+    await storage.setItem(DARK_THEME_KEY, next);
+  };
+
+  const toggleMessageShield = async () => {
+    const next = !isMessageShieldEnabled;
+    setIsMessageShieldEnabled(next);
+    await storage.setItem(MESSAGE_SHIELD_KEY, next);
+  };
+
   const toggleLocalPriceTracking = async () => {
     const next = !isLocalPriceTrackingEnabled;
     setIsLocalPriceTrackingEnabled(next);
@@ -293,6 +323,8 @@ export const useVisualSettings = () => {
     isQuickPreviewEnabled,
     openSahibindenOnInactiveIconClick,
     isAutoPaging50Enabled,
+    isDarkThemeEnabled,
+    isMessageShieldEnabled,
     compareItems,
     isLocalPriceTrackingEnabled,
     localPriceHistoryCount,
@@ -310,6 +342,8 @@ export const useVisualSettings = () => {
     toggleQuickPreview,
     toggleOpenOnInactiveIcon,
     toggleAutoPaging50,
+    toggleDarkTheme,
+    toggleMessageShield,
     removeCompareItem,
     clearCompareItems,
     toggleLocalPriceTracking,

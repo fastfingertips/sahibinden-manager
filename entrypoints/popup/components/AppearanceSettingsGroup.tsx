@@ -1,4 +1,5 @@
 import { useSettingsSearchMatch } from '../hooks/useSettingsSearch';
+import { useVisualSettings } from '../hooks/useVisualSettings';
 import { RecommendedTag, SettingItem } from './SettingItems';
 
 interface AppearanceSettingsGroupProps {
@@ -34,6 +35,7 @@ export const AppearanceSettingsGroup = ({
   isRealEstateCalcEnabled = true,
   onToggleRealEstateCalc,
 }: AppearanceSettingsGroupProps) => {
+  const { isDarkThemeEnabled, toggleDarkTheme } = useVisualSettings();
   const showCompactView = useSettingsSearchMatch(
     'Kompakt Liste Görünümü Standart Mini Resim Resimsiz Metin Tablosu',
   );
@@ -172,6 +174,15 @@ export const AppearanceSettingsGroup = ({
             borderTop
           />
         )}
+
+        <SettingItem
+          label="Koyu Tema (Zero-Flashbang)"
+          description="Sahibinden.com sayfalarını sayfa yüklenirken beyaz parlama olmadan koyu temaya geçirir."
+          checked={isDarkThemeEnabled}
+          onChange={toggleDarkTheme}
+          recommended="off"
+          borderTop
+        />
       </div>
     </div>
   );

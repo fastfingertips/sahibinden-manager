@@ -63,6 +63,6 @@ Bu belge **Sahibinden Manager** eklentisinin tamamlanan özelliklerini ve planla
 
 ### Ertelenen / İsteğe Bağlı
 
-- [ ] **Yerel Karanlık Mod (Dark Theme):** Sahibinden sayfaları için eklenti içi koyu tema seçeneği (mevcutta Dark Reader kullanımı öneriliyor).
+- [x] **Yerel Karanlık Mod (Dark Theme):** Sahibinden sayfaları için `document_start` aşamasında beyaz parlama olmadan çalışan koyu tema seçeneği.
 - [ ] **BYOK İlan Özeti:** Kullanıcının kendi API anahtarıyla uzun ilan açıklamalarından yapılandırılmış hasar/boya/tramer özeti çıkarma.
-- [ ] **Mesajlaşma Güvenlik Kalkanı:** İlan mesajlaşma ekranında şüpheli harici ödeme/oltalama bağlantılarını görsel olarak uyarma.
+- [x] **Mesajlaşma Güvenlik Kalkanı:** İlan mesajlaşma ekranında şüpheli harici ödeme/oltalama bağlantılarını görsel olarak uyarma.

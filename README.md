@@ -56,6 +56,8 @@
 - **Hızlı İlan Önizleme:** Arama satırlarındaki `Önizle` butonuyla sekme açmadan ilan özeti ve teknik detayları görüntüleme.
 - **Ayarlar Arama & Gri İkon Kısayolu:** Popup ayarları içinde anlık arama kutusu ve `sahibinden.com` dışındayken gri ikona tıklandığında doğrudan Sahibinden.com açma seçeneği.
 - **Çerezler, Site Verisi & Erişim Kurtarma:** `sahibinden.com` çerezlerini (`cdid` dahil) ve sayfa `localStorage`/`sessionStorage` verilerini görüntüleyip düzenleme, tek tıkla "Olağan dışı erişim" (`cdid`) kurtarma ve isteğe bağlı varsayılan 50 ilan (`pagingSize=50`) desteği.
+- **Koyu Tema (Zero-Flashbang):** `document_start` aşamasında beyaz parlama olmadan `sahibinden.com` sayfalarını koyu temaya geçirme seçeneği.
+- **Mesajlar Güvenlik Kalkanı:** `/mesajlar` ekranında doğrulanmamış dış bağlantıları ve şüpheli kapora/ödeme ifadelerini algılayarak mesaj üzerinde uyarı gösterme.
 
 ### Filtreleme & Hariç Tutma
 

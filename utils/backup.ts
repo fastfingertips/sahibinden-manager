@@ -59,6 +59,8 @@ export const BACKUP_SETTING_KEYS = [
   'local:isQuickPreviewEnabled',
   'local:openSahibindenOnInactiveIconClick',
   'local:isAutoPaging50Enabled',
+  'local:isDarkThemeEnabled',
+  'local:isMessageShieldEnabled',
 ] as const;
 
 export const parseBackupJson = (rawText: string): SahibindenManagerBackup => {

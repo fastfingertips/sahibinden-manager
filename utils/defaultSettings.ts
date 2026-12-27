@@ -43,6 +43,8 @@ export const DEFAULT_SETTINGS: Record<BackupSettingKey, boolean | number | strin
   'local:isQuickPreviewEnabled': true,
   'local:openSahibindenOnInactiveIconClick': false,
   'local:isAutoPaging50Enabled': false,
+  'local:isDarkThemeEnabled': false,
+  'local:isMessageShieldEnabled': true,
 };
 
 export const resetSettingsToDefaults = async (): Promise<void> => {

@@ -22,6 +22,8 @@ export const AnalysisSettingsGroup = () => {
     toggleOpenOnInactiveIcon,
     isAutoPaging50Enabled,
     toggleAutoPaging50,
+    isMessageShieldEnabled,
+    toggleMessageShield,
   } = useVisualSettings();
 
   return (
@@ -112,6 +114,14 @@ export const AnalysisSettingsGroup = () => {
           checked={isAutoPaging50Enabled}
           onChange={toggleAutoPaging50}
           recommended="off"
+          borderTop
+        />
+        <SettingItem
+          label="Mesajlar Güvenlik Kalkanı"
+          description="/mesajlar ekranında doğrulanmamış dış bağlantıları ve şüpheli kapora/ödeme mesajlarını uyarır."
+          checked={isMessageShieldEnabled}
+          onChange={toggleMessageShield}
+          recommended="on"
           borderTop
         />
       </div>
