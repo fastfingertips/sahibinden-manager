@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { checkLatestRelease, type ReleaseCheckResult } from '@/utils/releaseCheck';
 
 export const useReleaseStatus = () => {
-  const currentVersion = browser.runtime.getManifest().version || '1.0.0';
+  const currentVersion = browser.runtime?.getManifest?.()?.version || '1.0.0';
   const [releaseInfo, setReleaseInfo] = useState<ReleaseCheckResult | null>(null);
   const [isChecking, setIsChecking] = useState(false);
 
