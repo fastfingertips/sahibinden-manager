@@ -74,8 +74,8 @@
 
 ### Yönetim, Yedekleme & Gizlilik
 
-- **Ana Eklenti Anahtarı:** Üst çubuktaki anahtarla eklentiyi geçici olarak devre dışı bırakma, araç çubuğu simgesinde `OFF` rozetini görme ve yeniden etkinleştirme.
-- **Popup, Yan Panel ve Tam Sayfa Web Paneli:** Popup penceresi, Chrome Yan Paneli (`Alt+Shift+S`), tarayıcı sekmesinde açılan tam sayfa yönetim paneli (`Tam Sayfa`) ve sistem temasına (`Açık`/`Koyu`) otomatik uyum.
+- **Ana Eklenti Anahtarı & Durum İkonu:** Üst çubuktaki anahtarla eklentiyi geçici olarak devre dışı bırakma; devre dışı veya `sahibinden.com` dışındaki sekmelerde araç çubuğu ikonunun otomatik grileşmesi (`OFF` rozeti) ve kapsam dışı sekmelerde `Tamam` ile kapatılabilen ön uyarı katmanı.
+- **Popup, Yan Panel ve Tam Sayfa Web Paneli:** Sabit boyutlu popup penceresi, Chrome Yan Paneli (`Alt+Shift+S`), tarayıcı sekmesinde açılan tam sayfa yönetim paneli (`Tam Sayfa`), sistem temasına (`Açık`/`Koyu`) otomatik uyum ve GitHub Releases üzerinden önbellekli sürüm kontrolü.
 - **Adres Çubuğu ve Sağ Tık Kısayolları:** Tarayıcı adres çubuğuna `sm <sorgu>` yazarak kayıtlı notlar, elenenler ve ziyaret geçmişi içinde arama yapma; Sahibinden ilan bağlantılarına sağ tıklayarak paneli açma, ilanı eleme veya seçili ilan numarasını yeni sekmede açma.
 - **Yedekleme ve Tarayıcılar Arası Birleştirme:** Ziyaret geçmişi, notlar, elenen ilanlar, yorumlar, hariç tutulan kelime/kategoriler, gizli sütunlar, sayaçlar ve ayarları `.json` olarak dışa aktarma; birden fazla yedek dosyasını birleştirme veya üzerine yazma ve yerel depolama (`chrome.storage.local`) kullanım miktarını izleme.
 - **Kritik İşlemlerde Onay:** Geçmiş temizleme, sayaç sıfırlama ve üzerine yazma işlemlerinde onay adımı.
