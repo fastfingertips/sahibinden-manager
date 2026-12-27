@@ -13,7 +13,7 @@ export default defineConfig({
   }),
   manifest: ({ browser: targetBrowser }) => {
     const isChrome = targetBrowser !== 'firefox';
-    const permissions = ['storage', 'downloads', 'activeTab', 'contextMenus'];
+    const permissions = ['storage', 'downloads', 'activeTab', 'contextMenus', 'cookies'];
     if (isChrome) {
       permissions.push('sidePanel', 'tabGroups');
     }

@@ -54,6 +54,8 @@
 - **Satıcı / Galeri Kara Listesi:** İlan detayından engellenen satıcı veya galerilerin tüm ilanlarını arama listesinde gizleme.
 - **Yan Yana İlan Karşılaştırma:** İlan detayından sabitlenen en fazla `5` ilanı tam sayfa panelde "Sadece Farkları Göster" seçeneğiyle kıyaslama.
 - **Hızlı İlan Önizleme:** Arama satırlarındaki `Önizle` butonuyla sekme açmadan ilan özeti ve teknik detayları görüntüleme.
+- **Ayarlar Arama & Gri İkon Kısayolu:** Popup ayarları içinde anlık arama kutusu ve `sahibinden.com` dışındayken gri ikona tıklandığında doğrudan Sahibinden.com açma seçeneği.
+- **Çerezler, Site Verisi & Erişim Kurtarma:** `sahibinden.com` çerezlerini (`cdid` dahil) ve sayfa `localStorage`/`sessionStorage` verilerini görüntüleyip düzenleme, tek tıkla "Olağan dışı erişim" (`cdid`) kurtarma ve isteğe bağlı varsayılan 50 ilan (`pagingSize=50`) desteği.
 
 ### Filtreleme & Hariç Tutma
 

@@ -8,10 +8,11 @@ import { EliminatedSection } from '../popup/components/EliminatedSection';
 import { HistorySection } from '../popup/components/HistorySection';
 import { DataSyncSection } from '../popup/components/DataSyncSection';
 import { ComparisonSection } from '../popup/components/ComparisonSection';
+import { SiteDataSection } from '../popup/components/SiteDataSection';
 import { AboutSection } from '../popup/components/AboutSection';
 import { Footer } from '../popup/components/Footer';
 
-type OptionsTabType = TabType | 'compare' | 'backup';
+type OptionsTabType = TabType | 'compare' | 'site-data' | 'backup';
 
 const NAV_ITEMS: Array<{ id: OptionsTabType; label: string }> = [
   { id: 'settings', label: 'Ayarlar' },
@@ -19,6 +20,7 @@ const NAV_ITEMS: Array<{ id: OptionsTabType; label: string }> = [
   { id: 'eliminated', label: 'Elenen İlanlar' },
   { id: 'history', label: 'Ziyaret Geçmişi' },
   { id: 'compare', label: 'Karşılaştırma' },
+  { id: 'site-data', label: 'Çerez & Site Verisi' },
   { id: 'backup', label: 'Yedekleme & Birleştirme' },
   { id: 'about', label: 'Hakkında' },
 ];
@@ -263,6 +265,8 @@ export default function App() {
               onClearAll={() => void visual.clearCompareItems()}
             />
           )}
+
+          {activeTab === 'site-data' && <SiteDataSection />}
 
           {activeTab === 'backup' && <DataSyncSection />}
 

@@ -15,6 +15,8 @@ const CURRENCY_TARGET_KEY = 'local:currencyOverlayTarget';
 const SELLER_BLACKLIST_ENABLED_KEY = 'local:isSellerBlacklistEnabled';
 const BLOCKED_SELLERS_KEY = 'local:blocked-sellers';
 const QUICK_PREVIEW_KEY = 'local:isQuickPreviewEnabled';
+const OPEN_ON_INACTIVE_ICON_KEY = 'local:openSahibindenOnInactiveIconClick';
+const AUTO_PAGING_50_KEY = 'local:isAutoPaging50Enabled';
 const LOCAL_PRICE_TRACKING_KEY = 'local:isLocalPriceTrackingEnabled';
 const LOCAL_PRICE_HISTORY_KEY = 'local:price-history';
 
@@ -31,6 +33,8 @@ export const useVisualSettings = () => {
   const [isSellerBlacklistEnabled, setIsSellerBlacklistEnabled] = useState(true);
   const [blockedSellersCount, setBlockedSellersCount] = useState(0);
   const [isQuickPreviewEnabled, setIsQuickPreviewEnabled] = useState(true);
+  const [openSahibindenOnInactiveIconClick, setOpenSahibindenOnInactiveIconClick] = useState(false);
+  const [isAutoPaging50Enabled, setIsAutoPaging50Enabled] = useState(false);
   const [compareItems, setCompareItems] = useState<CompareListingItem[]>([]);
   const [isLocalPriceTrackingEnabled, setIsLocalPriceTrackingEnabled] = useState(true);
   const [localPriceHistoryCount, setLocalPriceHistoryCount] = useState(0);
@@ -71,6 +75,12 @@ export const useVisualSettings = () => {
     });
     storage.getItem<boolean>(QUICK_PREVIEW_KEY).then((val) => {
       setIsQuickPreviewEnabled(val !== false);
+    });
+    storage.getItem<boolean>(OPEN_ON_INACTIVE_ICON_KEY).then((val) => {
+      setOpenSahibindenOnInactiveIconClick(val === true);
+    });
+    storage.getItem<boolean>(AUTO_PAGING_50_KEY).then((val) => {
+      setIsAutoPaging50Enabled(val === true);
     });
     storage.getItem<CompareListingItem[]>(COMPARE_STORAGE_KEY).then((list) => {
       setCompareItems(Array.isArray(list) ? list : []);
@@ -127,6 +137,12 @@ export const useVisualSettings = () => {
     const unwatchQuickPreview = storage.watch<boolean>(QUICK_PREVIEW_KEY, (newVal) => {
       setIsQuickPreviewEnabled(newVal !== false);
     });
+    const unwatchInactiveIcon = storage.watch<boolean>(OPEN_ON_INACTIVE_ICON_KEY, (newVal) => {
+      setOpenSahibindenOnInactiveIconClick(newVal === true);
+    });
+    const unwatchAutoPaging50 = storage.watch<boolean>(AUTO_PAGING_50_KEY, (newVal) => {
+      setIsAutoPaging50Enabled(newVal === true);
+    });
     const unwatchLocalPriceTracking = storage.watch<boolean>(LOCAL_PRICE_TRACKING_KEY, (newVal) => {
       setIsLocalPriceTrackingEnabled(newVal !== false);
     });
@@ -151,6 +167,8 @@ export const useVisualSettings = () => {
       unwatchBlockedSellers();
       unwatchCompareItems();
       unwatchQuickPreview();
+      unwatchInactiveIcon();
+      unwatchAutoPaging50();
       unwatchLocalPriceTracking();
       unwatchPriceHistory();
     };
@@ -237,6 +255,18 @@ export const useVisualSettings = () => {
     await storage.setItem(QUICK_PREVIEW_KEY, next);
   };
 
+  const toggleOpenOnInactiveIcon = async () => {
+    const next = !openSahibindenOnInactiveIconClick;
+    setOpenSahibindenOnInactiveIconClick(next);
+    await storage.setItem(OPEN_ON_INACTIVE_ICON_KEY, next);
+  };
+
+  const toggleAutoPaging50 = async () => {
+    const next = !isAutoPaging50Enabled;
+    setIsAutoPaging50Enabled(next);
+    await storage.setItem(AUTO_PAGING_50_KEY, next);
+  };
+
   const toggleLocalPriceTracking = async () => {
     const next = !isLocalPriceTrackingEnabled;
     setIsLocalPriceTrackingEnabled(next);
@@ -261,6 +291,8 @@ export const useVisualSettings = () => {
     isSellerBlacklistEnabled,
     blockedSellersCount,
     isQuickPreviewEnabled,
+    openSahibindenOnInactiveIconClick,
+    isAutoPaging50Enabled,
     compareItems,
     isLocalPriceTrackingEnabled,
     localPriceHistoryCount,
@@ -276,6 +308,8 @@ export const useVisualSettings = () => {
     toggleSellerBlacklist,
     clearBlockedSellers,
     toggleQuickPreview,
+    toggleOpenOnInactiveIcon,
+    toggleAutoPaging50,
     removeCompareItem,
     clearCompareItems,
     toggleLocalPriceTracking,

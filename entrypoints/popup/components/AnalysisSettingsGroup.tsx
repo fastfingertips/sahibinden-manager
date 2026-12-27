@@ -18,6 +18,10 @@ export const AnalysisSettingsGroup = () => {
     clearBlockedSellers,
     isQuickPreviewEnabled,
     toggleQuickPreview,
+    openSahibindenOnInactiveIconClick,
+    toggleOpenOnInactiveIcon,
+    isAutoPaging50Enabled,
+    toggleAutoPaging50,
   } = useVisualSettings();
 
   return (
@@ -92,6 +96,22 @@ export const AnalysisSettingsGroup = () => {
           checked={isQuickPreviewEnabled}
           onChange={toggleQuickPreview}
           recommended="on"
+          borderTop
+        />
+        <SettingItem
+          label="Gri İkona Tıklayınca Sahibinden.com'u Aç"
+          description="Farklı bir sekmedeyken (eklenti ikonu griyken) ikona tıklandığında popup yerine doğrudan Sahibinden.com sekmesi açar."
+          checked={openSahibindenOnInactiveIconClick}
+          onChange={toggleOpenOnInactiveIcon}
+          recommended="off"
+          borderTop
+        />
+        <SettingItem
+          label="Varsayılan 50 İlan Göster (pagingSize=50)"
+          description="Arama sayfalarında açıkça sayfa boyutu seçilmemişse otomatik olarak sayfada 50 ilan gösterir."
+          checked={isAutoPaging50Enabled}
+          onChange={toggleAutoPaging50}
+          recommended="off"
           borderTop
         />
       </div>

@@ -8,6 +8,7 @@ import {
   sanitizeDownloadFilename,
 } from '../utils/backgroundValidation';
 import type { TimestampedBackupRecord, ViewedBackupValue } from '../utils/backupMerge';
+import { handleCookieMessage } from '../utils/backgroundCookies';
 
 const IS_DEV_QA = import.meta.env.DEV || import.meta.env.VITE_SM_QA === 'true';
 const MENU_OPEN_PANEL_ID = 'sm-open-panel';
@@ -23,8 +24,12 @@ interface SidePanelBgApi {
 interface ActionIconApi {
   setIcon?: (details: { path: Record<number, string> }) => Promise<void>;
   setTitle?: (details: { title: string }) => Promise<void>;
+  setPopup?: (details: { popup: string }) => Promise<void>;
   setBadgeText?: (details: { text: string }) => Promise<void>;
   setBadgeBackgroundColor?: (details: { color: string }) => Promise<void>;
+  onClicked?: {
+    addListener: (cb: () => void) => void;
+  };
 }
 
 const ACTIVE_ICONS: Record<number, string> = {
@@ -64,6 +69,7 @@ const isCurrentTabSahibinden = async (): Promise<boolean> => {
 };
 
 let currentEnabledState = true;
+let openSahibindenOnInactiveClick = false;
 
 const syncActionAppearance = async (enabledOverride?: boolean | null) => {
   if (typeof enabledOverride === 'boolean') {
@@ -79,6 +85,9 @@ const syncActionAppearance = async (enabledOverride?: boolean | null) => {
 
   const isActive = currentEnabledState && isSahibindenActive;
   void actionApi.setIcon?.({ path: isActive ? ACTIVE_ICONS : INACTIVE_ICONS });
+
+  const shouldBypassPopup = openSahibindenOnInactiveClick && !isSahibindenActive;
+  void actionApi.setPopup?.({ popup: shouldBypassPopup ? '' : 'popup.html' });
 
   if (!currentEnabledState) {
     void actionApi.setTitle?.({ title: 'Sahibinden Manager (Devre Dışı)' });
@@ -96,11 +105,23 @@ const syncActionAppearance = async (enabledOverride?: boolean | null) => {
 export default defineBackground(() => {
   console.log('Sahibinden Manager Background: Aktif');
 
-  void storage.getItem<boolean>('local:isExtensionEnabled').then((val) => {
-    void syncActionAppearance(val !== false);
+  void Promise.all([
+    storage.getItem<boolean>('local:isExtensionEnabled'),
+    storage.getItem<boolean>('local:openSahibindenOnInactiveIconClick'),
+  ]).then(([enabled, openInactive]) => {
+    openSahibindenOnInactiveClick = openInactive === true;
+    void syncActionAppearance(enabled !== false);
   });
   storage.watch<boolean>('local:isExtensionEnabled', (newVal) => {
     void syncActionAppearance(newVal !== false);
+  });
+  storage.watch<boolean>('local:openSahibindenOnInactiveIconClick', (newVal) => {
+    openSahibindenOnInactiveClick = newVal === true;
+    void syncActionAppearance();
+  });
+
+  getActionApi()?.onClicked?.addListener(() => {
+    void browser.tabs.create({ url: 'https://www.sahibinden.com/', active: true });
   });
 
   browser.tabs?.onActivated.addListener(() => {
@@ -232,10 +253,13 @@ export default defineBackground(() => {
     });
   }
 
-  browser.runtime.onMessage.addListener((message: unknown, sender) => {
-    if (!isTrustedMessageSender(sender, browser.runtime.id)) return;
-    if (!message || typeof message !== 'object') return;
+  browser.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {
+    if (!isTrustedMessageSender(sender, browser.runtime.id)) return false;
+    if (!message || typeof message !== 'object') return false;
     const msg = message as Record<string, unknown>;
+
+    const cookieResult = handleCookieMessage(msg, sendResponse);
+    if (cookieResult !== undefined) return cookieResult;
 
     if (IS_DEV_QA && msg.type === 'SM_DEV_RELOAD') {
       browser.runtime.reload();
@@ -282,5 +306,6 @@ export default defineBackground(() => {
         }
       })();
     }
+    return false;
   });
 });
