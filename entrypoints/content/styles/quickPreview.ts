@@ -1,9 +1,12 @@
 export const quickPreviewStyles = `
 .sm-quick-preview-btn {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
-  margin-left: 6px;
-  padding: 1px 5px;
+  padding: 2px 6px;
   border: 1px solid #d0dbe5;
   border-radius: 2px;
   background: #f5f8fb;
@@ -11,11 +14,13 @@ export const quickPreviewStyles = `
   font-size: 10.5px;
   font-weight: 600;
   cursor: pointer;
-  vertical-align: middle;
-  transition: background-color 0.15s ease;
+  opacity: 0.72;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 
+tr.searchResultsItem:hover .sm-quick-preview-btn,
 .sm-quick-preview-btn:hover {
+  opacity: 1;
   background: #e6eff8;
 }
 

@@ -7,7 +7,7 @@ import { isClassicSearchView } from './utils';
 
 const STORAGE_KEY = 'local:isHousingRangeEnabled';
 const BOX_CLASS = 'sm-range-filter-box';
-const TARGET_PARAMS = ['a812', 'a20', 'a810', 'a811'];
+const TARGET_PARAMS = ['a812', 'a20', 'a810', 'a811', 'a24'];
 
 let isHousingRangeEnabled = true;
 
@@ -19,17 +19,36 @@ const extractSectionOptions = (
   dd: HTMLElement,
 ): { paramName: string; options: RangeFilterOption[] } | null => {
   const inputs = Array.from(
-    dd.querySelectorAll<HTMLElement>('input[type="checkbox"][name], a[data-param]'),
+    dd.querySelectorAll<HTMLElement>(
+      'input[type="checkbox"][name], a[data-param], a[data-value], a[href*="="]',
+    ),
   );
 
   let paramName = '';
   const options: RangeFilterOption[] = [];
 
   inputs.forEach((el, idx) => {
-    const pName = el instanceof HTMLInputElement ? el.name : (el.getAttribute('data-param') ?? '');
+    let pName = el instanceof HTMLInputElement ? el.name : (el.getAttribute('data-param') ?? '');
+    let val = el instanceof HTMLInputElement ? el.value : (el.getAttribute('data-value') ?? '');
+
+    if ((!pName || !val) && el instanceof HTMLAnchorElement && el.href) {
+      try {
+        const u = new URL(el.href);
+        for (const target of TARGET_PARAMS) {
+          const found = u.searchParams.get(target);
+          if (found) {
+            pName = target;
+            val = found;
+            break;
+          }
+        }
+      } catch {
+        // Ignore malformed href
+      }
+    }
+
     if (!TARGET_PARAMS.includes(pName)) return;
 
-    const val = el instanceof HTMLInputElement ? el.value : (el.getAttribute('data-value') ?? '');
     const label = (el.closest('li, label, a')?.textContent ?? '').replace(/\s+/g, ' ').trim();
     if (!val || !label) return;
 
@@ -47,10 +66,10 @@ export const applyHousingRangeFilters = (): void => {
     return;
   }
 
-  const filterForm = document.querySelector<HTMLElement>('#searchResultsFilterForm');
-  if (!filterForm) return;
+  const sidebar = document.querySelector<HTMLElement>('.search-left, #searchResultsFilterForm');
+  if (!sidebar) return;
 
-  const dds = filterForm.querySelectorAll<HTMLElement>('dl dd');
+  const dds = sidebar.querySelectorAll<HTMLElement>('dl dd');
   dds.forEach((dd) => {
     if (dd.querySelector(`.${BOX_CLASS}`)) return;
 

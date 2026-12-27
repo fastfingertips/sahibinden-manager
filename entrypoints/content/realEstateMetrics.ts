@@ -21,19 +21,20 @@ const clearRealEstateMetrics = (): void => {
 
 const findSqmColumnIndex = (): number => {
   const headers = Array.from(
-    document.querySelectorAll<HTMLElement>('#searchResultsTable thead th'),
+    document.querySelectorAll<HTMLTableCellElement>('#searchResultsTable thead th'),
   );
-  return headers.findIndex((th) => {
+  const match = headers.find((th) => {
     const txt = (th.textContent ?? '').toLowerCase();
     return txt.includes('m²') || txt.includes('m2');
   });
+  return match ? match.cellIndex : -1;
 };
 
 const applySearchListUnitPrices = (): void => {
   if (!isClassicSearchView()) return;
 
-  const sqmIdx = findSqmColumnIndex();
-  if (sqmIdx < 0) {
+  const sqmCellIndex = findSqmColumnIndex();
+  if (sqmCellIndex < 0) {
     document.querySelectorAll(`.${BADGE_CLASS}`).forEach((el) => el.remove());
     return;
   }
@@ -44,8 +45,7 @@ const applySearchListUnitPrices = (): void => {
 
   rows.forEach((row) => {
     const priceCell = row.querySelector<HTMLTableCellElement>('td.searchResultsPriceValue');
-    const cells = row.querySelectorAll<HTMLTableCellElement>('td');
-    const sqmCell = cells[sqmIdx];
+    const sqmCell = Array.from(row.cells).find((c) => c.cellIndex === sqmCellIndex);
     if (!priceCell || !sqmCell) return;
 
     const existing = priceCell.querySelector<HTMLSpanElement>(`.${BADGE_CLASS}`);

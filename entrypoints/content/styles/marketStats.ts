@@ -1,15 +1,18 @@
 export const marketStatsStyles = `
 .sm-market-stats-bar {
+  clear: both;
+  width: 100%;
+  flex-basis: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 14px;
+  gap: 6px 12px;
   background: #ffffff;
   border: 1px solid #dbdbdb;
   border-radius: 2px;
   padding: 6px 10px;
-  margin-bottom: 6px;
+  margin: 6px 0;
   font-size: 11.5px;
   color: #333333;
   box-sizing: border-box;

@@ -41,31 +41,44 @@ const renderSidebarChips = (): void => {
 };
 
 export const handleLocationExcludeSidebar = (): void => {
-  if (!isClassicSearchView()) return;
+  if (!isClassicSearchView()) {
+    document.querySelector(`.${SECTION_CLASS}`)?.remove();
+    return;
+  }
 
-  const filterForm = document.querySelector<HTMLElement>('#searchResultsFilterForm');
-  if (!filterForm || filterForm.querySelector(`.${SECTION_CLASS}`)) return;
+  const sidebar = document.querySelector<HTMLElement>('.search-left');
+  if (!sidebar || sidebar.querySelector(`.${SECTION_CLASS}`)) return;
 
-  const section = document.createElement('dl');
-  section.className = `search-filter-section ${SECTION_CLASS} sm-exclude-keyword-section`;
+  const section = document.createElement('div');
+  section.className = `search-filter-section filterByKeyword ${SECTION_CLASS} clearfix`;
 
+  const dl = document.createElement('dl');
   const dt = document.createElement('dt');
-  dt.textContent = 'Konum Hariç Tut (İl/İlçe)';
+  dt.className = 'collapseTitle';
+  dt.textContent = 'Konum hariç tut';
+  dt.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    section.classList.toggle('is-collapsed');
+  });
 
   const dd = document.createElement('dd');
-  const form = document.createElement('div');
-  form.className = 'sm-exclude-input-row';
+  dd.className = 'collapseContent';
+
+  const ul = document.createElement('ul');
+  ul.className = 'facetedSearchList';
+  const li = document.createElement('li');
 
   const input = document.createElement('input');
   input.type = 'text';
-  input.className = 'sm-exclude-input';
+  input.className = 'filterKeyword filterByKeywordButtonText sm-exclude-input';
   input.placeholder = 'Örn: Esenyurt, Tuzla';
+  input.setAttribute('aria-label', 'Hariç tutulacak konumlar');
 
   const addBtn = document.createElement('button');
   addBtn.type = 'button';
-  addBtn.className = 'sm-exclude-add-btn';
-  addBtn.textContent = '+';
-  addBtn.title = 'Konum ekle';
+  addBtn.className = 'btn btn-link filterByKeywordSubmit filterByKeywordButton sm-exclude-add-btn';
+  addBtn.textContent = 'Ekle';
 
   const submitLocation = () => {
     const val = normalizeLoc(input.value);
@@ -86,12 +99,20 @@ export const handleLocationExcludeSidebar = (): void => {
   });
 
   const chips = document.createElement('div');
-  chips.className = 'sm-exclude-chips';
+  chips.className = 'sm-exclude-tags sm-exclude-chips';
 
-  form.append(input, addBtn);
-  dd.append(form, chips);
-  section.append(dt, dd);
-  filterForm.insertBefore(section, filterForm.firstChild);
+  li.append(input, addBtn, chips);
+  ul.appendChild(li);
+  dd.appendChild(ul);
+  dl.append(dt, dd);
+  section.appendChild(dl);
+
+  const keywordSection = sidebar.querySelector('.sm-exclude-keyword-section');
+  if (keywordSection) {
+    keywordSection.insertAdjacentElement('afterend', section);
+  } else {
+    sidebar.prepend(section);
+  }
   renderSidebarChips();
 };
 

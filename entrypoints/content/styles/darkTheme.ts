@@ -27,8 +27,14 @@ html.sm-dark-theme .searchResultsTableContainer,
 html.sm-dark-theme #searchResultsTable,
 html.sm-dark-theme #searchResultsTable thead th,
 html.sm-dark-theme #searchResultsTable tbody tr.searchResultsItem,
+html.sm-dark-theme #searchResultsTable tbody tr.searchResultsItem td,
 html.sm-dark-theme #searchResultsFilterForm,
 html.sm-dark-theme #searchResultsFilterForm dl,
+html.sm-dark-theme .search-left,
+html.sm-dark-theme .search-filter-section,
+html.sm-dark-theme .search-filter-section dl,
+html.sm-dark-theme .search-filter-section dt,
+html.sm-dark-theme .search-filter-section dd,
 html.sm-dark-theme .classifiedInfo,
 html.sm-dark-theme .classifiedDescription,
 html.sm-dark-theme .classifiedUserBox,
@@ -37,17 +43,40 @@ html.sm-dark-theme .uiBox,
 html.sm-dark-theme .classifiedDetailTitle,
 html.sm-dark-theme .pageNavigator,
 html.sm-dark-theme .searchResultsPromo,
+html.sm-dark-theme .infoSearchResults,
+html.sm-dark-theme .result-text,
 html.sm-dark-theme .sm-market-stats-bar,
 html.sm-dark-theme .sm-re-calc-card,
 html.sm-dark-theme .sm-quick-preview-card,
-html.sm-dark-theme .sm-exclude-keyword-section {
+html.sm-dark-theme .sm-exclude-keyword-section,
+html.sm-dark-theme .sm-exclude-category-section,
+html.sm-dark-theme .sm-exclude-location-section {
   background-color: #1e293b !important;
   color: #e2e8f0 !important;
   border-color: #334155 !important;
 }
 
-html.sm-dark-theme #searchResultsTable tbody tr.searchResultsItem:hover {
+html.sm-dark-theme #searchResultsTable tbody tr.searchResultsItem:nth-child(even) td {
+  background-color: #172033 !important;
+}
+
+html.sm-dark-theme #searchResultsTable tbody tr.searchResultsItem.sm-visited td {
+  background-color: #172554 !important;
+}
+
+html.sm-dark-theme #searchResultsTable tbody tr.searchResultsItem:hover td {
   background-color: #273549 !important;
+}
+
+html.sm-dark-theme .result-text h1,
+html.sm-dark-theme .result-text span,
+html.sm-dark-theme .infoSearchResults strong {
+  color: #e2e8f0 !important;
+}
+
+html.sm-dark-theme .result-text .count,
+html.sm-dark-theme .searchResultsCount {
+  color: #f87171 !important;
 }
 
 html.sm-dark-theme #searchResultsTable tbody td,
