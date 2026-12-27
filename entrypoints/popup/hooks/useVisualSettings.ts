@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { LocalPriceStore } from '@/utils/localPriceHistory';
+import type { BlockedSellerStore } from '@/utils/sellerBlacklist';
 
 const EXTENSION_ENABLED_KEY = 'local:isExtensionEnabled';
 const COMPACT_PARAM_GUVENDE_KEY = 'local:isCompactParamGuvendeEnabled';
@@ -10,6 +11,8 @@ const CONSISTENCY_CHECK_KEY = 'local:isConsistencyCheckEnabled';
 const HOUSING_RANGE_KEY = 'local:isHousingRangeEnabled';
 const CURRENCY_OVERLAY_KEY = 'local:isCurrencyOverlayEnabled';
 const CURRENCY_TARGET_KEY = 'local:currencyOverlayTarget';
+const SELLER_BLACKLIST_ENABLED_KEY = 'local:isSellerBlacklistEnabled';
+const BLOCKED_SELLERS_KEY = 'local:blocked-sellers';
 const LOCAL_PRICE_TRACKING_KEY = 'local:isLocalPriceTrackingEnabled';
 const LOCAL_PRICE_HISTORY_KEY = 'local:price-history';
 
@@ -23,6 +26,8 @@ export const useVisualSettings = () => {
   const [isHousingRangeEnabled, setIsHousingRangeEnabled] = useState(true);
   const [isCurrencyOverlayEnabled, setIsCurrencyOverlayEnabled] = useState(false);
   const [currencyOverlayTarget, setCurrencyOverlayTarget] = useState<'USD' | 'EUR'>('USD');
+  const [isSellerBlacklistEnabled, setIsSellerBlacklistEnabled] = useState(true);
+  const [blockedSellersCount, setBlockedSellersCount] = useState(0);
   const [isLocalPriceTrackingEnabled, setIsLocalPriceTrackingEnabled] = useState(true);
   const [localPriceHistoryCount, setLocalPriceHistoryCount] = useState(0);
 
@@ -53,6 +58,12 @@ export const useVisualSettings = () => {
     });
     storage.getItem<'USD' | 'EUR'>(CURRENCY_TARGET_KEY).then((val) => {
       setCurrencyOverlayTarget(val === 'EUR' ? 'EUR' : 'USD');
+    });
+    storage.getItem<boolean>(SELLER_BLACKLIST_ENABLED_KEY).then((val) => {
+      setIsSellerBlacklistEnabled(val !== false);
+    });
+    storage.getItem<BlockedSellerStore>(BLOCKED_SELLERS_KEY).then((store) => {
+      setBlockedSellersCount(store ? Object.keys(store).length : 0);
     });
     storage.getItem<boolean>(LOCAL_PRICE_TRACKING_KEY).then((val) => {
       setIsLocalPriceTrackingEnabled(val !== false);
@@ -88,6 +99,15 @@ export const useVisualSettings = () => {
     const unwatchCurrencyTarget = storage.watch<'USD' | 'EUR'>(CURRENCY_TARGET_KEY, (newVal) => {
       setCurrencyOverlayTarget(newVal === 'EUR' ? 'EUR' : 'USD');
     });
+    const unwatchSellerEnabled = storage.watch<boolean>(SELLER_BLACKLIST_ENABLED_KEY, (newVal) => {
+      setIsSellerBlacklistEnabled(newVal !== false);
+    });
+    const unwatchBlockedSellers = storage.watch<BlockedSellerStore>(
+      BLOCKED_SELLERS_KEY,
+      (newStore) => {
+        setBlockedSellersCount(newStore ? Object.keys(newStore).length : 0);
+      },
+    );
     const unwatchLocalPriceTracking = storage.watch<boolean>(LOCAL_PRICE_TRACKING_KEY, (newVal) => {
       setIsLocalPriceTrackingEnabled(newVal !== false);
     });
@@ -108,6 +128,8 @@ export const useVisualSettings = () => {
       unwatchHousingRange();
       unwatchCurrencyOverlay();
       unwatchCurrencyTarget();
+      unwatchSellerEnabled();
+      unwatchBlockedSellers();
       unwatchLocalPriceTracking();
       unwatchPriceHistory();
     };
@@ -166,6 +188,17 @@ export const useVisualSettings = () => {
     await storage.setItem(CURRENCY_TARGET_KEY, target);
   };
 
+  const toggleSellerBlacklist = async () => {
+    const next = !isSellerBlacklistEnabled;
+    setIsSellerBlacklistEnabled(next);
+    await storage.setItem(SELLER_BLACKLIST_ENABLED_KEY, next);
+  };
+
+  const clearBlockedSellers = async () => {
+    setBlockedSellersCount(0);
+    await storage.removeItem(BLOCKED_SELLERS_KEY);
+  };
+
   const toggleLocalPriceTracking = async () => {
     const next = !isLocalPriceTrackingEnabled;
     setIsLocalPriceTrackingEnabled(next);
@@ -187,6 +220,8 @@ export const useVisualSettings = () => {
     isHousingRangeEnabled,
     isCurrencyOverlayEnabled,
     currencyOverlayTarget,
+    isSellerBlacklistEnabled,
+    blockedSellersCount,
     isLocalPriceTrackingEnabled,
     localPriceHistoryCount,
     toggleExtension,
@@ -198,6 +233,8 @@ export const useVisualSettings = () => {
     toggleHousingRange,
     toggleCurrencyOverlay,
     changeCurrencyOverlayTarget,
+    toggleSellerBlacklist,
+    clearBlockedSellers,
     toggleLocalPriceTracking,
     clearLocalPriceHistory,
   };

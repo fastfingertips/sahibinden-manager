@@ -1,4 +1,5 @@
 import { useVisualSettings } from '../hooks/useVisualSettings';
+import { ConfirmButton } from './ConfirmButton';
 import { SettingItem } from './SettingItems';
 
 export const AnalysisSettingsGroup = () => {
@@ -11,6 +12,10 @@ export const AnalysisSettingsGroup = () => {
     toggleCurrencyOverlay,
     currencyOverlayTarget,
     changeCurrencyOverlayTarget,
+    isSellerBlacklistEnabled,
+    toggleSellerBlacklist,
+    blockedSellersCount,
+    clearBlockedSellers,
   } = useVisualSettings();
 
   return (
@@ -60,6 +65,24 @@ export const AnalysisSettingsGroup = () => {
               ))}
             </div>
           )}
+        </SettingItem>
+        <SettingItem
+          label="Satıcı / Galeri Kara Listesi"
+          description="İlan detayından engellediğiniz satıcı veya galerilerin tüm ilanlarını arama listesinde gizler."
+          checked={isSellerBlacklistEnabled}
+          onChange={toggleSellerBlacklist}
+          recommended="on"
+          borderTop
+        >
+          <div className="mt-1.5 flex items-center justify-between text-[11px] bg-[#f8fafc] dark:bg-[#0f172a]/50 px-2.5 py-1.5 rounded-xs border border-[#eee] dark:border-[#334155]">
+            <span className="text-[#555] dark:text-[#cbd5e1]">
+              Engellenen Satıcı:{' '}
+              <strong className="text-[#222] dark:text-[#f1f5f9]">{blockedSellersCount}</strong>
+            </span>
+            {blockedSellersCount > 0 && (
+              <ConfirmButton label="Temizle" onConfirm={clearBlockedSellers} />
+            )}
+          </div>
         </SettingItem>
       </div>
     </div>

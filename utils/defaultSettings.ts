@@ -39,6 +39,7 @@ export const DEFAULT_SETTINGS: Record<BackupSettingKey, boolean | number | strin
   'local:excluded-locations': [],
   'local:isCurrencyOverlayEnabled': false,
   'local:currencyOverlayTarget': 'USD',
+  'local:isSellerBlacklistEnabled': true,
 };
 
 export const resetSettingsToDefaults = async (): Promise<void> => {
