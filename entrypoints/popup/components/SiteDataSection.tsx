@@ -251,6 +251,8 @@ export const SiteDataSection = ({ compact = false }: SiteDataSectionProps) => {
           </div>
 
           <input
+            id="sm-site-data-search"
+            name="sm-site-data-search"
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -262,6 +264,8 @@ export const SiteDataSection = ({ compact = false }: SiteDataSectionProps) => {
             <>
               <div className="flex items-center gap-1.5">
                 <input
+                  id="sm-new-cookie-name"
+                  name="sm-new-cookie-name"
                   type="text"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
@@ -269,6 +273,8 @@ export const SiteDataSection = ({ compact = false }: SiteDataSectionProps) => {
                   className="w-1/3 px-2 py-1 text-[11px] bg-[#fdfdfd] border border-[#d1d5db] dark:bg-[#0f172a] dark:border-[#475569] rounded-xs"
                 />
                 <input
+                  id="sm-new-cookie-value"
+                  name="sm-new-cookie-value"
                   type="text"
                   value={newValue}
                   onChange={(e) => setNewValue(e.target.value)}

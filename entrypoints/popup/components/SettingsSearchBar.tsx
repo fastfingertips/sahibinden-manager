@@ -6,6 +6,8 @@ interface SettingsSearchBarProps {
 export const SettingsSearchBar = ({ value, onChange }: SettingsSearchBarProps) => (
   <div className="relative">
     <input
+      id="sm-settings-search"
+      name="sm-settings-search"
       type="text"
       value={value}
       onChange={(e) => onChange(e.target.value)}
